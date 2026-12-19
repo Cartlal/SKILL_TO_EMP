@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import {
   idParamsSchema, learnerPatchSchema, reviewRequestBodySchema, whyParamsSchema, loginRequestSchema, roleParamsSchema, runBodySchema,
-  startAssessmentBodySchema, submitBodySchema
+  startAssessmentBodySchema, submitBodySchema, syncBodySchema
 } from 'shared';
 import { createAssessmentController } from '../controllers/assessmentController.js';
 import { createResultController } from '../controllers/resultController.js';
@@ -47,6 +47,8 @@ export function createApiRouter(services: Services, secureCookies: boolean): Rou
   router.post('/assessments', ...learnerOnly, validate(startAssessmentBodySchema), asm.start);
   router.get('/assessments/:id/next', ...learnerOnly, byId, asm.next);
   router.post('/attempts/:id/run', ...learnerOnly, byId, validate(runBodySchema), asm.run);
+  router.get('/challenges/offline-pack', ...learnerOnly, asm.offlinePack);
+  router.post('/attempts/sync', ...learnerOnly, validate(syncBodySchema), asm.sync);
   router.post('/attempts/:id/submit', ...learnerOnly, byId, validate(submitBodySchema), asm.submit);
 
   const results = createResultController(services.scoring, services.auth);
@@ -68,6 +70,11 @@ function handlersFor(services: Services): Record<string, RequestHandler> {
     'get /learners/me/dashboard': c.dashboard, 'get /skills/me': c.skills,
     'get /roadmaps/me': c.roadmap, 'post /roadmaps/me/rebuild': c.rebuild, 'post /roadmaps/me/weeks/:n/milestone': c.milestone,
     'post /credentials': c.issue, 'get /credentials/me': c.myCredential, 'get /credentials/:id/qr.png': c.qr, 'get /credentials/:id/card.pdf': c.pdf,
+    'get /spot-checks/pending': c.spotPending, 'get /spot-checks/:id': c.spotGet, 'post /spot-checks/:id/answer': c.spotAnswer,
+    'get /learning/categories': c.learnCategories, 'get /learning/topics': c.learnTopics, 'get /learning/topics/:slug': c.learnTopic,
+    'post /learning/topics/:slug/open': c.learnOpen, 'post /learning/topics/:slug/check': c.learnStart, 'get /learning/checks/:id': c.learnCheck,
+    'post /learning/checks/:id/answer': c.learnAnswer, 'get /learning/progress/me': c.learnProgress,
+    'post /integrity/devices': c.registerDevice, 'get /integrity/devices/me': c.myDevices,
     'post /admin/credentials/:id/revoke': c.revoke, 'get /verify/:id': c.verify, 'get /.well-known/issuer.json': c.issuer,
     'get /recruiter/roles': c.recruiterRoles, 'post /recruiter/search': c.search, 'get /recruiter/candidates/:pseudonym': c.candidate,
     'get /recruiter/shortlist': c.shortlist, 'post /recruiter/shortlist': c.shortlistAdd, 'get /recruiter/shortlist/export.csv': c.shortlistCsv,
@@ -75,7 +82,8 @@ function handlersFor(services: Services): Record<string, RequestHandler> {
     'get /institution/overview': c.overview, 'get /institution/heatmap': c.heatmap, 'get /institution/gaps': c.gaps,
     'get /institution/credentials-timeline': c.timeline, 'get /institution/report.csv': c.reportCsv,
     'post /admin/fairness/run': c.fairnessRun, 'get /admin/fairness/latest': c.fairnessLatest, 'get /admin/items/stats': c.itemStats,
-    'get /admin/reviews': c.reviews, 'patch /admin/reviews/:id': c.resolveReview, 'get /admin/audit-log': c.auditLog,
+    'post /admin/challenges/generate': c.genChallenge, 'get /admin/challenges/generated': c.genChallenges, 'post /admin/challenges/generated/:id/approve': c.genApprove, 'post /admin/challenges/generated/:id/reject': c.genReject,
+    'get /admin/reviews': c.reviews, 'get /admin/reviews/:id': c.reviewDetail, 'post /admin/reviews/:id/recheck': c.reviewRecheck, 'get /reviews/me': c.myReviews, 'patch /admin/reviews/:id': c.resolveReview, 'get /admin/audit-log': c.auditLog,
     'post /projects': c.projectCreate, 'get /projects/:id': c.projectGet, 'post /projects/:id/rescan': c.projectRescan,
     'post /projects/:id/answers': c.projectAnswer, 'post /projects/:id/live-change/start': c.liveStart, 'post /projects/:id/live-change/submit': c.liveSubmit
   };

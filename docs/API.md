@@ -24,8 +24,8 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | POST | `/api/attempts/:id/run` | learner | M2 | live | Practice run: test counts only |
 | POST | `/api/attempts/:id/submit` | learner | M2 | live | Graded submit with code and explanation |
 | GET | `/api/attempts/:id/result` | learner | M3 | live | Score, components and quoted rubric evidence |
-| GET | `/api/challenges/offline-pack` | learner | M6, M2 | stub until B3 | Up to 3 items and a signed pack token |
-| POST | `/api/attempts/sync` | learner | M2 | stub until B3 | Upload offline answers; idempotent |
+| GET | `/api/challenges/offline-pack` | learner | M6, M2 | live | Up to 3 items and a signed pack token |
+| POST | `/api/attempts/sync` | learner | M2 | live | Upload offline answers; idempotent |
 | GET | `/api/roadmaps/me` | learner | M4, W1 | live | Weeks, statuses, resources, counts |
 | POST | `/api/roadmaps/me/rebuild` | learner | M4 | live | Rebuild after a role or hours change |
 | POST | `/api/roadmaps/me/weeks/:n/milestone` | learner | M4, M6 | live | Start the week's milestone challenge |
@@ -39,6 +39,19 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/credentials/me` | learner | M5, W1 | live | Active credential, share link, growth |
 | GET | `/api/credentials/:id/qr.png` | learner | M5 | live | QR image of the share link |
 | GET | `/api/credentials/:id/card.pdf` | learner | M5 | live | Printable credential card |
+| GET | `/api/spot-checks/pending` | learner | M3, M6 | live | Follow-up questions about your own code that are waiting |
+| GET | `/api/spot-checks/:id` | learner | M3 | live | One follow-up question with the lines of your code it is about |
+| POST | `/api/spot-checks/:id/answer` | learner | M3 | live | Answer a follow-up question; never lowers a level |
+| POST | `/api/integrity/devices` | learner | Desktop | live | Register the desktop exam app public key |
+| GET | `/api/integrity/devices/me` | learner | Desktop | live | Desktop installs registered for this learner |
+| GET | `/api/learning/categories` | learner | Learn | live | Learning areas with how many topics are completed |
+| GET | `/api/learning/topics` | learner | Learn | live | Topics of one area, or a search by title, with the learner status |
+| GET | `/api/learning/topics/:slug` | learner | Learn | live | One topic with the learner status |
+| POST | `/api/learning/topics/:slug/open` | learner | Learn | live | Start studying a topic; the check unlocks after the study time |
+| POST | `/api/learning/topics/:slug/check` | learner | Learn | live | Start the timed, written check for a studied topic |
+| GET | `/api/learning/checks/:id` | learner | Learn | live | An open check with its deadline |
+| POST | `/api/learning/checks/:id/answer` | learner | Learn | live | Answer stage 1 or stage 2; stage 2 completes the topic when passed |
+| GET | `/api/learning/progress/me` | learner | Learn, M6 | live | Topics completed and studying, with the latest completions |
 | POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
 | GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |
 | GET | `/api/.well-known/issuer.json` | public | W6 | live | Issuer public keys |
@@ -58,5 +71,12 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/admin/fairness/latest` | admin | W7 | live | Latest fairness run |
 | GET | `/api/admin/items/stats` | admin | W7 | live | Pass rate per item with too-hard and too-easy flags |
 | GET | `/api/admin/reviews` | admin | not in Figma | live | Human review queue |
+| POST | `/api/admin/challenges/generate` | admin | not in Figma | live | Ask the model for a code task; it is verified by the server and waits for review |
+| GET | `/api/admin/challenges/generated` | admin | not in Figma | live | Generated code tasks with their verification results |
+| POST | `/api/admin/challenges/generated/:id/approve` | admin | not in Figma | live | Approve a verified task into the challenge bank |
+| POST | `/api/admin/challenges/generated/:id/reject` | admin | not in Figma | live | Reject a generated task with a note |
+| GET | `/api/admin/reviews/:id` | admin | not in Figma | live | Evidence behind a review: the answer, rubric result and integrity context |
+| POST | `/api/admin/reviews/:id/recheck` | admin | not in Figma | live | Score the reviewed answer again with the model; changes nothing |
+| GET | `/api/reviews/me` | learner | M3 | live | My review requests and their outcome |
 | PATCH | `/api/admin/reviews/:id` | admin | not in Figma | live | Resolve a review request |
 | GET | `/api/admin/audit-log` | admin | W7 | live | Paged audit entries |

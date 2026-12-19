@@ -52,7 +52,7 @@ export function candidateDetail(pseudonym: string) {
         return { skillId, name: SKILL_NAMES[skillId], requiredLevel: minLevel, level, state };
       })
     },
-    integrity: { unproctored: true, pasteEvents: 2, spotCheck: 'passed', chainIntact: true },
+    integrity: { unproctored: true, tier: 'standard', flags: [], pasteEvents: 2, spotCheck: 'passed', chainIntact: true },
     auditNote: 'Your view of this profile is written to the audit log.'
   };
 }

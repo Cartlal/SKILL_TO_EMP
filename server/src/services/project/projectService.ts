@@ -7,6 +7,7 @@ import { SAMPLE_REPO, SAMPLE_REPO_URL } from '../../seed/sampleRepo.js';
 import type { EvaluateInput } from '../evaluator/evaluate.js';
 import type { RunOutcome, RunRequest } from '../runner/runner.js';
 import type { RubricTick } from '../scorer/scorer.js';
+import type { QuestionGenerator } from '../generation/questionGenerator.js';
 import { detectSkills, fetchGithubRepo, findFunctions, pickQuestions, QUESTION_CRITERIA, repoStats, type RepoFile } from './reader.js';
 
 export interface ProjectDeps {
@@ -16,6 +17,8 @@ export interface ProjectDeps {
   runCode: (req: RunRequest) => Promise<RunOutcome>;
   recordEvidence: (learnerId: Types.ObjectId, skillId: string, r: { level: number; score: number; attemptId: Types.ObjectId; source: 'project-verified' }) => Promise<void>;
   githubToken?: string;
+  /** Writes the code questions with the model. Absent or failing means the fixed templates are used. */
+  generator?: Pick<QuestionGenerator, 'projectQuestions'>;
   now?: () => Date;
 }
 
@@ -68,9 +71,15 @@ export function createProjectService(deps: ProjectDeps) {
     }
   }
 
-  function analyse(files: RepoFile[]) {
+  /** Questions are written by the model from the learner's own functions; a fixed template is the fallback per question. */
+  async function analyse(files: RepoFile[]) {
     const fns = findFunctions(files);
-    return { stats: repoStats(files), detected: detectSkills(files), questions: pickQuestions(fns) };
+    const questions = pickQuestions(fns);
+    const written = deps.generator ? await deps.generator.projectQuestions(questions.map((q) => ({ n: q.n, file: q.file, code: q.code }))) : new Map<number, string>();
+    return {
+      stats: repoStats(files), detected: detectSkills(files),
+      questions: questions.map((q) => (written.has(q.n) ? { ...q, prompt: written.get(q.n) as string, source: 'ai' as const } : { ...q, source: 'template' as const }))
+    };
   }
 
   async function view(p: Doc): Promise<Project> {
@@ -88,7 +97,7 @@ export function createProjectService(deps: ProjectDeps) {
       stats: p.stats ? { files: p.stats.files ?? 0, lines: p.stats.lines ?? 0, jsPercent: p.stats.jsPercent ?? 0 } : null,
       detected: p.detected.map((d) => ({ skillId: d.skillId ?? '', name: names.get(d.skillId ?? '') ?? { en: d.skillId ?? '' }, topic: d.topic ?? '', level: d.level ?? 1, file: d.file ?? '', line: d.line ?? 1 })),
       questions: p.questions.map((q) => ({
-        n: q.n ?? 0, file: q.file ?? '', code: q.code ?? '', prompt: q.prompt ?? '', state: q.state as 'open',
+        n: q.n ?? 0, file: q.file ?? '', code: q.code ?? '', prompt: q.prompt ?? '', state: q.state as 'open', source: (q.source ?? 'template') as 'template',
         criteria: q.criteria.map((c) => ({ key: c.key ?? '', label: c.label ?? '', met: c.met ?? null }))
       })),
       liveChange: {
@@ -107,7 +116,7 @@ export function createProjectService(deps: ProjectDeps) {
 
   async function create(learnerId: string, repoUrl: string) {
     const { files, source } = await read(repoUrl);
-    const p = await deps.projects.create({ learnerId, repoUrl, source, ...analyse(files), liveChange: { templateId: LIVE_TASK.id } });
+    const p = await deps.projects.create({ learnerId, repoUrl, source, ...(await analyse(files)), liveChange: { templateId: LIVE_TASK.id } });
     return view(p);
   }
 
@@ -117,7 +126,7 @@ export function createProjectService(deps: ProjectDeps) {
   async function rescan(learnerId: string, id: string) {
     const p = await own(learnerId, id);
     const { files } = await read(p.repoUrl);
-    Object.assign(p, analyse(files), { liveChange: { templateId: LIVE_TASK.id }, credited: [] });
+    Object.assign(p, await analyse(files), { liveChange: { templateId: LIVE_TASK.id }, credited: [] });
     await p.save();
     return view(p);
   }

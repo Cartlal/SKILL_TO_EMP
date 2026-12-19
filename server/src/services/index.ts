@@ -1,6 +1,7 @@
 import { Assessment } from '../models/Assessment.js';
 import { Attempt } from '../models/Attempt.js';
 import { Challenge } from '../models/Challenge.js';
+import { Device } from '../models/Device.js';
 import { EvalAnswer, ProbeRow } from '../models/KitReference.js';
 import { Learner } from '../models/Learner.js';
 import { AuditLog, Credential, FairnessRun, ProjectSubmission, Roadmap, Shortlist } from '../models/Platform.js';
@@ -18,6 +19,15 @@ import { createCredentialService } from './credential/credentialService.js';
 import { loadIssuerKey } from './credential/keys.js';
 import { createGeminiClient, type LlmClient } from './evaluator/gemini.js';
 import { createHomeService } from './home/homeService.js';
+import { SpotCheck } from '../models/SpotCheck.js';
+import { LearningCheck, LearningProgress, LearningTopic } from '../models/Learning.js';
+import { createLearningService } from './learning/learningService.js';
+import { GeneratedQuestion } from '../models/GeneratedQuestion.js';
+import { GeneratedChallenge } from '../models/GeneratedChallenge.js';
+import { createCodeChallengeService } from './generation/codeChallengeService.js';
+import { createQuestionGenerator } from './generation/questionGenerator.js';
+import { createSpotCheckService } from './spotcheck/spotCheckService.js';
+import { createIntegrityService } from './integrity/integrityService.js';
 import { createInstitutionService } from './institution/institutionService.js';
 import { createLearnerService } from './learner/learnerService.js';
 import { createProjectService } from './project/projectService.js';
@@ -31,6 +41,8 @@ export interface ServiceConfig {
   issuerKeyPath: string;
   publicOrigin: string;
   githubToken?: string;
+  /** Let the model write project and learning questions. False keeps only the written ones. */
+  generateQuestions?: boolean;
 }
 
 /** Builds every service with its real collaborators. Tests can build them with fakes instead. */
@@ -38,14 +50,24 @@ export function createServices(config: ServiceConfig) {
   // No key means the keyword rubric scores everything; the API still works.
   const llm: LlmClient | null = config.llm.apiKey ? createGeminiClient({ ...config.llm, apiKey: config.llm.apiKey }) : null;
   const scoring = createScoringService({ attempts: Attempt, challenges: Challenge, profiles: SkillProfile, evalCache: EvalCache, reviews: ReviewRequest, llm });
-  const assessments = createAssessmentService({ assessments: Assessment, attempts: Attempt, challenges: Challenge, runCode, scoring });
+  const generator = createQuestionGenerator({ llm, cache: GeneratedQuestion, enabled: config.generateQuestions ?? true });
+  const integrity = createIntegrityService({ devices: Device, attempts: Attempt });
+  const spotChecks = createSpotCheckService({ spotChecks: SpotCheck, attempts: Attempt, evaluate: scoring.evaluateCached });
+  const assessments = createAssessmentService({
+    assessments: Assessment, attempts: Attempt, challenges: Challenge, learners: Learner, roles: Role, profiles: SkillProfile,
+    jwtSecret: config.jwtSecret, runCode, scoring, integrity, spotChecks
+  });
   const key = loadIssuerKey(config.issuerKeyPath);
   const credentials = createCredentialService({
     credentials: Credential, learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, audit: AuditLog, key, publicOrigin: config.publicOrigin
   });
   return {
     scoring,
+    integrity,
+    spotChecks,
+    learning: createLearningService({ topics: LearningTopic, progress: LearningProgress, checks: LearningCheck, evaluate: scoring.evaluateCached, generate: generator.learningCheck }),
     assessments,
+    codeChallenges: createCodeChallengeService({ llm, enabled: config.generateQuestions ?? true, skills: Skill, challenges: Challenge, drafts: GeneratedChallenge, audit: AuditLog, runCode }),
     credentials,
     auth: createAuthService({ users: User, jwtSecret: config.jwtSecret }),
     learners: createLearnerService({ learners: Learner, roles: Role }),
@@ -56,16 +78,16 @@ export function createServices(config: ServiceConfig) {
     }),
     recruiter: createRecruiterService({
       learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, attempts: Attempt,
-      shortlists: Shortlist, audit: AuditLog, signatureValid: credentials.signatureValid
+      shortlists: Shortlist, spotChecks: SpotCheck, audit: AuditLog, signatureValid: credentials.signatureValid
     }),
     institution: createInstitutionService({ learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, audit: AuditLog, challenges: Challenge }),
     admin: createAdminService({
       learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, challenges: Challenge, attempts: Attempt, reviews: ReviewRequest,
-      audit: AuditLog, fairnessRuns: FairnessRun, evalAnswers: EvalAnswer, probeRows: ProbeRow, evaluate: scoring.evaluateCached
+      audit: AuditLog, fairnessRuns: FairnessRun, evalAnswers: EvalAnswer, probeRows: ProbeRow, evaluate: scoring.evaluateCached, rescore: scoring.rescore
     }),
     projects: createProjectService({
       projects: ProjectSubmission, skills: Skill, evaluate: scoring.evaluateCached, runCode,
-      recordEvidence: scoring.recordEvidence, githubToken: config.githubToken
+      recordEvidence: scoring.recordEvidence, githubToken: config.githubToken, generator
     })
   };
 }

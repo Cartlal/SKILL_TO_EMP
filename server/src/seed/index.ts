@@ -22,6 +22,8 @@ import {
 import { buildUsers } from './users.js';
 import { OUR_CHALLENGES } from './challenges.js';
 import { Assessment } from '../models/Assessment.js';
+import { LearningCheck, LearningProgress, LearningTopic } from '../models/Learning.js';
+import { buildTopicRows } from './learning/topics.js';
 import { SkillProfile } from '../models/SkillProfile.js';
 import { AuditLog, Credential, FairnessRun, ProjectSubmission, Roadmap, Shortlist } from '../models/Platform.js';
 import { ReviewRequest } from '../models/Support.js';
@@ -86,7 +88,8 @@ async function seed(): Promise<void> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const models: mongoose.Model<any>[] = [
     User, Skill, Role, Learner, Challenge, Resource, Attempt, EvalAnswer, ProbeRow, RecruiterQuery,
-    SkillProfile, Credential, Assessment, Roadmap, Shortlist, AuditLog, FairnessRun, ProjectSubmission, ReviewRequest
+    SkillProfile, Credential, Assessment, Roadmap, Shortlist, AuditLog, FairnessRun, ProjectSubmission, ReviewRequest,
+    LearningTopic, LearningProgress, LearningCheck
   ];
   await Promise.all(models.map((m) => m.deleteMany({})));
 
@@ -115,6 +118,9 @@ async function seed(): Promise<void> {
   ]);
 
   await Resource.insertMany(kit.resources.map(toResource));
+  const topicRows = buildTopicRows();
+  await LearningTopic.insertMany(topicRows);
+  console.log(`Learning map: ${topicRows.length} topics in ${new Set(topicRows.map((t) => t.categorySlug)).size} categories`);
   await Attempt.insertMany(chainAttempts(kit.pastAttempts, learnerIds));
   await EvalAnswer.insertMany(kit.sampleAnswers.map((a) => toEvalAnswer(a, kit.prompts)));
   await ProbeRow.insertMany(kit.probeRows.map(toProbeRow));

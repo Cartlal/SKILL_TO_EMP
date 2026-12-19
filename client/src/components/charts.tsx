@@ -1,9 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 /** Plain SVG charts (no chart library), so the app stays small on patchy connections. */
 
 interface RadarAxis { label: string; required: number; proven: number }
 
 /** Gap map (W1): required level as a dashed outline, proven level as a filled shape, on 0 to 4. */
 export function Radar({ axes, size = 300 }: { axes: RadarAxis[]; size?: number }) {
+  const { t: tr } = useTranslation();
   const c = size / 2;
   const r = size / 2 - 46;
   const n = Math.max(axes.length, 3);
@@ -13,7 +16,7 @@ export function Radar({ axes, size = 300 }: { axes: RadarAxis[]; size?: number }
   };
   const poly = (vals: number[]) => vals.map((v, i) => pt(i, v).join(',')).join(' ');
   return (
-    <svg viewBox={`-60 0 ${size + 120} ${size}`} width="100%" style={{ maxWidth: size + 120 }} role="img" aria-label="Required versus proven skill levels">
+    <svg viewBox={`-60 0 ${size + 120} ${size}`} width="100%" style={{ maxWidth: size + 120 }} role="img" aria-label={tr('charts.radarAria')}>
       {[1, 2, 3, 4].map((ring) => <polygon key={ring} points={poly(axes.map(() => ring))} fill="none" stroke="#0a0a0a" strokeWidth={ring === 4 ? 1.2 : 0.6} opacity={ring === 4 ? 1 : 0.5} />)}
       {axes.map((_, i) => { const [x, y] = pt(i, 4); return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="#cfcfc9" />; })}
       <polygon points={poly(axes.map((a) => a.required))} fill="none" stroke="#0a0a0a" strokeWidth={1.4} strokeDasharray="5 4" />
@@ -28,13 +31,14 @@ export function Radar({ axes, size = 300 }: { axes: RadarAxis[]; size?: number }
 
 /** Growth timeline: one line per series, levels 0 to 4 over snapshots. */
 export function LineChart({ series, labels, height = 140 }: { series: { name: string; values: number[]; dashed?: boolean }[]; labels: string[]; height?: number }) {
+  const { t: tr } = useTranslation();
   const w = 460;
   const pad = 16;
   const n = Math.max(labels.length, 2);
   const x = (i: number) => pad + (i * (w - pad * 2)) / (n - 1);
   const y = (v: number) => height - pad - (v / 4) * (height - pad * 2);
   return (
-    <svg viewBox={`0 0 ${w} ${height + 14}`} width="100%" role="img" aria-label="Skill level over time">
+    <svg viewBox={`0 0 ${w} ${height + 14}`} width="100%" role="img" aria-label={tr('charts.lineAria')}>
       {[1, 2, 3].map((g) => <line key={g} x1={pad} x2={w - pad} y1={y(g)} y2={y(g)} stroke="#cfcfc9" />)}
       {series.map((s) => (
         <g key={s.name}>
@@ -51,30 +55,52 @@ const HEAT = ['var(--heat-1)', 'var(--heat-2)', 'var(--heat-3)', 'var(--heat-4)'
 
 /** Heat map (W5): darker = more of the section at Working or above. */
 export function Heatmap({ columns, rows }: { columns: string[]; rows: { label: string; values: number[] }[] }) {
+  const { t: tr } = useTranslation();
   return (
-    <table className="t" style={{ tableLayout: 'fixed' }}>
-      <thead><tr><th style={{ width: '28%' }}>Skill</th>{columns.map((c) => <th key={c}>Sec {c}</th>)}</tr></thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.label}>
-            <td>{r.label}</td>
-            {r.values.map((v, i) => {
-              const shade = Math.min(4, Math.floor(v / 20));
-              return <td key={i} style={{ background: HEAT[shade], color: shade >= 3 ? '#f2f2ee' : '#0a0a0a', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{v}%</td>;
-            })}
+    <div className="table-wrap">
+      <table className="t" style={{ tableLayout: 'fixed' }}>
+        <thead>
+          <tr>
+            <th style={{ width: '28%' }}>{tr('charts.heatmapSkill')}</th>
+            {columns.map((c) => <th key={c}>{tr('charts.heatmapSec', { sec: c })}</th>)}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.label}>
+              <td>{r.label}</td>
+              {r.values.map((v, i) => {
+                const shade = Math.min(4, Math.floor(v / 20));
+                return (
+                  <td
+                    key={i}
+                    style={{
+                      background: HEAT[shade],
+                      color: shade >= 3 ? '#f2f2ee' : '#0a0a0a',
+                      textAlign: 'center',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 12
+                    }}
+                  >
+                    {v}%
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 /** Small vertical bar chart (W5 credentials per week). */
 export function Bars({ items, height = 120 }: { items: { label: string; value: number }[]; height?: number }) {
+  const { t: tr } = useTranslation();
   const max = Math.max(1, ...items.map((i) => i.value));
   const w = 40;
   return (
-    <svg viewBox={`0 0 ${items.length * w} ${height + 28}`} width="100%" role="img" aria-label="Credentials issued per week">
+    <svg viewBox={`0 0 ${Math.max(items.length, 1) * w} ${height + 28}`} width="100%" role="img" aria-label={tr('charts.barsAria')}>
       {items.map((it, i) => {
         const h = (it.value / max) * height;
         return (

@@ -1,108 +1,182 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Async, LevelBadge, PageHead, Panel, shortDate } from '../../components/ui';
+import { LangSwitch } from '../../components/Shell';
+import { BackButton, ErrorBox, LevelBadge, Loading, PageHead, Panel, pickLang, shortDate, SourceLabel } from '../../components/ui';
 import { useApi } from '../../lib/api';
-
-interface VerifyData {
-  id: string; status: 'active' | 'revoked'; payloadHash: string; issuerKeyId: string;
-  revokedAt: string | null; revokeReason: string | null; checkedAt: string;
-  payload: { issuer: string; issuedAt: string; holder: { pseudonym: string }; role: { title: string }; skills: { skillId: string; name: { en: string }; level: number; source: string }[]; evidenceSummary: string };
-}
-type Verdict = 'valid' | 'tampered' | 'revoked';
-
-/** Key order must not matter when comparing two copies of the same payload. */
-function stable(v: unknown): string {
-  if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;
-  if (v && typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(',')}}`;
-  return JSON.stringify(v);
-}
-
-/** The share link carries the holder's copy as base64url JSON in `#p=`. A copy that differs from the issuer's is Tampered. */
-function linkCopy(hash: string): unknown | null {
-  const p = new URLSearchParams(hash.replace(/^#/, '')).get('p');
-  if (!p || p === 'stub') return null;
-  try {
-    return JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/'))) as unknown;
-  } catch {
-    return 'unreadable';
-  }
-}
-
-function verdictOf(d: VerifyData, hash: string): Verdict {
-  if (d.status === 'revoked') return 'revoked';
-  const copy = linkCopy(hash);
-  if (copy !== null && stable(copy) !== stable(d.payload)) return 'tampered';
-  return 'valid';
-}
-
-const HEAD: Record<Verdict, { title: string; line: string }> = {
-  valid: { title: 'Valid', line: 'Issued by Skill//Emp and not changed since.' },
-  tampered: { title: 'Tampered', line: 'This copy does not match what was issued. Do not trust the skills shown in it.' },
-  revoked: { title: 'Revoked', line: 'The issuer withdrew this credential.' }
-};
+import { useAuth } from '../../lib/auth';
+import {
+  checkCredentialSignature,
+  type IssuerDocument,
+  type SignatureCheckResult,
+  type VerifyRecord
+} from '../../lib/verify';
 
 function Lookup() {
+  const { t: tr } = useTranslation();
   const [id, setId] = useState('');
   const navigate = useNavigate();
-  const go = (e: FormEvent) => { e.preventDefault(); if (id.trim()) navigate(`/verify/${id.trim()}`); };
+  const go = (e: FormEvent) => {
+    e.preventDefault();
+    if (id.trim()) navigate(`/verify/${encodeURIComponent(id.trim())}`);
+  };
   return (
-    <div className="page" style={{ maxWidth: 560 }}>
-      <PageHead kicker="Public // No login" title="Verify a credential" />
+    <div className="page" style={{ maxWidth: 560, margin: '0 auto' }}>
+      <div className="between" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+        <div className="row"><BackButton fallback="/login" /><span className="display h2">{tr('common.brand')}</span></div>
+        <div className="row">
+          <LangSwitch />
+          <Link className="mono" to="/login">{tr('verify.signIn')}</Link>
+        </div>
+      </div>
+      <PageHead kicker={tr('verify.lookupKicker')} title={tr('verify.lookupTitle')} />
       <form className="stack" onSubmit={go}>
-        <input className="input" value={id} onChange={(e) => setId(e.target.value)} placeholder="cred_8f2a91" aria-label="Credential id" />
-        <button className="btn primary">Check</button>
-        <p className="small muted">Try cred_8f2a91 (valid) or cred_00000d (revoked).</p>
+        <label className="field">
+          <span className="mono">{tr('verify.credentialId')}</span>
+          <input
+            className="input"
+            value={id}
+            onChange={(e) => setId(e.target.value)}
+            placeholder="cred_8f2a91"
+            aria-label={tr('verify.credentialIdAria')}
+          />
+        </label>
+        <button className="btn primary" type="submit">{tr('verify.check')}</button>
+        <p className="small muted">{tr('verify.lookupHint')}</p>
       </form>
     </div>
   );
 }
 
-/** W6 Verify: Valid, Tampered or Revoked, public. */
+/** W6 Verify: public browser-side SHA-256 + Ed25519 verification showing Valid, Tampered or Revoked. */
 export default function Verify() {
+  const { t: tr } = useTranslation();
   const { id } = useParams();
   const { hash } = useLocation();
-  const state = useApi<VerifyData>(id ? `/verify/${encodeURIComponent(id)}` : null);
+  const { lang } = useAuth();
+  const recordState = useApi<VerifyRecord>(id ? `/verify/${encodeURIComponent(id)}` : null);
+  const issuerState = useApi<IssuerDocument>(id ? '/.well-known/issuer.json' : null);
+  const [check, setCheck] = useState<SignatureCheckResult | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setCheck(null);
+    if (!recordState.data || !issuerState.data) return () => { active = false; };
+    void checkCredentialSignature(recordState.data, issuerState.data, hash).then((res) => {
+      if (active) setCheck(res);
+    });
+    return () => { active = false; };
+  }, [recordState.data, issuerState.data, hash]);
+
   if (!id) return <Lookup />;
+
+  const loadError = recordState.error ?? issuerState.error;
+  const retryAll = () => {
+    void recordState.reload();
+    void issuerState.reload();
+  };
+
   return (
     <div className="page" style={{ maxWidth: 960, margin: '0 auto' }}>
-      <div className="between" style={{ marginBottom: 16 }}><span className="display h2">SKILL//EMP</span><Link className="mono" to="/verify">Check another</Link></div>
-      <Async state={state}>{(d) => {
-        const v = verdictOf(d, hash);
-        return (
-          <div className="stack">
-            <section className={`panel ${v === 'valid' ? 'inverse' : ''}`} style={{ padding: 24, borderStyle: v === 'tampered' ? 'dashed' : 'solid', borderWidth: v === 'valid' ? 1 : 3 }}>
-              <span className="mono">Credential {d.id} // checked {shortDate(d.checkedAt)}</span>
-              <h1 className="display" style={{ fontSize: 72, margin: '6px 0' }}>{HEAD[v].title}</h1>
-              <div>{HEAD[v].line}</div>
-              {v === 'revoked' && d.revokedAt && <div className="mono" style={{ marginTop: 8 }}>Revoked {shortDate(d.revokedAt)} // {d.revokeReason}</div>}
-            </section>
-            <div className="grid g2">
-              <Panel title="Holder" aside="Pseudonym only">
-                <div className="panel-body stack">
-                  <b className="display h2">{d.payload.holder.pseudonym}</b>
-                  <span>{d.payload.role.title}</span>
-                  <span className="mono muted">Issued {shortDate(d.payload.issuedAt)} // unproctored</span>
-                  <span className="small">{d.payload.evidenceSummary}</span>
-                </div>
-              </Panel>
-              <Panel title="Proven skills" aside={`${d.payload.skills.length}`}>
-                {d.payload.skills.map((s) => (
-                  <div key={s.skillId} className="list-row between" style={{ opacity: v === 'valid' ? 1 : 0.5 }}>
-                    <span className="row"><b>{s.name.en}</b><LevelBadge level={s.level} /></span><span className="mono muted">{s.source}</span>
-                  </div>
-                ))}
-              </Panel>
-            </div>
-            <Panel title="Proof" aside="Ed25519">
-              <div className="panel-body stack mono small" style={{ wordBreak: 'break-all' }}>
-                <span>Issuer: {d.payload.issuer} // key {d.issuerKeyId}</span>
-                <span>Payload hash: {d.payloadHash}</span>
-                <span className="muted">Signature check against the published issuer key arrives with B6.</span>
-              </div>
-            </Panel>
+      <div className="between" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+        <div className="row"><BackButton fallback="/verify" /><span className="display h2">{tr('common.brand')}</span></div>
+        <div className="row">
+          <LangSwitch />
+          <Link className="mono" to="/verify">{tr('verify.checkAnother')}</Link>
+        </div>
+      </div>
+      {loadError ? (
+        <ErrorBox error={loadError} onRetry={retryAll} />
+      ) : recordState.loading || issuerState.loading || !recordState.data || !issuerState.data || !check ? (
+        <Loading what={tr('verify.verifying')} />
+      ) : (
+        <VerifyCard d={recordState.data} check={check} lang={lang} />
+      )}
+    </div>
+  );
+}
+
+function VerifyCard({
+  d,
+  check,
+  lang
+}: {
+  d: VerifyRecord;
+  check: SignatureCheckResult;
+  lang: 'en' | 'kn' | 'hi';
+}) {
+  const { t: tr } = useTranslation();
+  const v = check.verdict;
+  const borderStyle = v === 'revoked' ? 'dashed' : 'solid';
+  const borderWidth = v === 'valid' ? 1 : v === 'revoked' ? 2 : 3;
+
+  return (
+    <div className="stack">
+      <section
+        className={`panel ${v === 'valid' ? 'inverse' : ''}`.trim()}
+        style={{ padding: 24, borderStyle, borderWidth }}
+        role="status"
+        aria-live="polite"
+      >
+        <div className="between" style={{ flexWrap: 'wrap' }}>
+          <span className="mono">{tr('verify.credentialChecked', { id: d.id, date: shortDate(d.checkedAt) })}</span>
+          <span className={`badge ${v === 'tampered' ? 'fill' : ''}`.trim()}>{tr(`verify.verdicts.${v}.tag`)}</span>
+        </div>
+        <h1 className="display verify-verdict-title">{tr(`verify.verdicts.${v}.title`)}</h1>
+        <div>{tr(`verify.verdicts.${v}.line`)}</div>
+        {v === 'revoked' && d.revokedAt && (
+          <div className="mono" style={{ marginTop: 8 }}>
+            {tr('verify.revokedLine', { date: shortDate(d.revokedAt) })}
+            {d.revokeReason ? ` // ${d.revokeReason}` : ''}
           </div>
-        );
-      }}</Async>
+        )}
+      </section>
+
+      <div className="grid g2">
+        <Panel title={tr('verify.holderTitle')} aside={tr('verify.holderAside')}>
+          <div className="panel-body stack">
+            <b className="display h2">{d.payload.holder.pseudonym}</b>
+            <span>{d.payload.role.title}</span>
+            <span className="mono muted">
+              {tr('verify.issuedLine', {
+                date: shortDate(d.payload.issuedAt),
+                conditions: tr(`verify.conditions.${d.payload.conditions}`, { defaultValue: d.payload.conditions })
+              })}
+            </span>
+            <span className="small">{d.payload.evidenceSummary}</span>
+          </div>
+        </Panel>
+        <Panel
+          title={tr('verify.provenSkillsTitle')}
+          aside={v === 'valid' ? `${d.payload.skills.length}` : `${d.payload.skills.length} // ${tr(`verify.verdicts.${v}.short`)}`}
+        >
+          {d.payload.skills.map((s) => (
+            <div key={s.skillId} className="list-row between" style={{ opacity: v === 'valid' ? 1 : 0.55 }}>
+              <span className="row">
+                <b>{pickLang(s.name, lang)}</b>
+                <LevelBadge level={s.level} />
+              </span>
+              <SourceLabel source={s.source} />
+            </div>
+          ))}
+        </Panel>
+      </div>
+
+      <Panel title={tr('verify.proofTitle')} aside={tr('verify.proofAside')}>
+        <div className="panel-body stack mono small" style={{ wordBreak: 'break-all' }}>
+          <span>{tr('verify.issuerLine', { issuer: d.payload.issuer, kid: d.issuerKeyId })}</span>
+          {check.keyFingerprint && <span>{tr('verify.fingerprintLine', { fingerprint: check.keyFingerprint })}</span>}
+          <span>{tr('verify.computedHashLine', { hash: check.computedHash })}</span>
+          <span>
+            {tr('verify.issuerHashLine', {
+              hash: d.payloadHash,
+              state: check.hashMatches ? tr('verify.match') : tr('verify.mismatch')
+            })}
+          </span>
+          <span>{check.signatureValid ? tr('verify.sigCheckOk') : tr('verify.sigCheckFail')}</span>
+          {check.fragmentPresent && <span>{check.fragmentMatches ? tr('verify.fragOk') : tr('verify.fragFail')}</span>}
+        </div>
+      </Panel>
     </div>
   );
 }

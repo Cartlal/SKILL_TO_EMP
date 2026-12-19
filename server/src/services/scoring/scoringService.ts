@@ -104,7 +104,26 @@ export function createScoringService(deps: ScoringDeps) {
     return { id: String(r._id), skillId: r.skillId, status: r.status, createdAt: (r.get('createdAt') as Date).toISOString() };
   }
 
-  return { scoreSubmission, recordEvidence, evaluateCached, why, createReview };
+  /**
+   * Scores a stored attempt again with the model, ignoring the cache, and changes nothing.
+   * For a reviewer who wants a second opinion. Uses the numbers already stored on the attempt.
+   */
+  async function rescore(attemptId: string) {
+    const a = await deps.attempts.findById(attemptId).lean();
+    if (!a) return null;
+    const challenge = await deps.challenges.findById(a.challengeId).lean();
+    const criteria = (challenge?.rubric ?? []).map((r) => ({ criterion: r.criterion ?? '', description: r.description ?? '' }));
+    const text = a.explanation?.text ?? '';
+    if (criteria.length === 0 || text.trim() === '') return null;
+    const out = await evaluate({ task: challenge?.prompt?.en ?? '', criteria, explanation: text, code: a.code ?? undefined }, deps.llm);
+    const s = score({
+      testsPassed: a.testsPassed ?? 0, testsTotal: a.testsTotal ?? 0, failedLabels: a.failedLabels ?? [],
+      solvedDifficulty: a.solvedDifficulty ?? 0, attemptedDifficulty: a.attemptedDifficulty ?? 1, rubric: out.ticks
+    });
+    return { score: s.score, level: s.level, ticks: out.ticks, scoredBy: out.scoredBy };
+  }
+
+  return { scoreSubmission, recordEvidence, evaluateCached, rescore, why, createReview };
 }
 
 /** Builds the M3 card from a stored attempt. Recomputed from stored inputs, so it never drifts. */
@@ -114,7 +133,7 @@ export async function buildResult(
   attemptId: string
 ): Promise<AttemptResult> {
   if (!Types.ObjectId.isValid(attemptId)) throw notFound('Attempt not found');
-  const a = await deps.attempts.findOne({ _id: attemptId, learnerId, source: 'live' }).lean();
+  const a = await deps.attempts.findOne({ _id: attemptId, learnerId, source: { $in: ['live', 'offline-sync'] } }).lean();
   if (!a || a.score === undefined || a.score === null) throw notFound('No scored attempt with this id');
   const c = await deps.challenges.findById(a.challengeId, { topic: 1, skillIds: 1, irtB: 1 }).lean();
   const ticks = (a.rubricTicks ?? []) as RubricTick[];

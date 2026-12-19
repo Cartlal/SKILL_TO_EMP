@@ -1,27 +1,40 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
+import i18n from '../i18n';
 import type { ApiError } from '../lib/api';
 import type { Lang } from '../lib/auth';
 
-export const LEVELS = ['Not proven', 'Beginner', 'Working', 'Strong', 'Advanced'] as const;
+export const LEVEL_INDICES = [0, 1, 2, 3, 4] as const;
 
-/** Level chip as on Figma: Strong and Advanced filled, None greyed. */
+/** Level chip for levels 0 (None) through 4 (Advanced): Strong and Advanced filled, None muted. */
 export function LevelBadge({ level }: { level: number }) {
-  const cls = level >= 3 ? 'badge fill' : level === 0 ? 'badge ghost' : 'badge';
-  return <span className={cls}>{LEVELS[level] ?? 'Not proven'}</span>;
+  const { t: tr } = useTranslation();
+  const clamped = Math.max(0, Math.min(4, Math.round(level)));
+  const cls = clamped >= 3 ? 'badge fill' : clamped === 0 ? 'badge ghost' : 'badge';
+  return <span className={cls}>{tr(`common.levels.${clamped}`)}</span>;
 }
 
 export function SourceLabel({ source }: { source: string | null | undefined }) {
-  return <span className="mono muted">{source ?? '-'}</span>;
+  const { t: tr } = useTranslation();
+  if (!source) return <span className="mono muted">{tr('common.sources.none')}</span>;
+  const label = tr(`common.sources.${source}`, { defaultValue: source });
+  return <span className="mono muted">{label}</span>;
 }
 
 export function Bar({ value, max = 100 }: { value: number; max?: number }) {
-  const pct = Math.max(0, Math.min(100, (value / max) * 100));
-  return <div className="bar" role="img" aria-label={`${Math.round(pct)} percent`}><i style={{ width: `${pct}%` }} /></div>;
+  const { t: tr } = useTranslation();
+  const pct = max <= 0 ? 0 : Math.max(0, Math.min(100, (value / max) * 100));
+  return (
+    <div className="bar" role="img" aria-label={tr('common.percentAria', { pct: Math.round(pct) })}>
+      <i style={{ width: `${pct}%` }} />
+    </div>
+  );
 }
 
 export function Panel({ title, aside, children, className = '' }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`panel ${className}`}>
+    <section className={`panel ${className}`.trim()}>
       {title !== undefined && (
         <div className="panel-head">
           <span className="mono">{title}</span>
@@ -35,7 +48,7 @@ export function Panel({ title, aside, children, className = '' }: { title?: Reac
 
 export function Stat({ label, value, sub, inverse, children }: { label: string; value: ReactNode; sub?: ReactNode; inverse?: boolean; children?: ReactNode }) {
   return (
-    <section className={`panel stat ${inverse ? 'inverse' : ''}`}>
+    <section className={`panel stat ${inverse ? 'inverse' : ''}`.trim()}>
       <span className="mono">{label}</span>
       <span className="big">{value}</span>
       {sub !== undefined && <span className="mono small">{sub}</span>}
@@ -47,7 +60,7 @@ export function Stat({ label, value, sub, inverse, children }: { label: string; 
 export function PageHead({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
   return (
     <div className="page-head">
-      <div>
+      <div style={{ minWidth: 0 }}>
         <div className="mono muted" style={{ marginBottom: 6 }}>{kicker}</div>
         <h1 className="display h1">{title}</h1>
       </div>
@@ -56,28 +69,40 @@ export function PageHead({ kicker, title, children }: { kicker: string; title: s
   );
 }
 
-export function Loading({ what = 'Loading' }: { what?: string }) {
-  return <div className="notice mono" role="status">{what}...</div>;
+export function Loading({ what }: { what?: string }) {
+  const { t: tr } = useTranslation();
+  return <div className="notice mono" role="status">{what ?? tr('common.loading')}...</div>;
 }
 
 export function ErrorBox({ error, onRetry }: { error: ApiError | Error | null; onRetry?: () => void }) {
+  const { t: tr } = useTranslation();
   if (!error) return null;
   return (
     <div className="error between" role="alert">
       <span>{error.message}</span>
-      {onRetry && <button className="btn" onClick={onRetry}>Try again</button>}
+      {onRetry && <button type="button" className="btn" onClick={onRetry}>{tr('common.tryAgain')}</button>}
     </div>
   );
 }
 
-/** Picks the learner's language from a localized field, falling back to English. */
-export function t(text: { en: string; kn?: string; hi?: string } | null | undefined, lang: Lang): string {
+/** Picks the active language from an API localized field (`{ en, kn?, hi? }`), falling back to English. */
+export function pickLang(text: { en: string; kn?: string; hi?: string } | null | undefined, lang: Lang): string {
   if (!text) return '';
-  return text[lang] ?? text.en;
+  const candidate = text[lang];
+  return candidate && candidate.trim().length > 0 ? candidate : text.en;
+}
+
+export const t = pickLang;
+
+export function dateLocale(lang?: string): string {
+  const active = lang ?? i18n.language;
+  if (active === 'kn') return 'kn-IN';
+  if (active === 'hi') return 'hi-IN';
+  return 'en-GB';
 }
 
 export function shortDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(iso).toLocaleDateString(dateLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 /** Renders a page's loading and error states, then the content once data is there. */
@@ -85,4 +110,20 @@ export function Async<T>({ state, children }: { state: { data: T | null; error: 
   if (state.error) return <ErrorBox error={state.error} onRetry={state.reload} />;
   if (state.loading || !state.data) return <Loading />;
   return <>{children(state.data)}</>;
+}
+
+/**
+ * Goes back one page. The desktop exam window has no browser back button, so every page needs its own.
+ * When the page was opened directly (no history), it goes to `fallback` instead of doing nothing.
+ */
+export function BackButton({ fallback = '/' }: { fallback?: string }) {
+  const { t: tr } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const canGoBack = location.key !== 'default';
+  return (
+    <button type="button" className="btn back-btn" onClick={() => { if (canGoBack) navigate(-1); else navigate(fallback); }} aria-label={tr('common.back')}>
+      <span aria-hidden="true">&larr;</span> {tr('common.back')}
+    </button>
+  );
 }

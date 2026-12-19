@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import i18n from '../i18n';
 
 /** An API failure, with the stable code and field details from the error envelope. */
 export class ApiError extends Error {
@@ -19,7 +20,7 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
     | { success: true; data: T }
     | { success: false; error: { message: string; code: string; details?: unknown } }
     | null;
-  if (!json) throw new ApiError(res.status, 'BAD_RESPONSE', `The server sent no data (${res.status})`);
+  if (!json) throw new ApiError(res.status, 'BAD_RESPONSE', i18n.t('common.noServerData', { status: res.status }));
   if (!json.success) throw new ApiError(res.status, json.error.code, json.error.message, json.error.details);
   return json.data;
 }
@@ -42,7 +43,7 @@ export function useApi<T>(path: string | null) {
     try {
       setData(await get<T>(path));
     } catch (err) {
-      setError(err instanceof ApiError ? err : new ApiError(0, 'NETWORK', 'Could not reach the server'));
+      setError(err instanceof ApiError ? err : new ApiError(0, 'NETWORK', i18n.t('common.networkError')));
     } finally {
       setLoading(false);
     }

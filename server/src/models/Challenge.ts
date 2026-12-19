@@ -7,6 +7,19 @@ export const CHALLENGE_TYPES = ['code', 'explain', 'predict-output', 'mcq'] as c
  * `irtB` is the difficulty on the logit scale used by the adaptive engine: the calibrated value
  * when there is enough history, otherwise the kit's published difficulty.
  */
+const testSchema = {
+  type: [
+    {
+      _id: false,
+      args: { type: Schema.Types.Mixed, required: true },
+      expected: { type: Schema.Types.Mixed },
+      setup: { type: Schema.Types.Mixed },
+      label: { en: { type: String, required: true }, kn: { type: String } }
+    }
+  ],
+  default: undefined
+};
+
 const challengeSchema = new Schema(
   {
     _id: { type: String, required: true },
@@ -25,18 +38,24 @@ const challengeSchema = new Schema(
     fileName: { type: String },
     entry: { type: String },
     harness: { type: String, default: '' },
-    hiddenTests: {
+    hiddenTests: testSchema,
+    /** Alternative tasks for the same item. A learner sees the base item or one of these, by seed. */
+    variants: {
       type: [
         {
           _id: false,
-          args: { type: Schema.Types.Mixed, required: true },
-          expected: { type: Schema.Types.Mixed },
-          setup: { type: Schema.Types.Mixed },
-          label: { en: { type: String, required: true }, kn: { type: String } }
+          title: { en: String, kn: String },
+          prompt: { en: { type: String, required: true }, kn: String },
+          entry: String,
+          starterCode: String,
+          harness: String,
+          hiddenTests: testSchema
         }
       ],
       default: undefined
     },
+    /** True for tasks written by the model, verified by the server and approved by a person. */
+    generated: { type: Boolean, default: false },
     rubric: { type: [{ _id: false, criterion: String, description: String }], default: undefined },
     kitDifficulty: { type: Number },
     irtB: { type: Number, required: true },

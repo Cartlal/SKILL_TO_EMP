@@ -23,7 +23,23 @@ export function calibrateItems(responses: ItemResponse[]): Map<string, number> {
   }
 
   const result = new Map<string, number>();
-  // TODO(human): for each item in `tally` with at least MIN_RESPONSES_FOR_CALIBRATION answers,
-  // turn its correct/total counts into a difficulty b and store it in `result`.
+  for (const [itemId, { correct, total }] of tally) {
+    if (total < MIN_RESPONSES_FOR_CALIBRATION) continue;
+    result.set(itemId, difficultyFromCounts(correct, total));
+  }
   return result;
+}
+
+/** Difficulty is kept inside this range so a perfect or empty record cannot produce an infinite value. */
+const B_LIMIT = 4;
+
+/**
+ * Logit difficulty from a pass rate: b = -ln(p / (1 - p)), so an item most people get right
+ * has a negative b. Half a pseudo-answer on each side keeps p away from 0 and 1.
+ */
+export function difficultyFromCounts(correct: number, total: number): number {
+  const p = (correct + 0.5) / (total + 1);
+  const b = -Math.log(p / (1 - p));
+  // Adding 0 turns a negative zero into 0.
+  return Math.round(Math.max(-B_LIMIT, Math.min(B_LIMIT, b)) * 100) / 100 + 0;
 }

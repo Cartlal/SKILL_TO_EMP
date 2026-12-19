@@ -71,8 +71,10 @@ export const candidateDetailSchema = z.object({
   }),
   integrity: z.object({
     unproctored: z.boolean(),
+    tier: z.enum(['standard', 'secure']),
+    flags: z.array(z.string()),
     pasteEvents: z.number().int(),
-    spotCheck: z.enum(['passed', 'failed', 'not-taken']),
+    spotCheck: z.enum(['passed', 'failed', 'pending', 'not-taken']),
     chainIntact: z.boolean()
   }),
   auditNote: z.string()

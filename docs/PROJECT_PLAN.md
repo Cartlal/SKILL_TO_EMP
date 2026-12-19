@@ -90,7 +90,7 @@ Product scope:
 - Colleges and companies as co-signers; DigiLocker-style integration.
 
 Platform scope:
-- Native Android app (Kotlin or React Native) and iOS app.
+- Native Android app (Kotlin or React Native) and iOS app. The desktop exam app is in scope; mobile stays a PWA.
 - Indian languages beyond Kannada, plus Hindi if time allows (Tamil, Telugu, Marathi and others are later).
 - Case questions, simulations and mentor-reviewed mini-projects.
 - A real bias audit on real, consented users. Phase 2 audits mock data only.
@@ -185,7 +185,7 @@ Rules:
 - Kannada and English prompts for every Must feature; untimed mode, large text, screen-reader labels.
 - Initial JavaScript under 250 KB; challenges pre-cached; answers queued offline.
 - Four-fifths rule check on pass rates by language and device; counterfactual test (same explanation in EN and KN).
-- No webcam proctoring. Integrity signals are shown to recruiters as context and never auto-reject.
+- No webcam proctoring. Integrity signals are shown to recruiters as context and never auto-reject. A Rust desktop exam app (Tauri) earns an optional `secure` tier; see `docs/DESKTOP_AND_INTEGRITY.md`.
 - "Request human review" on any skill level.
 
 ## 10. Milestones

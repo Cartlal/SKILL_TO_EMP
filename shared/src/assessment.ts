@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { integritySignalsSchema, signedReportSchema } from './integrity.js';
 import {
   explanationSchema, isoDateSchema, levelLabelSchema, levelSchema, localizedSchema, objectIdSchema, skillIdSchema
 } from './common.js';
@@ -42,13 +43,17 @@ export const submitBodySchema = z
     code: z.string().max(20000).optional(),
     answer: z.string().max(2000).optional(),
     explanation: explanationSchema.optional(),
-    signals: z
-      .object({ pasteCount: z.number().int().min(0), timeMs: z.number().int().min(0), tabSwitches: z.number().int().min(0) })
-      .partial()
-      .optional()
+    signals: integritySignalsSchema.optional(),
+    deviceReport: signedReportSchema.optional()
   })
   .refine((b) => b.code !== undefined || b.answer !== undefined, { message: 'Send code or answer' });
-export const submitResultSchema = z.object({ attemptId: objectIdSchema, resultReady: z.boolean(), hasNext: z.boolean() });
+export const submitResultSchema = z.object({
+  attemptId: objectIdSchema,
+  resultReady: z.boolean(),
+  hasNext: z.boolean(),
+  /** Set when a short follow-up question about the learner's own code is waiting (see spot checks). */
+  spotCheckId: z.string().optional()
+});
 
 /** GET /attempts/:id/result and GET /skills/me/:skillId/why (M3). */
 export const attemptResultSchema = z.object({
@@ -103,6 +108,7 @@ export const syncBodySchema = z.object({
     .min(1)
     .max(20)
 });
+export type SyncBody = z.infer<typeof syncBodySchema>;
 export const syncResultSchema = z.object({
   accepted: z.array(z.object({ clientAttemptId: z.string(), attemptId: objectIdSchema })),
   duplicates: z.array(z.string()),

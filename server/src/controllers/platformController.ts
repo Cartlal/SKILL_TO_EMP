@@ -30,6 +30,25 @@ export function createPlatformController(s: Services) {
     rebuild: asyncHandler(async (req, res) => ok(res, await s.home.rebuild(await learner(req)))),
     milestone: asyncHandler(async (req, res) => ok(res, await s.home.startMilestone(await learner(req), Number(req.params.n)), 201)),
 
+    // Follow-up questions about the learner's own code
+    spotPending: asyncHandler(async (req, res) => ok(res, await s.spotChecks.pending(await learner(req)))),
+    spotGet: asyncHandler(async (req, res) => ok(res, await s.spotChecks.get(await learner(req), p(req, 'id')))),
+    spotAnswer: asyncHandler(async (req, res) => ok(res, await s.spotChecks.answer(await learner(req), p(req, 'id'), (req.body as { explanation: { text: string; lang: string; inputMode: string } }).explanation))),
+
+    // Learning library and pressure checks
+    learnCategories: asyncHandler(async (req, res) => ok(res, await s.learning.categories(await learner(req)))),
+    learnTopics: asyncHandler(async (req, res) => ok(res, await s.learning.topics(await learner(req), req.query as { category?: string; q?: string }))),
+    learnTopic: asyncHandler(async (req, res) => ok(res, await s.learning.topic(await learner(req), p(req, 'slug')))),
+    learnOpen: asyncHandler(async (req, res) => ok(res, await s.learning.open(await learner(req), p(req, 'slug')))),
+    learnStart: asyncHandler(async (req, res) => ok(res, await s.learning.startCheck(await learner(req), p(req, 'slug')), 201)),
+    learnCheck: asyncHandler(async (req, res) => ok(res, await s.learning.get(await learner(req), p(req, 'id')))),
+    learnAnswer: asyncHandler(async (req, res) => ok(res, await s.learning.answer(await learner(req), p(req, 'id'), req.body as { stage: 1 | 2; text: string }))),
+    learnProgress: asyncHandler(async (req, res) => ok(res, await s.learning.progress(await learner(req)))),
+
+    // Desktop exam app
+    registerDevice: asyncHandler(async (req, res) => ok(res, await s.integrity.registerDevice(await learner(req), req.body as { deviceId: string; publicKey: string }), 201)),
+    myDevices: asyncHandler(async (req, res) => ok(res, await s.integrity.myDevices(await learner(req)))),
+
     // B6 credentials
     issue: asyncHandler(async (req, res) => ok(res, await s.credentials.issue(await learner(req)), 201)),
     myCredential: asyncHandler(async (req, res) => ok(res, await s.credentials.mine(await learner(req)))),
@@ -61,9 +80,16 @@ export function createPlatformController(s: Services) {
     fairnessLatest: asyncHandler(async (_req, res) => ok(res, await s.admin.latestFairness())),
     itemStats: asyncHandler(async (_req, res) => ok(res, await s.admin.itemStats())),
     reviews: asyncHandler(async (_req, res) => ok(res, await s.admin.reviews())),
+    genChallenge: asyncHandler(async (req, res) => ok(res, await s.codeChallenges.generate(String(req.body.skillId), Number(req.body.difficulty)), 201)),
+    genChallenges: asyncHandler(async (_req, res) => ok(res, await s.codeChallenges.list())),
+    genApprove: asyncHandler(async (req, res) => ok(res, await s.codeChallenges.approve(p(req, 'id'), (await actorOf(req, s)).label))),
+    genReject: asyncHandler(async (req, res) => ok(res, await s.codeChallenges.reject(p(req, 'id'), String(req.body.note), (await actorOf(req, s)).label))),
+    reviewDetail: asyncHandler(async (req, res) => ok(res, await s.admin.reviewDetail(p(req, 'id')))),
+    reviewRecheck: asyncHandler(async (req, res) => ok(res, await s.admin.recheckReview(p(req, 'id')))),
+    myReviews: asyncHandler(async (req, res) => ok(res, await s.admin.myReviews(await learner(req)))),
     resolveReview: asyncHandler(async (req, res) => {
       const a = await actorOf(req, s);
-      ok(res, await s.admin.resolveReview(p(req, 'id'), req.body as { resolution: string; newLevel?: number }, a.label));
+      ok(res, await s.admin.resolveReview(p(req, 'id'), req.body as { resolution: string; decision?: 'confirm' | 'change' | 'reject'; newLevel?: number }, a.label));
     }),
     auditLog: asyncHandler(async (req, res) => ok(res, await s.admin.auditLog(req.query as unknown as { page: number; pageSize: number }))),
 

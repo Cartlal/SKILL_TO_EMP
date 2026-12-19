@@ -1982,6 +1982,10 @@
                         "type": "integer",
                         "minimum": 0
                       },
+                      "largestPaste": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
                       "timeMs": {
                         "type": "integer",
                         "minimum": 0
@@ -1989,8 +1993,101 @@
                       "tabSwitches": {
                         "type": "integer",
                         "minimum": 0
+                      },
+                      "blurMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "keystrokes": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "corrections": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "longestPauseMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "pauseCount": {
+                        "type": "integer",
+                        "minimum": 0
                       }
                     },
+                    "additionalProperties": false
+                  },
+                  "deviceReport": {
+                    "type": "object",
+                    "properties": {
+                      "report": {
+                        "type": "object",
+                        "properties": {
+                          "v": {
+                            "type": "number",
+                            "enum": [
+                              1
+                            ]
+                          },
+                          "deviceId": {
+                            "type": "string",
+                            "minLength": 16,
+                            "maxLength": 16
+                          },
+                          "attemptId": {
+                            "type": "string"
+                          },
+                          "startedAt": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "endedAt": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "blockedCategories": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "maxItems": 20
+                          },
+                          "blockedScans": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "focusLostCount": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "focusLostMs": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "v",
+                          "deviceId",
+                          "attemptId",
+                          "startedAt",
+                          "endedAt",
+                          "blockedCategories",
+                          "blockedScans",
+                          "focusLostCount",
+                          "focusLostMs"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "signature": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "report",
+                      "signature"
+                    ],
                     "additionalProperties": false
                   }
                 },
@@ -2025,6 +2122,9 @@
                         },
                         "hasNext": {
                           "type": "boolean"
+                        },
+                        "spotCheckId": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -2239,7 +2339,7 @@
     "/api/challenges/offline-pack": {
       "get": {
         "summary": "Up to 3 items and a signed pack token",
-        "description": "Screen: M6, M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M6, M2. Access: learner. Status: live.",
         "tags": [
           "challenges"
         ],
@@ -2414,7 +2514,7 @@
     "/api/attempts/sync": {
       "post": {
         "summary": "Upload offline answers; idempotent",
-        "description": "Screen: M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M2. Access: learner. Status: live.",
         "tags": [
           "attempts"
         ],
@@ -3582,6 +3682,14 @@
                                   "answered",
                                   "skipped"
                                 ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "ai",
+                                  "template"
+                                ],
+                                "default": "template"
                               }
                             },
                             "required": [
@@ -3868,6 +3976,14 @@
                                   "answered",
                                   "skipped"
                                 ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "ai",
+                                  "template"
+                                ],
+                                "default": "template"
                               }
                             },
                             "required": [
@@ -4154,6 +4270,14 @@
                                   "answered",
                                   "skipped"
                                 ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "ai",
+                                  "template"
+                                ],
+                                "default": "template"
                               }
                             },
                             "required": [
@@ -4494,6 +4618,14 @@
                                   "answered",
                                   "skipped"
                                 ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "ai",
+                                  "template"
+                                ],
+                                "default": "template"
                               }
                             },
                             "required": [
@@ -5411,6 +5543,1593 @@
             "description": "Success",
             "content": {
               "application/pdf": {}
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/spot-checks/pending": {
+      "get": {
+        "summary": "Follow-up questions about your own code that are waiting",
+        "description": "Screen: M3, M6. Access: learner. Status: live.",
+        "tags": [
+          "spot-checks"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "skillId",
+                              "createdAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/spot-checks/{id}": {
+      "get": {
+        "summary": "One follow-up question with the lines of your code it is about",
+        "description": "Screen: M3. Access: learner. Status: live.",
+        "tags": [
+          "spot-checks"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "passed",
+                            "failed"
+                          ]
+                        },
+                        "question": {
+                          "type": "string"
+                        },
+                        "excerpt": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "no": {
+                                "type": "integer"
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "asked": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "no",
+                              "text",
+                              "asked"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "skillId",
+                        "status",
+                        "question",
+                        "excerpt",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/spot-checks/{id}/answer": {
+      "post": {
+        "summary": "Answer a follow-up question; never lowers a level",
+        "description": "Screen: M3. Access: learner. Status: live.",
+        "tags": [
+          "spot-checks"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "explanation": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "lang": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "kn",
+                          "hi"
+                        ]
+                      },
+                      "inputMode": {
+                        "type": "string",
+                        "enum": [
+                          "voice",
+                          "typed"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "lang",
+                      "inputMode"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "explanation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "passed",
+                            "failed"
+                          ]
+                        },
+                        "ticks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "criterion": {
+                                "type": "string"
+                              },
+                              "met": {
+                                "type": "string",
+                                "enum": [
+                                  "yes",
+                                  "partial",
+                                  "no"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "criterion",
+                              "met"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "ticks",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/integrity/devices": {
+      "post": {
+        "summary": "Register the desktop exam app public key",
+        "description": "Screen: Desktop. Access: learner. Status: live.",
+        "tags": [
+          "integrity"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "deviceId": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 16
+                  },
+                  "publicKey": {
+                    "type": "string",
+                    "minLength": 40,
+                    "maxLength": 50
+                  }
+                },
+                "required": [
+                  "deviceId",
+                  "publicKey"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string"
+                        },
+                        "registeredAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "deviceId",
+                        "registeredAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/integrity/devices/me": {
+      "get": {
+        "summary": "Desktop installs registered for this learner",
+        "description": "Screen: Desktop. Access: learner. Status: live.",
+        "tags": [
+          "integrity"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "devices": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deviceId": {
+                                "type": "string"
+                              },
+                              "registeredAt": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "deviceId",
+                              "registeredAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "devices"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/categories": {
+      "get": {
+        "summary": "Learning areas with how many topics are completed",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "categories": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "topics": {
+                                "type": "integer"
+                              },
+                              "completed": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "note",
+                              "topics",
+                              "completed"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "totals": {
+                          "type": "object",
+                          "properties": {
+                            "topics": {
+                              "type": "integer"
+                            },
+                            "completed": {
+                              "type": "integer"
+                            },
+                            "studying": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "topics",
+                            "completed",
+                            "studying"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "categories",
+                        "totals"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/topics": {
+      "get": {
+        "summary": "Topics of one area, or a search by title, with the learner status",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "categorySlug": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "searchQuery": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "new",
+                                  "studying",
+                                  "ready",
+                                  "completed"
+                                ]
+                              },
+                              "openedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                              },
+                              "readyAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                              },
+                              "completedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                              },
+                              "bestScore": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "attempts": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "title",
+                              "categorySlug",
+                              "category",
+                              "searchQuery",
+                              "status",
+                              "openedAt",
+                              "readyAt",
+                              "completedAt",
+                              "bestScore",
+                              "attempts"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/topics/{slug}": {
+      "get": {
+        "summary": "One topic with the learner status",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "categorySlug": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "searchQuery": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "new",
+                            "studying",
+                            "ready",
+                            "completed"
+                          ]
+                        },
+                        "openedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "readyAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "completedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "bestScore": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "attempts": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "title",
+                        "categorySlug",
+                        "category",
+                        "searchQuery",
+                        "status",
+                        "openedAt",
+                        "readyAt",
+                        "completedAt",
+                        "bestScore",
+                        "attempts"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/topics/{slug}/open": {
+      "post": {
+        "summary": "Start studying a topic; the check unlocks after the study time",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "categorySlug": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "searchQuery": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "new",
+                            "studying",
+                            "ready",
+                            "completed"
+                          ]
+                        },
+                        "openedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "readyAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "completedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "bestScore": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "attempts": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "title",
+                        "categorySlug",
+                        "category",
+                        "searchQuery",
+                        "status",
+                        "openedAt",
+                        "readyAt",
+                        "completedAt",
+                        "bestScore",
+                        "attempts"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/topics/{slug}/check": {
+      "post": {
+        "summary": "Start the timed, written check for a studied topic",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "topicSlug": {
+                          "type": "string"
+                        },
+                        "topicTitle": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "scenario",
+                            "estimate",
+                            "spot-the-flaw",
+                            "prioritise"
+                          ]
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": [
+                            "ai",
+                            "bank"
+                          ]
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "stage1",
+                            "stage2",
+                            "passed",
+                            "failed"
+                          ]
+                        },
+                        "stage": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "enum": [
+                                1
+                              ]
+                            },
+                            {
+                              "type": "number",
+                              "enum": [
+                                2
+                              ]
+                            }
+                          ]
+                        },
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "twist": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "seconds": {
+                          "type": "integer"
+                        },
+                        "deadline": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "minWords": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "topicSlug",
+                        "topicTitle",
+                        "kind",
+                        "source",
+                        "state",
+                        "stage",
+                        "prompt",
+                        "twist",
+                        "seconds",
+                        "deadline",
+                        "minWords"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/checks/{id}": {
+      "get": {
+        "summary": "An open check with its deadline",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "topicSlug": {
+                          "type": "string"
+                        },
+                        "topicTitle": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "scenario",
+                            "estimate",
+                            "spot-the-flaw",
+                            "prioritise"
+                          ]
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": [
+                            "ai",
+                            "bank"
+                          ]
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "stage1",
+                            "stage2",
+                            "passed",
+                            "failed"
+                          ]
+                        },
+                        "stage": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "enum": [
+                                1
+                              ]
+                            },
+                            {
+                              "type": "number",
+                              "enum": [
+                                2
+                              ]
+                            }
+                          ]
+                        },
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "twist": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "seconds": {
+                          "type": "integer"
+                        },
+                        "deadline": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "minWords": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "topicSlug",
+                        "topicTitle",
+                        "kind",
+                        "source",
+                        "state",
+                        "stage",
+                        "prompt",
+                        "twist",
+                        "seconds",
+                        "deadline",
+                        "minWords"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/checks/{id}/answer": {
+      "post": {
+        "summary": "Answer stage 1 or stage 2; stage 2 completes the topic when passed",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          2
+                        ]
+                      }
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000
+                  }
+                },
+                "required": [
+                  "stage",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "topicSlug": {
+                              "type": "string"
+                            },
+                            "topicTitle": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "scenario",
+                                "estimate",
+                                "spot-the-flaw",
+                                "prioritise"
+                              ]
+                            },
+                            "source": {
+                              "type": "string",
+                              "enum": [
+                                "ai",
+                                "bank"
+                              ]
+                            },
+                            "state": {
+                              "type": "string",
+                              "enum": [
+                                "stage1",
+                                "stage2",
+                                "passed",
+                                "failed"
+                              ]
+                            },
+                            "stage": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "enum": [
+                                    1
+                                  ]
+                                },
+                                {
+                                  "type": "number",
+                                  "enum": [
+                                    2
+                                  ]
+                                }
+                              ]
+                            },
+                            "prompt": {
+                              "type": "string"
+                            },
+                            "twist": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seconds": {
+                              "type": "integer"
+                            },
+                            "deadline": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "minWords": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "topicSlug",
+                            "topicTitle",
+                            "kind",
+                            "source",
+                            "state",
+                            "stage",
+                            "prompt",
+                            "twist",
+                            "seconds",
+                            "deadline",
+                            "minWords"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "passed": {
+                              "type": "boolean"
+                            },
+                            "score": {
+                              "type": "integer"
+                            },
+                            "stages": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "stage": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "enum": [
+                                          1
+                                        ]
+                                      },
+                                      {
+                                        "type": "number",
+                                        "enum": [
+                                          2
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "inTime": {
+                                    "type": "boolean"
+                                  },
+                                  "score": {
+                                    "type": "integer"
+                                  },
+                                  "ticks": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "criterion": {
+                                          "type": "string"
+                                        },
+                                        "met": {
+                                          "type": "string",
+                                          "enum": [
+                                            "yes",
+                                            "partial",
+                                            "no"
+                                          ]
+                                        },
+                                        "note": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "criterion",
+                                        "met",
+                                        "note"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "stage",
+                                  "inTime",
+                                  "score",
+                                  "ticks"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "topic": {
+                              "type": "object",
+                              "properties": {
+                                "slug": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "categorySlug": {
+                                  "type": "string"
+                                },
+                                "category": {
+                                  "type": "string"
+                                },
+                                "searchQuery": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "new",
+                                    "studying",
+                                    "ready",
+                                    "completed"
+                                  ]
+                                },
+                                "openedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "nullable": true
+                                },
+                                "readyAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "nullable": true
+                                },
+                                "completedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "nullable": true
+                                },
+                                "bestScore": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "attempts": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "slug",
+                                "title",
+                                "categorySlug",
+                                "category",
+                                "searchQuery",
+                                "status",
+                                "openedAt",
+                                "readyAt",
+                                "completedAt",
+                                "bestScore",
+                                "attempts"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "passed",
+                            "score",
+                            "stages",
+                            "message",
+                            "topic"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "next",
+                        "result"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/progress/me": {
+      "get": {
+        "summary": "Topics completed and studying, with the latest completions",
+        "description": "Screen: Learn, M6. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "completed": {
+                          "type": "integer"
+                        },
+                        "studying": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "percent": {
+                          "type": "integer"
+                        },
+                        "recent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "completedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "score": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "title",
+                              "completedAt",
+                              "score"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "completed",
+                        "studying",
+                        "total",
+                        "percent",
+                        "recent"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
             }
           },
           "401": {
@@ -6641,6 +8360,19 @@
                             "unproctored": {
                               "type": "boolean"
                             },
+                            "tier": {
+                              "type": "string",
+                              "enum": [
+                                "standard",
+                                "secure"
+                              ]
+                            },
+                            "flags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
                             "pasteEvents": {
                               "type": "integer"
                             },
@@ -6649,6 +8381,7 @@
                               "enum": [
                                 "passed",
                                 "failed",
+                                "pending",
                                 "not-taken"
                               ]
                             },
@@ -6658,6 +8391,8 @@
                           },
                           "required": [
                             "unproctored",
+                            "tier",
+                            "flags",
                             "pasteEvents",
                             "spotCheck",
                             "chainIntact"
@@ -8117,7 +9852,901 @@
         }
       }
     },
+    "/api/admin/challenges/generate": {
+      "post": {
+        "summary": "Ask the model for a code task; it is verified by the server and waits for review",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "skillId": {
+                    "type": "string",
+                    "pattern": "^S\\d{2}$"
+                  },
+                  "difficulty": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "skillId",
+                  "difficulty"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "difficulty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending-review",
+                            "approved",
+                            "rejected",
+                            "failed-verification"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "entry": {
+                          "type": "string"
+                        },
+                        "starterCode": {
+                          "type": "string"
+                        },
+                        "tests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "args": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "expected": {},
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "args",
+                              "label"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "solution": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "ok": {
+                                "type": "boolean"
+                              },
+                              "detail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "ok",
+                              "detail"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "challengeId": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "note": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "skillId",
+                        "difficulty",
+                        "status",
+                        "title",
+                        "prompt",
+                        "entry",
+                        "starterCode",
+                        "tests",
+                        "solution",
+                        "checks",
+                        "challengeId",
+                        "note",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/challenges/generated": {
+      "get": {
+        "summary": "Generated code tasks with their verification results",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "difficulty": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 5
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "pending-review",
+                                  "approved",
+                                  "rejected",
+                                  "failed-verification"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "entry": {
+                                "type": "string"
+                              },
+                              "starterCode": {
+                                "type": "string"
+                              },
+                              "tests": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "args": {
+                                      "type": "array",
+                                      "items": {}
+                                    },
+                                    "expected": {},
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "args",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "solution": {
+                                "type": "string"
+                              },
+                              "checks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "ok": {
+                                      "type": "boolean"
+                                    },
+                                    "detail": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "ok",
+                                    "detail"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "challengeId": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "note": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "skillId",
+                              "difficulty",
+                              "status",
+                              "title",
+                              "prompt",
+                              "entry",
+                              "starterCode",
+                              "tests",
+                              "solution",
+                              "checks",
+                              "challengeId",
+                              "note",
+                              "createdAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/challenges/generated/{id}/approve": {
+      "post": {
+        "summary": "Approve a verified task into the challenge bank",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "difficulty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending-review",
+                            "approved",
+                            "rejected",
+                            "failed-verification"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "entry": {
+                          "type": "string"
+                        },
+                        "starterCode": {
+                          "type": "string"
+                        },
+                        "tests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "args": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "expected": {},
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "args",
+                              "label"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "solution": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "ok": {
+                                "type": "boolean"
+                              },
+                              "detail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "ok",
+                              "detail"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "challengeId": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "note": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "skillId",
+                        "difficulty",
+                        "status",
+                        "title",
+                        "prompt",
+                        "entry",
+                        "starterCode",
+                        "tests",
+                        "solution",
+                        "checks",
+                        "challengeId",
+                        "note",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/challenges/generated/{id}/reject": {
+      "post": {
+        "summary": "Reject a generated task with a note",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "difficulty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending-review",
+                            "approved",
+                            "rejected",
+                            "failed-verification"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "entry": {
+                          "type": "string"
+                        },
+                        "starterCode": {
+                          "type": "string"
+                        },
+                        "tests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "args": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "expected": {},
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "args",
+                              "label"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "solution": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "ok": {
+                                "type": "boolean"
+                              },
+                              "detail": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "ok",
+                              "detail"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "challengeId": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "note": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "skillId",
+                        "difficulty",
+                        "status",
+                        "title",
+                        "prompt",
+                        "entry",
+                        "starterCode",
+                        "tests",
+                        "solution",
+                        "checks",
+                        "challengeId",
+                        "note",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
     "/api/admin/reviews/{id}": {
+      "get": {
+        "summary": "Evidence behind a review: the answer, rubric result and integrity context",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{24}$"
+                        },
+                        "pseudonym": {
+                          "type": "string"
+                        },
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "skillName": {
+                          "type": "string"
+                        },
+                        "currentLevel": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "resolved"
+                          ]
+                        },
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "confirm",
+                            "change",
+                            "reject"
+                          ],
+                          "nullable": true
+                        },
+                        "resolution": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "newLevel": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4,
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "attempt": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{24}$"
+                            },
+                            "challengeTitle": {
+                              "type": "string"
+                            },
+                            "task": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "explanation": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "testsPassed": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "testsTotal": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "score": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "level": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4,
+                              "nullable": true
+                            },
+                            "scoredBy": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "ticks": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "criterion": {
+                                    "type": "string"
+                                  },
+                                  "met": {
+                                    "type": "string",
+                                    "enum": [
+                                      "yes",
+                                      "partial",
+                                      "no"
+                                    ]
+                                  },
+                                  "quote": {
+                                    "type": "string"
+                                  },
+                                  "note": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "criterion",
+                                  "met",
+                                  "quote",
+                                  "note"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "integrityFlags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "challengeTitle",
+                            "task",
+                            "code",
+                            "explanation",
+                            "testsPassed",
+                            "testsTotal",
+                            "score",
+                            "level",
+                            "scoredBy",
+                            "ticks",
+                            "integrityFlags"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "pseudonym",
+                        "skillId",
+                        "skillName",
+                        "currentLevel",
+                        "reason",
+                        "status",
+                        "decision",
+                        "resolution",
+                        "newLevel",
+                        "createdAt",
+                        "attempt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
       "patch": {
         "summary": "Resolve a review request",
         "description": "Screen: not in Figma. Access: admin. Status: live.",
@@ -8135,6 +10764,14 @@
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 500
+                  },
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "confirm",
+                      "change",
+                      "reject"
+                    ]
                   },
                   "newLevel": {
                     "type": "integer",
@@ -8242,6 +10879,229 @@
         }
       }
     },
+    "/api/admin/reviews/{id}/recheck": {
+      "post": {
+        "summary": "Score the reviewed answer again with the model; changes nothing",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "score": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "level": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4,
+                          "nullable": true
+                        },
+                        "scoredBy": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "ticks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "criterion": {
+                                "type": "string"
+                              },
+                              "met": {
+                                "type": "string",
+                                "enum": [
+                                  "yes",
+                                  "partial",
+                                  "no"
+                                ]
+                              },
+                              "quote": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "criterion",
+                              "met",
+                              "quote",
+                              "note"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "differs": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "available",
+                        "message",
+                        "score",
+                        "level",
+                        "scoredBy",
+                        "ticks",
+                        "differs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/reviews/me": {
+      "get": {
+        "summary": "My review requests and their outcome",
+        "description": "Screen: M3. Access: learner. Status: live.",
+        "tags": [
+          "reviews"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{24}$"
+                              },
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "open",
+                                  "resolved"
+                                ]
+                              },
+                              "decision": {
+                                "type": "string",
+                                "enum": [
+                                  "confirm",
+                                  "change",
+                                  "reject"
+                                ],
+                                "nullable": true
+                              },
+                              "resolution": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "newLevel": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4,
+                                "nullable": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "skillId",
+                              "reason",
+                              "status",
+                              "decision",
+                              "resolution",
+                              "newLevel",
+                              "createdAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
     "/api/admin/audit-log": {
       "get": {
         "summary": "Paged audit entries",
@@ -8291,7 +11151,9 @@
                                   "issue-credential",
                                   "revoke-credential",
                                   "export",
-                                  "resolve-review"
+                                  "resolve-review",
+                                  "approve-challenge",
+                                  "reject-challenge"
                                 ]
                               },
                               "target": {

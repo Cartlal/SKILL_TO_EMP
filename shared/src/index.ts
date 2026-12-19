@@ -28,3 +28,6 @@ export * from './credential.js';
 export * from './recruiter.js';
 export * from './institution.js';
 export * from './admin.js';
+export * from './integrity.js';
+export * from './spotcheck.js';
+export * from './learning.js';

@@ -28,7 +28,9 @@ export const projectSchema = z.object({
       code: z.string(),
       prompt: z.string(),
       criteria: z.array(z.object({ key: z.string(), label: z.string(), met: z.boolean().nullable() })),
-      state: z.enum(['open', 'answered', 'skipped'])
+      state: z.enum(['open', 'answered', 'skipped']),
+      /** `ai` when the model wrote the question from this code, `template` for the fixed fallback. */
+      source: z.enum(['ai', 'template']).default('template')
     })
   ),
   liveChange: z.object({

@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Window events and the exam commands only. No file system, shell or network plugins.","local":true,"windows":["main"],"permissions":["core:default"]}}

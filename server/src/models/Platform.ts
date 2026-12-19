@@ -56,7 +56,7 @@ const auditLogSchema = new Schema(
   {
     actorUserId: { type: Schema.Types.ObjectId, ref: 'User' },
     actor: { type: String, required: true },
-    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review'], required: true },
+    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge'], required: true },
     target: { type: String, required: true },
     at: { type: Date, default: () => new Date() }
   },
@@ -86,6 +86,7 @@ const projectSchema = new Schema(
         n: Number, file: String, code: String, prompt: String,
         criteria: [{ _id: false, key: String, label: String, met: { type: Boolean, default: null } }],
         state: { type: String, enum: ['open', 'answered', 'skipped'], default: 'open' },
+        source: { type: String, enum: ['ai', 'template'], default: 'template' },
         answer: { type: String }
       }
     ],

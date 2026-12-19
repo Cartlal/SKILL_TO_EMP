@@ -36,7 +36,7 @@ async function runOne(code, harness, entry, test) {
     const raw = await vm.runInContext(program(code, harness, entry, inputJson), context, { timeout: SYNC_TIMEOUT_MS });
     const parsed = JSON.parse(String(raw));
     if (parsed.error) return { passed: false, error: parsed.error };
-    return { passed: JSON.stringify(parsed.value) === JSON.stringify(test.expected) };
+    return { passed: JSON.stringify(parsed.value) === JSON.stringify(test.expected), value: parsed.value === undefined ? null : parsed.value };
   } catch (err) {
     return { passed: false, error: String(err && err.message ? err.message : err).slice(0, 200) };
   }

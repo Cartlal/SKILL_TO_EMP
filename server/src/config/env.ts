@@ -12,7 +12,9 @@ const envSchema = z.object({
   LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
   DEMO_PASSWORD: z.string().min(8).optional(),
   ISSUER_PRIVATE_KEY_PATH: z.string().default('keys/issuer_ed25519.pem'),
-  GITHUB_TOKEN: z.string().optional()
+  GITHUB_TOKEN: z.string().optional(),
+  /** 'false' turns off model-written questions; the written bank and templates are used instead. */
+  GENERATE_QUESTIONS: z.enum(['true', 'false']).default('true')
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -1,0 +1,46 @@
+import type { DeviceReport, IntegritySignals } from 'shared';
+
+/** Thresholds are deliberately generous: a flag is context for a person, not a verdict. */
+export const LIMITS = {
+  /** Faster than this on a code item is not plausible reading plus typing. */
+  minCodeSeconds: 20,
+  minOtherSeconds: 4,
+  pasteCount: 3,
+  largestPaste: 300,
+  tabSwitches: 5,
+  blurMs: 30_000,
+  focusLostCount: 3,
+  typedKeystrokes: 80,
+  pausesInBursts: 4
+} as const;
+
+export interface FlagInput {
+  type: string;
+  secondsTaken: number;
+  signals?: IntegritySignals;
+  /** A verified desktop report, when one was accepted. */
+  report?: DeviceReport;
+  /** How many other learners handed in the same code shape for this item. */
+  similarLearners?: number;
+  /** False when the explanation names nothing from the code. Undefined when it was not checked. */
+  explanationMentionsCode?: boolean;
+}
+
+/** Plain-language reasons, in a stable order. An empty list means nothing stood out. */
+export function computeFlags(input: FlagInput): string[] {
+  const flags: string[] = [];
+  const s = input.signals ?? {};
+  const minSeconds = input.type === 'code' ? LIMITS.minCodeSeconds : LIMITS.minOtherSeconds;
+  if (input.secondsTaken < minSeconds) flags.push('Answered faster than reading the question would normally allow');
+  if ((s.pasteCount ?? 0) >= LIMITS.pasteCount || (s.largestPaste ?? 0) >= LIMITS.largestPaste) flags.push('Large or repeated paste into the answer');
+  if ((s.tabSwitches ?? 0) >= LIMITS.tabSwitches || (s.blurMs ?? 0) >= LIMITS.blurMs) flags.push('Left the challenge screen several times');
+  const typedInOneRun = (s.keystrokes ?? 0) >= LIMITS.typedKeystrokes && ((s.corrections ?? 0) === 0 || ((s.corrections ?? 0) <= 1 && (s.pauseCount ?? 0) >= LIMITS.pausesInBursts));
+  if (typedInOneRun) flags.push('Long answer typed in one run with almost no corrections');
+  if ((input.similarLearners ?? 0) > 0) flags.push(`Code has the same shape as ${input.similarLearners} other learner${input.similarLearners === 1 ? '' : 's'}' answer${input.similarLearners === 1 ? '' : 's'}`);
+  if (input.explanationMentionsCode === false) flags.push('The explanation does not mention anything from the code');
+  if (input.report) {
+    if (input.report.blockedScans > 0) flags.push(`Blocked programs were running: ${input.report.blockedCategories.join(', ')}`);
+    if (input.report.focusLostCount >= LIMITS.focusLostCount) flags.push('The exam window lost focus several times');
+  }
+  return flags;
+}

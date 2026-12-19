@@ -14,7 +14,8 @@ async function start(): Promise<void> {
     llm: { apiKey: env.GEMINI_API_KEY || undefined, model: env.LLM_MODEL, timeoutMs: env.LLM_TIMEOUT_MS },
     issuerKeyPath: env.ISSUER_PRIVATE_KEY_PATH,
     publicOrigin: allowedOrigins[0] ?? 'http://localhost:5173',
-    githubToken: env.GITHUB_TOKEN || undefined
+    githubToken: env.GITHUB_TOKEN || undefined,
+    generateQuestions: env.GENERATE_QUESTIONS === 'true'
   }), {
     allowedOrigins,
     secureCookies: env.NODE_ENV === 'production'

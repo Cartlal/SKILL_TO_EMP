@@ -24,7 +24,12 @@ const reviewRequestSchema = new Schema(
     reason: { type: String, required: true },
     status: { type: String, enum: ['open', 'resolved'], default: 'open' },
     resolution: { type: String },
-    newLevel: { type: Number }
+    newLevel: { type: Number },
+    /** What the reviewer decided. Old reviews resolved before this field have none. */
+    decision: { type: String, enum: ['confirm', 'change', 'reject'] },
+    previousLevel: { type: Number },
+    resolvedBy: { type: String },
+    resolvedAt: { type: Date }
   },
   { versionKey: false, timestamps: true }
 );

@@ -1,0 +1,146 @@
+//! Exam mode: fullscreen lock, periodic rescans, focus tracking and the signed report.
+
+use integrity_core::keys::DeviceKey;
+use integrity_core::report::{build_report, sign_report, ReportInput, SignedReport};
+use integrity_core::scan::{scan_system, ScanResult};
+use std::sync::Mutex;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use tauri::{AppHandle, Emitter, Manager, State, Window, WindowEvent};
+
+const RESCAN_EVERY: Duration = Duration::from_secs(15);
+
+#[derive(Default)]
+pub struct ExamState {
+    active: bool,
+    /// Bumped on every start and end, so a stale scan thread knows to stop.
+    generation: u64,
+    attempt_id: String,
+    started_at: u64,
+    scans: Vec<ScanResult>,
+    focus_lost_count: u32,
+    focus_lost_ms: u64,
+    blurred_since: Option<Instant>,
+}
+
+fn now_ms() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+type Shared<'a> = State<'a, Mutex<ExamState>>;
+
+/// Starts exam mode for one attempt: locks the window and begins rescanning.
+#[tauri::command]
+pub fn start_exam(
+    app: AppHandle,
+    window: Window,
+    state: Shared<'_>,
+    attempt_id: String,
+) -> Result<ScanResult, String> {
+    let first = scan_system();
+    let generation = {
+        let mut s = state.lock().map_err(|_| "state unavailable")?;
+        if s.active {
+            return Err("An exam is already in progress".into());
+        }
+        *s = ExamState {
+            active: true,
+            generation: s.generation + 1,
+            attempt_id,
+            started_at: now_ms(),
+            scans: vec![first.clone()],
+            ..ExamState::default()
+        };
+        s.generation
+    };
+    let _ = window.set_fullscreen(true);
+    let _ = window.set_always_on_top(true);
+    spawn_rescans(app, generation);
+    Ok(first)
+}
+
+/// Ends exam mode, unlocks the window and returns the signed report for the client to attach.
+#[tauri::command]
+pub fn end_exam(
+    window: Window,
+    state: Shared<'_>,
+    key: State<'_, DeviceKey>,
+) -> Result<SignedReport, String> {
+    let report = {
+        let mut s = state.lock().map_err(|_| "state unavailable")?;
+        if !s.active {
+            return Err("No exam in progress".into());
+        }
+        close_open_blur(&mut s);
+        s.active = false;
+        s.generation += 1;
+        build_report(
+            &key,
+            ReportInput {
+                attempt_id: &s.attempt_id,
+                started_at: s.started_at,
+                ended_at: now_ms(),
+                scans: &s.scans,
+                focus_lost_count: s.focus_lost_count,
+                focus_lost_ms: s.focus_lost_ms,
+            },
+        )
+    };
+    let _ = window.set_always_on_top(false);
+    let _ = window.set_fullscreen(false);
+    Ok(sign_report(&key, report))
+}
+
+fn spawn_rescans(app: AppHandle, generation: u64) {
+    std::thread::spawn(move || loop {
+        std::thread::sleep(RESCAN_EVERY);
+        let state = app.state::<Mutex<ExamState>>();
+        let still_running = state
+            .lock()
+            .map(|s| s.active && s.generation == generation)
+            .unwrap_or(false);
+        if !still_running {
+            return;
+        }
+        let result = scan_system();
+        if let Ok(mut s) = state.lock() {
+            if s.active && s.generation == generation {
+                s.scans.push(result.clone());
+            }
+        }
+        let _ = app.emit("exam://scan", result);
+    });
+}
+
+fn close_open_blur(s: &mut ExamState) {
+    if let Some(since) = s.blurred_since.take() {
+        s.focus_lost_ms += since.elapsed().as_millis() as u64;
+    }
+}
+
+/// Counts focus loss during an exam and refuses to close the window while one is running.
+pub fn on_window_event(window: &Window, event: &WindowEvent) {
+    let state = window.state::<Mutex<ExamState>>();
+    let Ok(mut s) = state.lock() else { return };
+    if !s.active {
+        return;
+    }
+    match event {
+        WindowEvent::Focused(false) if s.blurred_since.is_none() => {
+            s.focus_lost_count += 1;
+            s.blurred_since = Some(Instant::now());
+            let _ = window.emit("exam://focus", false);
+        }
+        WindowEvent::Focused(true) => {
+            close_open_blur(&mut s);
+            let _ = window.emit("exam://focus", true);
+        }
+        WindowEvent::CloseRequested { api, .. } => {
+            api.prevent_close();
+            let _ = window.emit("exam://close-attempt", ());
+        }
+        _ => {}
+    }
+}

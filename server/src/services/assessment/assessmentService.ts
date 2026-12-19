@@ -1,28 +1,46 @@
+import { randomInt } from 'node:crypto';
 import { Types } from 'mongoose';
-import type { ChallengeItem } from 'shared';
+import type { ChallengeItem, IntegritySignals, SignedReport, SyncBody } from 'shared';
 import { badRequest, HttpError, notFound } from '../../lib/http.js';
 import type { Assessment } from '../../models/Assessment.js';
 import type { Attempt } from '../../models/Attempt.js';
 import type { Challenge } from '../../models/Challenge.js';
+import type { Learner } from '../../models/Learner.js';
+import type { Role } from '../../models/Role.js';
+import type { SkillProfile } from '../../models/SkillProfile.js';
 import { displayDifficulty, MAX_ITEMS, PASS_RATIO, pickNext, shouldStop, updateTheta, warmStart } from '../adaptive/engine.js';
+import { computeFlags } from '../integrity/flags.js';
+import { signPack, readPack, PACK_TTL_MS } from '../auth/token.js';
 import { appendAttempt } from '../chain/append.js';
 import type { HiddenTest, RunOutcome, RunRequest } from '../runner/runner.js';
+import type { SpotCheckService } from '../spotcheck/spotCheckService.js';
+import { applyVariant, seedFor } from './variants.js';
+import type { IntegrityService } from '../integrity/integrityService.js';
 import type { ScoringService } from '../scoring/scoringService.js';
 
 export interface AssessmentDeps {
   assessments: typeof Assessment;
   attempts: typeof Attempt;
   challenges: typeof Challenge;
+  learners: typeof Learner;
+  roles: typeof Role;
+  profiles: typeof SkillProfile;
+  jwtSecret: string;
   runCode: (req: RunRequest) => Promise<RunOutcome>;
   scoring: ScoringService;
+  integrity: IntegrityService;
+  spotChecks: SpotCheckService;
   now?: () => Date;
 }
 
 const MAX_PRACTICE_RUNS = 20;
 const GRADED_TYPES = ['code', 'mcq', 'predict-output'];
+const PACK_SIZE = 3;
+/** A device clock can drift; a finish time further ahead than this is refused. */
+const CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 type ChallengeLean = Awaited<ReturnType<typeof loadItems>>[number];
-type SubmitInput = { code?: string; answer?: string; explanation?: unknown; signals?: unknown };
+type SubmitInput = { code?: string; answer?: string; explanation?: unknown; signals?: IntegritySignals; deviceReport?: SignedReport };
 
 async function loadItems(challenges: typeof Challenge, skillId: string) {
   return challenges.find({ skillIds: skillId, type: { $in: GRADED_TYPES } }).lean();
@@ -59,6 +77,8 @@ function normalise(s: string): string {
 
 export function createAssessmentService(deps: AssessmentDeps) {
   const now = deps.now ?? (() => new Date());
+  /** The item as this learner sees it: the base task or one of its variants, fixed per learner. */
+  const view = <T extends ChallengeLean>(learnerId: string | Types.ObjectId, c: T) => applyVariant(c, seedFor(String(learnerId), c._id));
 
   /** Earlier kit-history and live answers to this skill's items, oldest first. */
   async function priorAbility(learnerId: Types.ObjectId, items: ChallengeLean[]) {
@@ -82,7 +102,7 @@ export function createAssessmentService(deps: AssessmentDeps) {
     });
     const entry = a.items[0];
     if (!entry) throw new Error('Assessment created without an item');
-    return { assessmentId: a.id as string, item: toClientItem(first, { attemptId: entry.id as string, assessmentId: a.id as string }, 1, a.untimed) };
+    return { assessmentId: a.id as string, item: toClientItem(view(lid, first), { attemptId: entry.id as string, assessmentId: a.id as string }, 1, a.untimed) };
   }
 
   async function findByAttempt(learnerId: string, attemptId: string) {
@@ -90,9 +110,9 @@ export function createAssessmentService(deps: AssessmentDeps) {
     const a = await deps.assessments.findOne({ learnerId, 'items._id': attemptId });
     const entry = a?.items.id(attemptId);
     if (!a || !entry) throw notFound('Attempt not found');
-    const challenge = await deps.challenges.findById(entry.challengeId).lean();
-    if (!challenge) throw notFound('Challenge not found');
-    return { a, entry, challenge };
+    const base = await deps.challenges.findById(entry.challengeId).lean();
+    if (!base) throw notFound('Challenge not found');
+    return { a, entry, challenge: view(learnerId, base) };
   }
 
   async function next(learnerId: string, assessmentId: string) {
@@ -104,7 +124,7 @@ export function createAssessmentService(deps: AssessmentDeps) {
     if (open) {
       const c = await deps.challenges.findById(open.challengeId).lean();
       if (!c) throw notFound('Challenge not found');
-      return { done: false, item: toClientItem(c, ids(open as unknown as { id: string }), a.items.length, a.untimed) };
+      return { done: false, item: toClientItem(view(learnerId, c), ids(open as unknown as { id: string }), a.items.length, a.untimed) };
     }
     if (a.status === 'done' || shouldStop(a.thetaTrail)) {
       if (a.status !== 'done') await deps.assessments.updateOne({ _id: a._id }, { $set: { status: 'done' } });
@@ -119,7 +139,7 @@ export function createAssessmentService(deps: AssessmentDeps) {
     a.items.push({ challengeId: c._id, servedAt: now() });
     await a.save();
     const entry = a.items[a.items.length - 1] as unknown as { id: string };
-    return { done: false, item: toClientItem(c, ids(entry), a.items.length, a.untimed) };
+    return { done: false, item: toClientItem(view(learnerId, c), ids(entry), a.items.length, a.untimed) };
   }
 
   /** Practice run: counts only. Failed labels stay hidden until the result screen. */
@@ -168,9 +188,18 @@ export function createAssessmentService(deps: AssessmentDeps) {
       runItems: await runDifficulties(a, challenge._id, g.correct)
     });
 
+    const secondsTaken = Math.round((at.getTime() - entry.servedAt.getTime()) / 1000);
+    const explanation = input.explanation as { text?: string; lang?: string } | undefined;
+    const { codeFingerprint, ...integrity } = await deps.integrity.assess({
+      learnerId: a.learnerId, attemptId, type: challenge.type, servedAt: entry.servedAt, submittedAt: at,
+      secondsTaken, signals: input.signals, signedReport: input.deviceReport,
+      challengeId: challenge._id, code: input.code, explanation: explanation?.text ? { text: explanation.text, lang: explanation.lang ?? 'en' } : undefined
+    });
+    const before = await deps.profiles.findOne({ learnerId: a.learnerId }, { skills: 1 }).lean();
+    const previousLevel = before?.skills.find((s) => s.skillId === a.skillId)?.level ?? 0;
     await appendAttempt(deps.attempts, a.learnerId, {
-      challengeId: challenge._id, source: 'live', correct: g.correct,
-      secondsTaken: Math.round((at.getTime() - entry.servedAt.getTime()) / 1000),
+      challengeId: challenge._id, source: 'live', correct: g.correct, integrity, codeFingerprint, variantIndex: challenge.variantIndex,
+      secondsTaken,
       assessmentId: a._id, code: input.code, answer: input.answer, explanation: input.explanation, signals: input.signals,
       testsPassed: g.testsPassed, testsTotal: g.testsTotal, failedLabels: g.failedLabels,
       thetaBefore: Math.round(thetaBefore * 1000) / 1000, thetaAfter: Math.round(thetaAfter * 1000) / 1000,
@@ -184,10 +213,102 @@ export function createAssessmentService(deps: AssessmentDeps) {
     if (shouldStop(a.thetaTrail)) a.status = 'done';
     await a.save();
     await deps.challenges.updateOne({ _id: challenge._id }, { $inc: { 'stats.attempts': 1, 'stats.passes': g.correct ? 1 : 0 } });
-    return { attemptId, resultReady: true, hasNext: a.status !== 'done' };
+    const spotCheckId = await deps.spotChecks.maybeCreate({
+      learnerId: a.learnerId, attemptId: entry._id, skillId: a.skillId, challengeId: challenge._id, type: challenge.type,
+      correct: g.correct, code: input.code, level: scored.level, previousLevel, flagged: integrity.flags.length > 0
+    });
+    return { attemptId, resultReady: true, hasNext: a.status !== 'done', ...(spotCheckId && { spotCheckId }) };
   }
 
-  return { start, next, run, submit };
+  /**
+   * Up to three items for the skills furthest below the target role's minimum levels, for use without a
+   * connection. Tests and answer keys stay on the server: answers are graded when they are synced.
+   */
+  async function offlinePack(learnerId: string) {
+    const learner = await deps.learners.findById(learnerId, { targetRoleId: 1 }).lean();
+    const role = learner ? await deps.roles.findById(learner.targetRoleId).lean() : null;
+    if (!role) throw notFound('Target role not found');
+    const profile = await deps.profiles.findOne({ learnerId }).lean();
+    const level = new Map((profile?.skills ?? []).map((s) => [s.skillId, s.level]));
+    const gaps = role.required
+      .map((r) => ({ skillId: r.skillId, gap: r.minLevel - (level.get(r.skillId) ?? 0) }))
+      .filter((g) => g.gap > 0)
+      .sort((a, b) => b.gap - a.gap);
+
+    const picked: { item: ChallengeLean; seed: number }[] = [];
+    for (const g of gaps) {
+      if (picked.length === PACK_SIZE) break;
+      const c = pickNext(await loadItems(deps.challenges, g.skillId), new Set(picked.map((p) => p.item._id)), (level.get(g.skillId) ?? 0) * 0.9 - 1.8);
+      if (c) picked.push({ item: c, seed: randomInt(1, 1_000_000) });
+    }
+
+    const packToken = signPack(learnerId, picked.map((p) => ({ c: p.item._id, s: p.seed })), deps.jwtSecret);
+    const placeholder = { attemptId: '', assessmentId: '' };
+    return {
+      packToken,
+      expiresAt: new Date(now().getTime() + PACK_TTL_MS).toISOString(),
+      items: picked.map((p, i) => {
+        const { attemptId: _a, assessmentId: _b, ...item } = toClientItem(applyVariant(p.item, p.seed), placeholder, i + 1, true);
+        return { ...item, total: picked.length, variantSeed: p.seed };
+      })
+    };
+  }
+
+  /** Grades and chains one offline answer. Throws a message the learner's device can show. */
+  async function syncOne(learnerId: Types.ObjectId, a: SyncBody['attempts'][number]) {
+    const pack = readPack(a.packToken, deps.jwtSecret);
+    if (!pack || pack.sub !== String(learnerId)) throw badRequest('Pack token is not valid for this account');
+    if (!pack.items.some((i) => i.c === a.challengeId && i.s === a.variantSeed)) throw badRequest('This item was not in the pack');
+    const started = new Date(a.startedAt).getTime();
+    const finished = new Date(a.finishedAt).getTime();
+    if (finished < started) throw badRequest('Finish time is before the start time');
+    if (finished > now().getTime() + CLOCK_SKEW_MS) throw badRequest('Finish time is in the future');
+    if (finished > pack.exp * 1000) throw badRequest('Answered after the pack expired');
+
+    const base = await deps.challenges.findById(a.challengeId).lean();
+    if (!base) throw notFound('Challenge not found');
+    const challenge = applyVariant(base, a.variantSeed);
+    const g = await grade(challenge as never, a);
+    const display = displayDifficulty(challenge.irtB);
+    const scored = await deps.scoring.scoreSubmission({
+      challenge: challenge as never,
+      testsPassed: g.testsPassed ?? (g.correct ? 1 : 0), testsTotal: g.testsTotal ?? 1, failedLabels: g.failedLabels ?? [],
+      explanation: a.explanation?.text ?? '', code: a.code,
+      runItems: [{ difficulty: display, correct: g.correct }]
+    });
+    const saved = await appendAttempt(deps.attempts, learnerId, {
+      challengeId: challenge._id, source: 'offline-sync', correct: g.correct, clientAttemptId: a.clientAttemptId,
+      secondsTaken: Math.round((finished - started) / 1000),
+      integrity: { tier: 'standard', flags: computeFlags({ type: challenge.type, secondsTaken: Math.round((finished - started) / 1000) }) }, variantIndex: challenge.variantIndex,
+      code: a.code, answer: a.answer, explanation: a.explanation,
+      testsPassed: g.testsPassed, testsTotal: g.testsTotal, failedLabels: g.failedLabels,
+      ...scored
+    });
+    await deps.scoring.recordEvidence(learnerId, challenge.skillIds[0] ?? '', { level: scored.level, score: scored.score, attemptId: saved._id });
+    await deps.challenges.updateOne({ _id: challenge._id }, { $inc: { 'stats.attempts': 1, 'stats.passes': g.correct ? 1 : 0 } });
+    return String(saved._id);
+  }
+
+  /** Accepts offline answers. Repeating an upload is safe: a known clientAttemptId is reported as a duplicate. */
+  async function sync(learnerId: string, body: SyncBody) {
+    const lid = new Types.ObjectId(learnerId);
+    const out = { accepted: [] as { clientAttemptId: string; attemptId: string }[], duplicates: [] as string[], rejected: [] as { clientAttemptId: string; reason: string }[] };
+    for (const a of body.attempts) {
+      if (await deps.attempts.exists({ learnerId: lid, clientAttemptId: a.clientAttemptId })) {
+        out.duplicates.push(a.clientAttemptId);
+        continue;
+      }
+      try {
+        out.accepted.push({ clientAttemptId: a.clientAttemptId, attemptId: await syncOne(lid, a) });
+      } catch (err) {
+        if ((err as { code?: number }).code === 11000) out.duplicates.push(a.clientAttemptId);
+        else out.rejected.push({ clientAttemptId: a.clientAttemptId, reason: err instanceof HttpError ? err.message : 'Could not grade this answer' });
+      }
+    }
+    return out;
+  }
+
+  return { start, next, run, submit, offlinePack, sync };
 }
 
 export type AssessmentService = ReturnType<typeof createAssessmentService>;

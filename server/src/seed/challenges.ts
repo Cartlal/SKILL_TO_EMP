@@ -3,19 +3,19 @@
  * Each is tied to a kit skill. Starting difficulty b = (d - 3) * 0.9 until calibrated.
  * `harness` is trusted code we wrote; it can read `__input.setup` inside the sandbox.
  */
-const RUBRIC = [
+export const RUBRIC = [
   { criterion: 'Approach', description: 'Says how the solution works, step by step or in one line' },
   { criterion: 'Edge cases', description: 'Says what happens in an unusual case (a failure, an empty or bad input) and how the code handles it' },
   { criterion: 'Complexity', description: 'Says something about speed, cost or how much work is done, such as calls running at once or a single pass' }
 ];
 
-const b = (d: number) => Math.round((d - 3) * 0.9 * 100) / 100;
+export const b = (d: number) => Math.round((d - 3) * 0.9 * 100) / 100;
 
 function item(id: string, skillId: string, d: number, topic: string, rest: Record<string, unknown>) {
   return { _id: id, skillIds: [skillId], type: 'code', topic, difficulty: d, irtB: b(d), irtSource: 'kit', fileName: 'solution.js', rubric: RUBRIC, harness: '', ...rest };
 }
 
-export const OUR_CHALLENGES = [
+const BASE_CHALLENGES = [
   item('C-S02-003', 'S02', 1, 'Arrays', {
     title: { en: 'Total of even numbers', kn: 'ಸಮ ಸಂಖ್ಯೆಗಳ ಮೊತ್ತ' },
     prompt: { en: 'Write sumEven(nums). Return the sum of the even numbers in the array.' },
@@ -97,3 +97,62 @@ export const OUR_CHALLENGES = [
     ]
   })
 ];
+
+/**
+ * Alternative tasks for the same item. A learner sees the base task or one of these, chosen by a
+ * seed that is fixed per learner, so a neighbour's answer usually solves a different function.
+ * Each variant keeps the base item's skill, difficulty and rubric.
+ */
+const VARIANTS: Record<string, unknown[]> = {
+  'C-S02-003': [
+    {
+      title: { en: 'Total of odd numbers' },
+      prompt: { en: 'Write sumOdd(nums). Return the sum of the odd numbers in the array.' },
+      entry: 'sumOdd', starterCode: 'function sumOdd(nums) {\n  // your code\n}\n',
+      hiddenTests: [
+        { args: [[1, 2, 3, 4]], expected: 4, label: { en: 'mixed numbers' } },
+        { args: [[]], expected: 0, label: { en: 'empty list input' } },
+        { args: [[-1, -2]], expected: -1, label: { en: 'negative numbers' } },
+        { args: [[2, 4]], expected: 0, label: { en: 'no odd numbers' } }
+      ]
+    },
+    {
+      title: { en: 'Total of multiples of three' },
+      prompt: { en: 'Write sumThrees(nums). Return the sum of the numbers in the array that divide evenly by 3.' },
+      entry: 'sumThrees', starterCode: 'function sumThrees(nums) {\n  // your code\n}\n',
+      hiddenTests: [
+        { args: [[3, 4, 6]], expected: 9, label: { en: 'mixed numbers' } },
+        { args: [[]], expected: 0, label: { en: 'empty list input' } },
+        { args: [[-3, 1]], expected: -3, label: { en: 'negative numbers' } },
+        { args: [[1, 2, 4]], expected: 0, label: { en: 'no multiples' } }
+      ]
+    }
+  ],
+  'C-S02-002': [
+    {
+      title: { en: 'Count by key' },
+      prompt: { en: 'Write countBy(items, key). Return an object mapping each value of item[key] to how many items have that value.' },
+      entry: 'countBy', starterCode: 'function countBy(items, key) {\n  // your code\n}\n',
+      hiddenTests: [
+        { args: [[{ t: 'a' }, { t: 'b' }, { t: 'a' }], 't'], expected: { a: 2, b: 1 }, label: { en: 'two groups' } },
+        { args: [[], 't'], expected: {}, label: { en: 'empty list input' } },
+        { args: [[{ t: 'x' }], 't'], expected: { x: 1 }, label: { en: 'single item' } }
+      ]
+    }
+  ],
+  'C-S02-004': [
+    {
+      title: { en: 'Add up a nested list' },
+      prompt: { en: 'Write sumNested(list). Return the sum of every number in a list that may contain lists at any depth.' },
+      entry: 'sumNested', starterCode: 'function sumNested(list) {\n  // your code\n}\n',
+      hiddenTests: [
+        { args: [[1, [2, [3, [4]]]]], expected: 10, label: { en: 'deep nesting' } },
+        { args: [[]], expected: 0, label: { en: 'empty list input' } },
+        { args: [[[], [[]]]], expected: 0, label: { en: 'only empty lists' } },
+        { args: [[1, 2]], expected: 3, label: { en: 'already flat' } }
+      ]
+    }
+  ]
+};
+
+export const OUR_CHALLENGES = BASE_CHALLENGES.map((c) => (VARIANTS[c._id] ? { ...c, variants: VARIANTS[c._id] } : c));

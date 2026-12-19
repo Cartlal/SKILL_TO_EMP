@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Window events and the exam commands only. No file system, shell or network plugins.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

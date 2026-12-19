@@ -1,8 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { SessionUser, UserRole } from 'shared';
+import { readStoredLang, setUiLanguage, type SupportedLang } from '../i18n';
 import { ApiError, get, post } from './api';
+import { registerDesktopDeviceOnce } from './desktop';
 
-export type Lang = 'en' | 'kn' | 'hi';
+export type Lang = SupportedLang;
 
 interface AuthState {
   user: SessionUser | null;
@@ -18,11 +20,14 @@ const AuthContext = createContext<AuthState | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [ready, setReady] = useState(false);
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('lang') as Lang | null) ?? 'en');
+  const [lang, setLang] = useState<Lang>(() => readStoredLang());
 
   useEffect(() => {
     get<{ user: SessionUser }>('/auth/me')
-      .then((d) => setUser(d.user))
+      .then((d) => {
+        setUser(d.user);
+        if (d.user.role === 'learner') void registerDesktopDeviceOnce(d.user.id);
+      })
       .catch((err: unknown) => {
         if (!(err instanceof ApiError && err.status === 401)) console.warn('Session check failed', err);
       })
@@ -31,12 +36,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const changeLang = useCallback((l: Lang) => {
     setLang(l);
-    localStorage.setItem('lang', l);
+    setUiLanguage(l);
   }, []);
 
   const login = useCallback(async (email: string, password: string, role: UserRole, keepSignedIn: boolean) => {
     const d = await post<{ user: SessionUser }>('/auth/login', { email, password, role, keepSignedIn });
     setUser(d.user);
+    if (d.user.role === 'learner') void registerDesktopDeviceOnce(d.user.id);
   }, []);
 
   const logout = useCallback(async () => {

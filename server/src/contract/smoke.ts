@@ -20,17 +20,23 @@ const SAMPLE_BODIES: Record<string, unknown> = {
   'post /attempts/:id/run': { code: 'async function fetchTotals(ids) { return 0; }' },
   'post /attempts/:id/submit': { code: 'x', explanation: { text: 'I use Promise.all', lang: 'en', inputMode: 'typed' } },
   'post /attempts/sync': { attempts: [{ clientAttemptId: '0b0c5a6e-0000-4000-8000-000000000001', packToken: 't', challengeId: 'C-S02-001', variantSeed: 1, code: 'x', startedAt: '2026-12-20T08:00:00.000Z', finishedAt: '2026-12-20T08:10:00.000Z' }] },
+  'post /integrity/devices': { deviceId: '0123456789abcdef', publicKey: '83q897FYXs7e39fiZuNOfjVylovmC6n-x8dA_NITOoc' },
+  'post /spot-checks/:id/answer': { explanation: { text: 'It keeps only the even numbers.', lang: 'en', inputMode: 'typed' } },
+  'post /learning/checks/:id/answer': { stage: 1, text: 'x' },
   'post /projects': { repoUrl: 'https://github.com/asha-demo/shop-inventory' },
   'post /projects/:id/answers': { questionN: 1, skip: true },
   'post /projects/:id/live-change/submit': { code: 'x' },
   'post /admin/credentials/:id/revoke': { reason: 'issued in error' },
   'post /recruiter/search': { roleId: 'J02', skills: [{ skillId: 'S02', minLevel: 2 }], need: 'JS developer who speaks Kannada' },
   'post /recruiter/shortlist': { roleId: 'J02', pseudonym: 'Candidate 4821' },
-  'patch /admin/reviews/:id': { resolution: 'Level confirmed after review' }
+  'patch /admin/reviews/:id': { resolution: 'Level confirmed after review' },
+  // An unknown skill keeps the smoke run from spending model calls; the route is still reached and guarded.
+  'post /admin/challenges/generate': { skillId: 'S99', difficulty: 1 },
+  'post /admin/challenges/generated/:id/reject': { note: 'not needed' }
 };
 
 const STATEFUL = new Set([
-  'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit'
+  'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit', 'post /admin/challenges/generate'
 ]);
 
 /** Picks a valid sample for each path parameter, by route family. */
@@ -74,7 +80,7 @@ async function main(): Promise<void> {
     });
     const expected = spec.stubStatus ?? 200;
     // Live routes that depend on the learner's state may refuse with 400 or 409: reachable and guarded.
-    const stateRefusal = spec.status === 'live' && STATEFUL.has(`${spec.method} ${spec.path}`) && [400, 409].includes(res.status);
+    const stateRefusal = spec.status === 'live' && STATEFUL.has(`${spec.method} ${spec.path}`) && [400, 404, 409].includes(res.status);
     // A live route given a sample id that does not exist answers 404: reachable and guarded.
     const liveMissingId = spec.status === 'live' && spec.path.includes(':') && res.status === 404;
     const good = (res.status === expected || liveMissingId || stateRefusal) && (spec.status === 'live' || res.headers.has('x-stub'));

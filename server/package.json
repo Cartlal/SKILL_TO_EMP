@@ -13,7 +13,12 @@
     "contract": "tsx src/contract/generate.ts",
     "smoke": "tsx src/contract/smoke.ts",
     "keys": "tsx src/scripts/keys.ts",
-    "test": "node --import tsx --test \"src/**/*.test.ts\""
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "e2e": "tsx src/contract/e2e.ts",
+    "seed:learning": "tsx src/seed/learning/run.ts",
+    "e2e:reviews": "tsx src/contract/e2eReviews.ts",
+    "e2e:challenges": "tsx src/contract/e2eChallengeGen.ts",
+    "e2e:learning": "tsx src/contract/e2eLearning.ts"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

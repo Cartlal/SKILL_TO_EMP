@@ -7,6 +7,7 @@ import type { AuditLog, Credential, Shortlist } from '../../models/Platform.js';
 import type { Role } from '../../models/Role.js';
 import type { Skill } from '../../models/Skill.js';
 import type { SkillProfile } from '../../models/SkillProfile.js';
+import type { SpotCheck } from '../../models/SpotCheck.js';
 import { chainIntact } from '../chain/verify.js';
 import { fitScore, gapRows, levelMap, type ProvenSkill } from '../gap/gap.js';
 import { growthPoints } from '../home/homeService.js';
@@ -20,6 +21,7 @@ export interface RecruiterDeps {
   credentials: typeof Credential;
   attempts: typeof Attempt;
   shortlists: typeof Shortlist;
+  spotChecks: typeof SpotCheck;
   audit: typeof AuditLog;
   signatureValid: (c: { payload: unknown; signature: string }) => boolean;
 }
@@ -102,8 +104,10 @@ export function createRecruiterService(deps: RecruiterDeps) {
     const profile = await deps.profiles.findOne({ learnerId: l._id }).lean();
     const skills = (profile?.skills ?? []) as (ProvenSkill & { evidence?: unknown[] })[];
     const cred = await deps.credentials.findOne({ learnerId: l._id }).sort({ issuedAt: -1 }).lean();
-    const live = await deps.attempts.find({ learnerId: l._id, source: 'live' }, { correct: 1, signals: 1, seq: 1 }).sort({ seq: -1 }).lean();
+    const live = await deps.attempts.find({ learnerId: l._id, source: 'live' }, { correct: 1, signals: 1, seq: 1, integrity: 1 }).sort({ seq: -1 }).lean();
     const intact = await chainIntact(deps.attempts, l._id);
+    const lastSpot = await deps.spotChecks.findOne({ learnerId: l._id }, { status: 1 }).sort({ createdAt: -1 }).lean();
+    const spotStatus = (lastSpot?.status ?? 'not-taken') as 'passed' | 'failed' | 'pending' | 'not-taken';
     await deps.audit.create({ actorUserId: actor.userId, actor: actor.label, action: 'view-profile', target: pseudonym });
     const rows = gapRows(r.required, skills);
     return {
@@ -121,9 +125,11 @@ export function createRecruiterService(deps: RecruiterDeps) {
         rows: rows.map((row) => ({ skillId: row.skillId, name: map.get(row.skillId) ?? { en: row.skillId }, requiredLevel: row.required, level: row.level, state: row.state }))
       },
       integrity: {
-        unproctored: true,
+        unproctored: !live.some((a) => a.integrity?.tier === 'secure'),
+        tier: live.length > 0 && live.every((a) => a.integrity?.tier === 'secure') ? 'secure' as const : 'standard' as const,
+        flags: [...new Set(live.flatMap((a) => a.integrity?.flags ?? []))].slice(0, 10),
         pasteEvents: live.reduce((n, a) => n + (a.signals?.pasteCount ?? 0), 0),
-        spotCheck: live[0] ? (live[0].correct ? 'passed' as const : 'failed' as const) : 'not-taken' as const,
+        spotCheck: spotStatus,
         chainIntact: intact
       },
       auditNote: 'Your view of this profile is written to the audit log. Integrity signals are context only and never change rank.'

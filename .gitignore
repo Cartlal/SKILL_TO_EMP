@@ -7,3 +7,9 @@ server/keys/*
 !server/keys/.gitkeep
 *.log
 .DS_Store
+
+# Agent coordination notes (local only)
+.agent-comms/
+
+# Rust build output
+desktop/target/

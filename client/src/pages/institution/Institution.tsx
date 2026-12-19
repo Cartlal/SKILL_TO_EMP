@@ -1,16 +1,25 @@
+import { useTranslation } from 'react-i18next';
 import { Bars, Heatmap } from '../../components/charts';
-import { Async, PageHead, Panel, Stat, t } from '../../components/ui';
+import { Async, PageHead, Panel, pickLang, Stat } from '../../components/ui';
 import { useApi } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 
 type L = { en: string; kn?: string; hi?: string };
-interface Overview { cohortLabel: string; students: number; credentialsIssued: number; avgReadiness: number; topGap: { skillId: string; name: L } | null; namesHidden: boolean }
+interface Overview {
+  cohortLabel: string;
+  students: number;
+  credentialsIssued: number;
+  avgReadiness: number;
+  topGap: { skillId: string; name: L } | null;
+  namesHidden: boolean;
+}
 interface Heat { sections: string[]; rows: { skillId: string; name: L; values: number[] }[] }
 interface Gaps { items: { rank: number; skillId: string; name: L; percentBelowWorking: number }[] }
 interface Timeline { weeks: { week: number; label: string; cumulative: number }[] }
 
 /** W5 Institution dashboard: aggregates only, no student rows. */
 export default function Institution() {
+  const { t: tr } = useTranslation();
   const { lang } = useAuth();
   const overview = useApi<Overview>('/institution/overview');
   const heat = useApi<Heat>('/institution/heatmap');
@@ -20,33 +29,57 @@ export default function Institution() {
     <div className="page">
       <Async state={overview}>{(o) => (
         <>
-          <PageHead kicker={`${o.cohortLabel} // ${o.namesHidden ? 'Names hidden' : 'Names shown'}`} title="Cohort readiness">
-            <a className="btn primary" href="/api/institution/report.csv">Download report</a>
+          <PageHead
+            kicker={`${o.cohortLabel} // ${o.namesHidden ? tr('institution.namesHidden') : tr('institution.namesShown')}`}
+            title={tr('institution.title')}
+          >
+            <a className="btn primary" href="/api/institution/report.csv">{tr('institution.downloadReport')}</a>
           </PageHead>
           <div className="grid g4">
-            <Stat label="Students" value={o.students} />
-            <Stat label="Credentials issued" value={o.credentialsIssued} />
-            <Stat inverse label="Average readiness" value={`${Math.round(o.avgReadiness)}%`} />
-            <Stat label="Top gap" value={o.topGap?.skillId ?? '-'} sub={o.topGap ? t(o.topGap.name, lang) : 'None'} />
+            <Stat label={tr('institution.students')} value={o.students} />
+            <Stat label={tr('institution.credentialsIssued')} value={o.credentialsIssued} />
+            <Stat inverse label={tr('institution.avgReadiness')} value={`${Math.round(o.avgReadiness)}%`} />
+            <Stat
+              label={tr('institution.topGap')}
+              value={o.topGap?.skillId ?? '-'}
+              sub={o.topGap ? pickLang(o.topGap.name, lang) : tr('institution.none')}
+            />
           </div>
         </>
       )}</Async>
       <div className="grid g2" style={{ marginTop: 16 }}>
-        <Panel title="Skill heat map" aside="% at Working or above">
-          <Async state={heat}>{(h) => <Heatmap columns={h.sections} rows={h.rows.map((r) => ({ label: t(r.name, lang), values: r.values }))} />}</Async>
+        <Panel title={tr('institution.heatmapTitle')} aside={tr('institution.heatmapAside')}>
+          <Async state={heat}>{(h) => (
+            <Heatmap columns={h.sections} rows={h.rows.map((r) => ({ label: pickLang(r.name, lang), values: r.values }))} />
+          )}</Async>
         </Panel>
         <div className="stack">
-          <Panel title="Top gaps to teach next">
-            <Async state={gaps}>{(g) => <>{g.items.map((i) => (
-              <div key={i.skillId} className="list-row between"><span className="row"><span className="display h2">{i.rank}</span><b>{t(i.name, lang)}</b></span><span className="mono">{i.percentBelowWorking}% below Working</span></div>
-            ))}</>}</Async>
+          <Panel title={tr('institution.topGapsTitle')}>
+            <Async state={gaps}>{(g) => (
+              <>
+                {g.items.length === 0 && <div className="panel-body small muted">{tr('institution.emptyGaps')}</div>}
+                {g.items.map((i) => (
+                  <div key={i.skillId} className="list-row between" style={{ flexWrap: 'wrap' }}>
+                    <span className="row">
+                      <span className="display h2">{i.rank}</span>
+                      <b>{pickLang(i.name, lang)}</b>
+                    </span>
+                    <span className="mono">{tr('institution.belowWorking', { pct: i.percentBelowWorking })}</span>
+                  </div>
+                ))}
+              </>
+            )}</Async>
           </Panel>
-          <Panel title="Credentials issued" aside="Cumulative per week">
-            <div className="panel-body"><Async state={timeline}>{(tl) => <Bars items={tl.weeks.map((w) => ({ label: w.label, value: w.cumulative }))} />}</Async></div>
+          <Panel title={tr('institution.timelineTitle')} aside={tr('institution.timelineAside')}>
+            <div className="panel-body">
+              <Async state={timeline}>{(tl) => (
+                <Bars items={tl.weeks.map((w) => ({ label: w.label, value: w.cumulative }))} />
+              )}</Async>
+            </div>
           </Panel>
         </div>
       </div>
-      <p className="small muted">Only group numbers are shown. Groups under 5 students are merged so no one can be singled out.</p>
+      <p className="small muted">{tr('institution.privacyNote')}</p>
     </div>
   );
 }

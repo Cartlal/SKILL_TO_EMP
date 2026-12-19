@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { notFound } from '../../lib/http.js';
+import { HttpError, notFound } from '../../lib/http.js';
 import type { Attempt } from '../../models/Attempt.js';
 import type { Challenge } from '../../models/Challenge.js';
 import type { EvalAnswer, ProbeRow } from '../../models/KitReference.js';
@@ -28,6 +28,8 @@ export interface AdminDeps {
   evalAnswers: typeof EvalAnswer;
   probeRows: typeof ProbeRow;
   evaluate: (input: EvaluateInput) => Promise<{ ticks: RubricTick[] }>;
+  /** A fresh model score of a stored attempt that changes nothing. Null when there is nothing to score. */
+  rescore?: (attemptId: string) => Promise<{ score: number; level: number; ticks: RubricTick[]; scoredBy: string } | null>;
   now?: () => Date;
 }
 
@@ -163,14 +165,73 @@ export function createAdminService(deps: AdminDeps) {
     };
   }
 
-  /** Resolving can set a new level; that change lands in the profile and its growth snapshots. */
-  async function resolveReview(id: string, body: { resolution: string; newLevel?: number }, actor: string) {
+  async function loadReview(id: string) {
     if (!Types.ObjectId.isValid(id)) throw notFound('Review not found');
     const r = await deps.reviews.findById(id);
     if (!r) throw notFound('Review not found');
-    Object.assign(r, { status: 'resolved', resolution: body.resolution, newLevel: body.newLevel });
+    return r;
+  }
+
+  /** The attempt a review is about: the one named in the request, else the learner's latest scored answer for the skill. */
+  async function reviewedAttempt(r: { learnerId: Types.ObjectId; skillId: string; attemptId?: Types.ObjectId | null }) {
+    if (r.attemptId) return deps.attempts.findById(r.attemptId).lean();
+    const ids = (await deps.challenges.find({ skillIds: r.skillId }, { _id: 1 }).lean()).map((c) => c._id);
+    return deps.attempts.findOne({ learnerId: r.learnerId, challengeId: { $in: ids }, score: { $ne: null } }).sort({ seq: -1 }).lean();
+  }
+
+  async function levelOf(learnerId: Types.ObjectId, skillId: string) {
+    const profile = await deps.profiles.findOne({ learnerId }, { skills: 1 }).lean();
+    return profile?.skills.find((s) => s.skillId === skillId)?.level ?? 0;
+  }
+
+  /** Everything a reviewer needs to decide: the learner's answer, the rubric result, and integrity context. */
+  async function reviewDetail(id: string) {
+    const r = await loadReview(id);
+    const [learner, skill, a, level] = await Promise.all([
+      deps.learners.findById(r.learnerId, { pseudonym: 1 }).lean(),
+      deps.skills.findById(r.skillId, { name: 1 }).lean(),
+      reviewedAttempt(r),
+      levelOf(r.learnerId, r.skillId)
+    ]);
+    const challenge = a ? await deps.challenges.findById(a.challengeId, { title: 1, prompt: 1 }).lean() : null;
+    return {
+      id: String(r._id), pseudonym: learner?.pseudonym ?? 'Candidate 0000', skillId: r.skillId, skillName: skill?.name?.en ?? r.skillId,
+      currentLevel: level, reason: r.reason, status: r.status as 'open', decision: (r.decision ?? null) as 'confirm' | null,
+      resolution: r.resolution ?? null, newLevel: r.newLevel ?? null, createdAt: (r.get('createdAt') as Date).toISOString(),
+      attempt: a ? {
+        id: String(a._id), challengeTitle: challenge?.title?.en ?? a.challengeId, task: challenge?.prompt?.en ?? '',
+        code: a.code ?? null, explanation: a.explanation?.text ?? null, testsPassed: a.testsPassed ?? null, testsTotal: a.testsTotal ?? null,
+        score: a.score ?? null, level: a.level ?? null, scoredBy: a.scoredBy ?? null,
+        ticks: (a.rubricTicks ?? []).map((t) => ({ criterion: t.criterion ?? '', met: (t.met ?? 'no') as 'yes', quote: t.quote ?? '', note: t.note ?? '' })),
+        integrityFlags: a.integrity?.flags ?? []
+      } : null
+    };
+  }
+
+  /** A second model opinion. Reads and scores only; the learner's attempt and level are untouched. */
+  async function recheckReview(id: string) {
+    const r = await loadReview(id);
+    const a = await reviewedAttempt(r);
+    const none = (message: string) => ({ available: false, message, score: null, level: null, scoredBy: null, ticks: [], differs: false });
+    if (!a || !deps.rescore) return none('There is no scored answer to check again for this review.');
+    const out = await deps.rescore(String(a._id));
+    if (!out) return none('This answer has no written explanation to score again.');
+    const note = out.scoredBy === 'llm' ? 'Scored again by the model. Nothing was changed.' : 'The model was not available, so this is the keyword check only. Treat it as weak evidence.';
+    return { available: true, message: note, score: out.score, level: out.level, scoredBy: out.scoredBy, ticks: out.ticks.map((t) => ({ criterion: t.criterion, met: t.met as 'yes', quote: t.quote ?? '', note: t.note ?? '' })), differs: a.level !== undefined && a.level !== null && out.level !== a.level };
+  }
+
+  /**
+   * One decision per review. Confirm keeps the level, change sets it (with the previous level kept for the audit),
+   * reject declines the request. A level can only change with a written reason, which is stored and audited.
+   */
+  async function resolveReview(id: string, body: { resolution: string; decision?: 'confirm' | 'change' | 'reject'; newLevel?: number }, actor: string) {
+    const r = await loadReview(id);
+    if (r.status === 'resolved') throw new HttpError(409, 'ALREADY_RESOLVED', 'This review is already resolved');
+    const decision = body.decision ?? (body.newLevel !== undefined ? 'change' : 'confirm');
+    const previous = await levelOf(r.learnerId, r.skillId);
+    Object.assign(r, { status: 'resolved', resolution: body.resolution, decision, newLevel: decision === 'change' ? body.newLevel : undefined, previousLevel: previous, resolvedBy: actor, resolvedAt: now() });
     await r.save();
-    if (body.newLevel !== undefined) {
+    if (decision === 'change' && body.newLevel !== undefined) {
       const profile = await deps.profiles.findOne({ learnerId: r.learnerId });
       const skill = profile?.skills.find((s) => s.skillId === r.skillId);
       if (profile && skill) {
@@ -180,8 +241,20 @@ export function createAdminService(deps: AdminDeps) {
         await profile.save();
       }
     }
-    await deps.audit.create({ actor, action: 'resolve-review', target: `${r.skillId} review ${id}` });
+    const what = decision === 'change' ? `level ${previous} to ${body.newLevel}` : decision;
+    await deps.audit.create({ actor, action: 'resolve-review', target: `${r.skillId} review ${id}: ${what}` });
     return reviews();
+  }
+
+  /** A learner's own requests with the outcome, so a review has a visible answer. */
+  async function myReviews(learnerId: string) {
+    const list = await deps.reviews.find({ learnerId }).sort({ createdAt: -1 }).limit(50).lean();
+    return {
+      items: list.map((r) => ({
+        id: String(r._id), skillId: r.skillId, reason: r.reason, status: r.status as 'open', decision: (r.decision ?? null) as 'confirm' | null,
+        resolution: r.resolution ?? null, newLevel: r.newLevel ?? null, createdAt: (r.createdAt as Date).toISOString()
+      }))
+    };
   }
 
   async function auditLog(q: { page: number; pageSize: number }) {
@@ -192,7 +265,7 @@ export function createAdminService(deps: AdminDeps) {
     return { total, page: q.page, items: items.map((i) => ({ at: i.at.toISOString(), actor: i.actor, action: i.action as 'export', target: i.target })) };
   }
 
-  return { runFairness, latestFairness, itemStats, reviews, resolveReview, auditLog };
+  return { runFairness, latestFairness, itemStats, reviews, reviewDetail, recheckReview, resolveReview, myReviews, auditLog };
 }
 
 export type AdminService = ReturnType<typeof createAdminService>;

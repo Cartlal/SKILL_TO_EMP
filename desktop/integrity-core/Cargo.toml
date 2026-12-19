@@ -1,0 +1,16 @@
+[package]
+name = "integrity-core"
+version = "0.1.0"
+edition = "2021"
+description = "Blocklist scan, device key and signed exam report for the SKILL_TO_EMP desktop app"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
