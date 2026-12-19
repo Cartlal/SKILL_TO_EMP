@@ -86,7 +86,7 @@ flowchart TB
   end
 
   DB[(MongoDB)]
-  LLM[[Claude API<br/>Haiku 5.5]]
+  LLM[[Gemini API<br/>3.5 Flash Lite]]
   STT[[Web Speech API in browser<br/>kn-IN / en-IN]]
 
   Client -->|HTTPS JSON| API
@@ -148,7 +148,7 @@ Each skill level is built from evidence that is listed on screen:
 | Difficulty reached (adaptive theta) | 25% | "Solved difficulty-4 item on async handling" |
 | Explanation rubric (approach, complexity, edge cases, trade-off) | 25% | "Explained approach (yes), edge cases (yes), complexity (no)" |
 
-- **Rubric:** each criterion is yes/partial/no with a written definition, like the handbook's SQL example (Beginner/Working/Strong). The **LLM (Claude Haiku 5.5)** is used only to tick the rubric boxes. It must quote the sentence from the explanation that supports each tick, and those quotes are shown. *Why an LLM here:* explanations in Kannada or English cannot be graded with keyword matching. *Why constrained:* every tick needs a supporting quote, which keeps the result explainable and checkable.
+- **Rubric:** each criterion is yes/partial/no with a written definition, like the handbook's SQL example (Beginner/Working/Strong). The **LLM (Gemini 3.5 Flash Lite)** is used only to tick the rubric boxes. It must quote the sentence from the explanation that supports each tick, and those quotes are shown. *Why an LLM here:* explanations in Kannada or English cannot be graded with keyword matching. *Why constrained:* every tick needs a supporting quote, which keeps the result explainable and checkable.
 - **Level mapping:** 0–39 → Beginner, 40–74 → Working, 75+ → Strong. Each level also has a **"why this level"** card listing the evidence.
 
 ### 5.3 Map the gap and the roadmap (Requirement 2)
@@ -300,5 +300,5 @@ git clone https://github.com/Cartlal/SKILL_TO_EMP.git
 cd SKILL_TO_EMP; npm create vite@latest client -- --template react
 ```
 ```powershell
-mkdir server; cd server; npm init -y; npm i express mongoose jsonwebtoken bcryptjs isolated-vm tweetnacl @anthropic-ai/sdk cors dotenv
+mkdir server; cd server; npm init -y; npm i express mongoose jsonwebtoken bcryptjs isolated-vm tweetnacl @google/genai cors dotenv
 ```

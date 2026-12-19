@@ -1,0 +1,97 @@
+import { Router } from 'express';
+import {
+  idParamsSchema, learnerPatchSchema, reviewRequestBodySchema, whyParamsSchema, loginRequestSchema, roleParamsSchema, runBodySchema,
+  startAssessmentBodySchema, submitBodySchema
+} from 'shared';
+import { createAssessmentController } from '../controllers/assessmentController.js';
+import { createResultController } from '../controllers/resultController.js';
+import { createAuthController } from '../controllers/authController.js';
+import { createLearnerController } from '../controllers/learnerController.js';
+import { createRoleController } from '../controllers/roleController.js';
+import { createPlatformController } from '../controllers/platformController.js';
+import type { RequestHandler } from 'express';
+import type { RouteSpec } from '../contract/routes.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { loginLimiter } from '../middleware/rateLimit.js';
+import { validate } from '../middleware/validate.js';
+import type { Services } from '../services/index.js';
+import { ROUTES } from '../contract/routes.js';
+import { createStubRouter } from '../stubs/stubRouter.js';
+import healthRouter from './health.js';
+
+
+
+/** Every /api route in one place, so the full surface is readable at a glance. */
+export function createApiRouter(services: Services, secureCookies: boolean): Router {
+  const auth = createAuthController(services.auth, secureCookies);
+  const learners = createLearnerController(services.learners, services.auth);
+  const roles = createRoleController(services.roles);
+  const router = Router();
+
+  router.use('/health', healthRouter);
+
+  router.post('/auth/login', loginLimiter, validate(loginRequestSchema), auth.login);
+  router.post('/auth/logout', auth.logout);
+  router.post('/auth/forgot-password', auth.forgotPassword);
+  router.get('/auth/me', requireAuth, auth.me);
+
+  router.get('/roles', requireAuth, roles.list);
+  router.get('/roles/:id', requireAuth, validate(roleParamsSchema, 'params'), roles.get);
+
+  router.get('/learners/me', requireAuth, requireRole('learner'), learners.getMe);
+  router.patch('/learners/me', requireAuth, requireRole('learner'), validate(learnerPatchSchema), learners.patchMe);
+
+  const asm = createAssessmentController(services.assessments, services.auth);
+  const learnerOnly = [requireAuth, requireRole('learner')];
+  const byId = validate(idParamsSchema, 'params');
+  router.post('/assessments', ...learnerOnly, validate(startAssessmentBodySchema), asm.start);
+  router.get('/assessments/:id/next', ...learnerOnly, byId, asm.next);
+  router.post('/attempts/:id/run', ...learnerOnly, byId, validate(runBodySchema), asm.run);
+  router.post('/attempts/:id/submit', ...learnerOnly, byId, validate(submitBodySchema), asm.submit);
+
+  const results = createResultController(services.scoring, services.auth);
+  router.get('/attempts/:id/result', ...learnerOnly, byId, results.result);
+  router.get('/skills/me/:skillId/why', ...learnerOnly, validate(whyParamsSchema, 'params'), results.why);
+  router.post('/reviews', ...learnerOnly, validate(reviewRequestBodySchema), results.review);
+
+  mountFromRegistry(router, handlersFor(services));
+
+  // Everything not built yet answers from fixtures (header X-Stub), mounted after the live routes.
+  router.use(createStubRouter(ROUTES));
+  return router;
+}
+
+/** Handlers for registry routes wired by spec (B5 to B9), keyed "method path". */
+function handlersFor(services: Services): Record<string, RequestHandler> {
+  const c = createPlatformController(services);
+  return {
+    'get /learners/me/dashboard': c.dashboard, 'get /skills/me': c.skills,
+    'get /roadmaps/me': c.roadmap, 'post /roadmaps/me/rebuild': c.rebuild, 'post /roadmaps/me/weeks/:n/milestone': c.milestone,
+    'post /credentials': c.issue, 'get /credentials/me': c.myCredential, 'get /credentials/:id/qr.png': c.qr, 'get /credentials/:id/card.pdf': c.pdf,
+    'post /admin/credentials/:id/revoke': c.revoke, 'get /verify/:id': c.verify, 'get /.well-known/issuer.json': c.issuer,
+    'get /recruiter/roles': c.recruiterRoles, 'post /recruiter/search': c.search, 'get /recruiter/candidates/:pseudonym': c.candidate,
+    'get /recruiter/shortlist': c.shortlist, 'post /recruiter/shortlist': c.shortlistAdd, 'get /recruiter/shortlist/export.csv': c.shortlistCsv,
+    'delete /recruiter/shortlist/:pseudonym': c.shortlistRemove,
+    'get /institution/overview': c.overview, 'get /institution/heatmap': c.heatmap, 'get /institution/gaps': c.gaps,
+    'get /institution/credentials-timeline': c.timeline, 'get /institution/report.csv': c.reportCsv,
+    'post /admin/fairness/run': c.fairnessRun, 'get /admin/fairness/latest': c.fairnessLatest, 'get /admin/items/stats': c.itemStats,
+    'get /admin/reviews': c.reviews, 'patch /admin/reviews/:id': c.resolveReview, 'get /admin/audit-log': c.auditLog,
+    'post /projects': c.projectCreate, 'get /projects/:id': c.projectGet, 'post /projects/:id/rescan': c.projectRescan,
+    'post /projects/:id/answers': c.projectAnswer, 'post /projects/:id/live-change/start': c.liveStart, 'post /projects/:id/live-change/submit': c.liveSubmit
+  };
+}
+
+/** Access and validation come from the spec itself, so the contract and the server cannot drift. */
+function mountFromRegistry(router: Router, handlers: Record<string, RequestHandler>): void {
+  for (const spec of ROUTES as RouteSpec[]) {
+    const handler = handlers[`${spec.method} ${spec.path}`];
+    if (!handler || spec.status !== 'live') continue;
+    const chain: RequestHandler[] = [];
+    if (spec.access !== 'public') chain.push(requireAuth);
+    if (Array.isArray(spec.access)) chain.push(requireRole(...spec.access));
+    if (spec.params) chain.push(validate(spec.params, 'params'));
+    if (spec.query) chain.push(validate(spec.query, 'query'));
+    if (spec.body) chain.push(validate(spec.body));
+    router[spec.method](spec.path, ...chain, handler);
+  }
+}

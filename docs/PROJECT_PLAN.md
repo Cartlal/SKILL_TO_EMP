@@ -29,7 +29,7 @@ The stack is decided. The table below is the single reference.
 | Database | MongoDB with Mongoose | Document model fits evidence records |
 | Code runner | isolated-vm (fallback: worker_threads + vm) | 2 s CPU and 32 MB limits |
 | Credentials | Node `crypto`, Ed25519 over SHA-256 of canonical JSON | No extra dependency |
-| AI | Claude API (Haiku 5.5) | Rubric ticks and project questions only |
+| AI | Gemini API (`gemini-3.5-flash-lite`) via `@google/genai` | Rubric ticks, project questions, translation for the fairness check, recruiter need parsing; JSON output validated with Zod |
 | Project analysis | GitHub REST API + a static parser | Reads submitted repositories |
 | Hosting (demo) | Local, or one cloud VM with Atlas or local mongod | Demo only |
 | Data | Mock data only | No real personal data anywhere |
@@ -105,7 +105,7 @@ Claims we will not make:
 
 ```
 client/  React PWA  ->  HTTPS JSON  ->  server/  Express API  ->  MongoDB
-                                                   |-> Claude API (rubric, project questions)
+                                                   |-> Gemini API (rubric, project questions)
                                                    |-> GitHub API (project reader)
 ```
 
