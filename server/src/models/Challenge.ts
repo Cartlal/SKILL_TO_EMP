@@ -19,6 +19,25 @@ const challengeSchema = new Schema(
       hi: { type: String }
     },
     answerKey: { type: String },
+    // Fields below are for our own code items (C-...). Hidden tests never leave the server.
+    title: { en: { type: String }, kn: { type: String }, hi: { type: String } },
+    starterCode: { type: String },
+    fileName: { type: String },
+    entry: { type: String },
+    harness: { type: String, default: '' },
+    hiddenTests: {
+      type: [
+        {
+          _id: false,
+          args: { type: Schema.Types.Mixed, required: true },
+          expected: { type: Schema.Types.Mixed },
+          setup: { type: Schema.Types.Mixed },
+          label: { en: { type: String, required: true }, kn: { type: String } }
+        }
+      ],
+      default: undefined
+    },
+    rubric: { type: [{ _id: false, criterion: String, description: String }], default: undefined },
     kitDifficulty: { type: Number },
     irtB: { type: Number, required: true },
     irtSource: { type: String, enum: ['calibrated', 'kit'], required: true },
@@ -28,7 +47,8 @@ const challengeSchema = new Schema(
       passes: { type: Number, default: 0 }
     }
   },
-  { versionKey: false }
+  // minimize: false keeps empty objects such as an expected {} in hidden tests.
+  { versionKey: false, minimize: false }
 );
 
 challengeSchema.index({ skillIds: 1, irtB: 1 });

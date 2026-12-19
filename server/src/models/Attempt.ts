@@ -12,6 +12,17 @@ const attemptSchema = new Schema(
     correct: { type: Boolean, required: true },
     secondsTaken: { type: Number, required: true, min: 0 },
     seq: { type: Number, required: true },
+    // Live attempts only (kit history has none of these).
+    assessmentId: { type: Schema.Types.ObjectId, ref: 'Assessment' },
+    answer: { type: String },
+    code: { type: String },
+    explanation: { text: String, lang: String, inputMode: String },
+    testsPassed: { type: Number },
+    testsTotal: { type: Number },
+    failedLabels: { type: [String], default: undefined },
+    signals: { pasteCount: Number, timeMs: Number, tabSwitches: Number },
+    thetaBefore: { type: Number },
+    thetaAfter: { type: Number },
     prevHash: { type: String, required: true },
     hash: { type: String, required: true }
   },

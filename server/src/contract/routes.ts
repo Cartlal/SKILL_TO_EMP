@@ -33,7 +33,7 @@ const R: UserRole[] = ['recruiter'];
 const I: UserRole[] = ['institution'];
 const A: UserRole[] = ['admin'];
 
-const live = (spec: Omit<RouteSpec, 'status' | 'phase'>): RouteSpec => ({ ...spec, status: 'live', phase: 'B2' });
+const live = (spec: Omit<RouteSpec, 'status' | 'phase'>): RouteSpec => ({ ...spec, status: 'live', phase: 'done' });
 const stub = (phase: string, spec: Omit<RouteSpec, 'status' | 'phase'>): RouteSpec => ({ ...spec, status: 'stub', phase });
 
 export const ROUTES: RouteSpec[] = [
@@ -55,10 +55,10 @@ export const ROUTES: RouteSpec[] = [
   stub('B4', { method: 'post', path: '/reviews', access: L, screen: 'M3', summary: 'Ask for a human review of a level', body: S.reviewRequestBodySchema, response: S.reviewRequestSchema, stub: () => F.reviewRequest, stubStatus: 201 }),
 
   // 4.3 Assessment
-  stub('B3', { method: 'post', path: '/assessments', access: L, screen: 'M2', summary: 'Start an adaptive run for a skill; returns item 1', body: S.startAssessmentBodySchema, response: S.startAssessmentSchema, stub: () => F.startAssessment, stubStatus: 201 }),
-  stub('B3', { method: 'get', path: '/assessments/:id/next', access: L, screen: 'M2', summary: 'Next item from the adaptive engine', params: S.idParamsSchema, response: S.nextItemSchema, stub: () => F.nextItem }),
-  stub('B3', { method: 'post', path: '/attempts/:id/run', access: L, screen: 'M2', summary: 'Practice run: test counts only', params: S.idParamsSchema, body: S.runBodySchema, response: S.runResultSchema, stub: () => F.runResult }),
-  stub('B3', { method: 'post', path: '/attempts/:id/submit', access: L, screen: 'M2', summary: 'Graded submit with code and explanation', params: S.idParamsSchema, body: S.submitBodySchema, response: S.submitResultSchema, stub: () => F.submitResult }),
+  live({ method: 'post', path: '/assessments', access: L, screen: 'M2', summary: 'Start an adaptive run for a skill; returns item 1', body: S.startAssessmentBodySchema, response: S.startAssessmentSchema, stub: () => F.startAssessment, stubStatus: 201 }),
+  live({ method: 'get', path: '/assessments/:id/next', access: L, screen: 'M2', summary: 'Next item from the adaptive engine', params: S.idParamsSchema, response: S.nextItemSchema, stub: () => F.nextItem }),
+  live({ method: 'post', path: '/attempts/:id/run', access: L, screen: 'M2', summary: 'Practice run: test counts only', params: S.idParamsSchema, body: S.runBodySchema, response: S.runResultSchema, stub: () => F.runResult }),
+  live({ method: 'post', path: '/attempts/:id/submit', access: L, screen: 'M2', summary: 'Graded submit with code and explanation', params: S.idParamsSchema, body: S.submitBodySchema, response: S.submitResultSchema, stub: () => F.submitResult }),
   stub('B4', { method: 'get', path: '/attempts/:id/result', access: L, screen: 'M3', summary: 'Score, components and quoted rubric evidence', params: S.idParamsSchema, response: S.attemptResultSchema, stub: () => F.attemptResult }),
   stub('B3', { method: 'get', path: '/challenges/offline-pack', access: L, screen: 'M6, M2', summary: 'Up to 3 items and a signed pack token', response: S.offlinePackSchema, stub: () => F.offlinePack }),
   stub('B3', { method: 'post', path: '/attempts/sync', access: L, screen: 'M2', summary: 'Upload offline answers; idempotent', body: S.syncBodySchema, response: S.syncResultSchema, stub: () => F.syncResult }),

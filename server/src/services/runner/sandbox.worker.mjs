@@ -29,8 +29,7 @@ function program(code, harness, entry, inputJson) {
 
 async function runOne(code, harness, entry, test) {
   const context = vm.createContext(Object.create(null), {
-    codeGeneration: { strings: false, wasm: false },
-    microtaskMode: 'afterEvaluate'
+    codeGeneration: { strings: false, wasm: false }
   });
   const inputJson = JSON.stringify({ args: test.args, setup: test.setup ?? null });
   try {

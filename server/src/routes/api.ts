@@ -1,5 +1,9 @@
 import { Router } from 'express';
-import { learnerPatchSchema, loginRequestSchema, roleParamsSchema } from 'shared';
+import {
+  idParamsSchema, learnerPatchSchema, loginRequestSchema, roleParamsSchema, runBodySchema,
+  startAssessmentBodySchema, submitBodySchema
+} from 'shared';
+import { createAssessmentController } from '../controllers/assessmentController.js';
 import { createAuthController } from '../controllers/authController.js';
 import { createLearnerController } from '../controllers/learnerController.js';
 import { createRoleController } from '../controllers/roleController.js';
@@ -32,6 +36,14 @@ export function createApiRouter(services: Services, secureCookies: boolean): Rou
 
   router.get('/learners/me', requireAuth, requireRole('learner'), learners.getMe);
   router.patch('/learners/me', requireAuth, requireRole('learner'), validate(learnerPatchSchema), learners.patchMe);
+
+  const asm = createAssessmentController(services.assessments, services.auth);
+  const learnerOnly = [requireAuth, requireRole('learner')];
+  const byId = validate(idParamsSchema, 'params');
+  router.post('/assessments', ...learnerOnly, validate(startAssessmentBodySchema), asm.start);
+  router.get('/assessments/:id/next', ...learnerOnly, byId, asm.next);
+  router.post('/attempts/:id/run', ...learnerOnly, byId, validate(runBodySchema), asm.run);
+  router.post('/attempts/:id/submit', ...learnerOnly, byId, validate(submitBodySchema), asm.submit);
 
   // Everything not built yet answers from fixtures (header X-Stub), mounted after the live routes.
   router.use(createStubRouter(ROUTES));

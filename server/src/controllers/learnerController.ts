@@ -5,7 +5,7 @@ import type { AuthService } from '../services/auth/authService.js';
 import type { LearnerService } from '../services/learner/learnerService.js';
 
 /** Finds the signed-in user's learner profile id, or rejects when the user has none. */
-async function ownLearnerId(req: Request, auth: AuthService): Promise<string> {
+export async function ownLearnerId(req: Request, auth: AuthService): Promise<string> {
   const user = await auth.me(req.session?.sub ?? '');
   if (!user.learnerId) throw forbidden('This account has no learner profile');
   return user.learnerId;

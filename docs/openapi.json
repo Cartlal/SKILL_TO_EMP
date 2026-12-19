@@ -1474,7 +1474,7 @@
     "/api/assessments": {
       "post": {
         "summary": "Start an adaptive run for a skill; returns item 1",
-        "description": "Screen: M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M2. Access: learner. Status: live.",
         "tags": [
           "assessments"
         ],
@@ -1670,7 +1670,7 @@
     "/api/assessments/{id}/next": {
       "get": {
         "summary": "Next item from the adaptive engine",
-        "description": "Screen: M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M2. Access: learner. Status: live.",
         "tags": [
           "assessments"
         ],
@@ -1843,7 +1843,7 @@
     "/api/attempts/{id}/run": {
       "post": {
         "summary": "Practice run: test counts only",
-        "description": "Screen: M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M2. Access: learner. Status: live.",
         "tags": [
           "attempts"
         ],
@@ -1925,7 +1925,7 @@
     "/api/attempts/{id}/submit": {
       "post": {
         "summary": "Graded submit with code and explanation",
-        "description": "Screen: M2. Access: learner. Status: stub (real in B3).",
+        "description": "Screen: M2. Access: learner. Status: live.",
         "tags": [
           "attempts"
         ],

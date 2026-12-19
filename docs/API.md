@@ -19,10 +19,10 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/skills/me` | learner | W1 | stub until B5 | Skill table with level, source and score |
 | GET | `/api/skills/me/:skillId/why` | learner | M3 | stub until B4 | Why-this-level card for a skill |
 | POST | `/api/reviews` | learner | M3 | stub until B4 | Ask for a human review of a level |
-| POST | `/api/assessments` | learner | M2 | stub until B3 | Start an adaptive run for a skill; returns item 1 |
-| GET | `/api/assessments/:id/next` | learner | M2 | stub until B3 | Next item from the adaptive engine |
-| POST | `/api/attempts/:id/run` | learner | M2 | stub until B3 | Practice run: test counts only |
-| POST | `/api/attempts/:id/submit` | learner | M2 | stub until B3 | Graded submit with code and explanation |
+| POST | `/api/assessments` | learner | M2 | live | Start an adaptive run for a skill; returns item 1 |
+| GET | `/api/assessments/:id/next` | learner | M2 | live | Next item from the adaptive engine |
+| POST | `/api/attempts/:id/run` | learner | M2 | live | Practice run: test counts only |
+| POST | `/api/attempts/:id/submit` | learner | M2 | live | Graded submit with code and explanation |
 | GET | `/api/attempts/:id/result` | learner | M3 | stub until B4 | Score, components and quoted rubric evidence |
 | GET | `/api/challenges/offline-pack` | learner | M6, M2 | stub until B3 | Up to 3 items and a signed pack token |
 | POST | `/api/attempts/sync` | learner | M2 | stub until B3 | Upload offline answers; idempotent |

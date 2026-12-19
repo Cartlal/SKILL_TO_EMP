@@ -20,6 +20,7 @@ import {
   toPromptItem, toResource, toRole, toSkill
 } from './transform.js';
 import { buildUsers } from './users.js';
+import { OUR_CHALLENGES } from './challenges.js';
 
 function expectCount(label: string, actual: number, expected: number): void {
   if (actual !== expected) throw new Error(`Kit ${label}: expected ${expected}, found ${actual}`);
@@ -100,7 +101,8 @@ async function seed(): Promise<void> {
   );
   await Challenge.insertMany([
     ...kit.items.map((row) => toKitItem(row, calibrated)),
-    ...Object.entries(kit.prompts).map(([id, text]) => toPromptItem(id, text))
+    ...Object.entries(kit.prompts).map(([id, text]) => toPromptItem(id, text)),
+    ...OUR_CHALLENGES
   ]);
 
   await Resource.insertMany(kit.resources.map(toResource));

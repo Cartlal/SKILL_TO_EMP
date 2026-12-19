@@ -66,8 +66,10 @@ async function main(): Promise<void> {
       headers: { 'content-type': 'application/json', ...(cookie && { cookie }) },
       body: body === undefined ? undefined : JSON.stringify(body)
     });
-    const expected = spec.produces === 'png' || spec.produces === 'pdf' ? 501 : (spec.status === 'stub' ? spec.stubStatus ?? 200 : 200);
-    const good = res.status === expected && (spec.status === 'live' || res.headers.has('x-stub'));
+    const expected = spec.produces === 'png' || spec.produces === 'pdf' ? 501 : spec.stubStatus ?? 200;
+    // A live route given a sample id that does not exist answers 404: reachable and guarded.
+    const liveMissingId = spec.status === 'live' && spec.path.includes(':') && res.status === 404;
+    const good = (res.status === expected || liveMissingId) && (spec.status === 'live' || res.headers.has('x-stub'));
     if (!good) failures += 1;
     const note = good ? '' : `  <- expected ${expected}: ${(await res.text()).slice(0, 160)}`;
     console.log(`${good ? 'ok  ' : 'FAIL'} ${res.status} ${spec.method.toUpperCase().padEnd(6)} ${spec.path}${note}`);

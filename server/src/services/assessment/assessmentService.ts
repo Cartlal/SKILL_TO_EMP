@@ -1,0 +1,174 @@
+import { Types } from 'mongoose';
+import type { ChallengeItem } from 'shared';
+import { badRequest, HttpError, notFound } from '../../lib/http.js';
+import type { Assessment } from '../../models/Assessment.js';
+import type { Attempt } from '../../models/Attempt.js';
+import type { Challenge } from '../../models/Challenge.js';
+import { displayDifficulty, MAX_ITEMS, PASS_RATIO, pickNext, shouldStop, updateTheta, warmStart } from '../adaptive/engine.js';
+import { appendAttempt } from '../chain/append.js';
+import type { HiddenTest, RunOutcome, RunRequest } from '../runner/runner.js';
+
+export interface AssessmentDeps {
+  assessments: typeof Assessment;
+  attempts: typeof Attempt;
+  challenges: typeof Challenge;
+  runCode: (req: RunRequest) => Promise<RunOutcome>;
+  now?: () => Date;
+}
+
+const MAX_PRACTICE_RUNS = 20;
+const GRADED_TYPES = ['code', 'mcq', 'predict-output'];
+
+type ChallengeLean = Awaited<ReturnType<typeof loadItems>>[number];
+type SubmitInput = { code?: string; answer?: string; explanation?: unknown; signals?: unknown };
+
+async function loadItems(challenges: typeof Challenge, skillId: string) {
+  return challenges.find({ skillIds: skillId, type: { $in: GRADED_TYPES } }).lean();
+}
+
+/** The client view of an item: prompt and starter code, never tests, harness or answer key. */
+function toClientItem(c: ChallengeLean, ids: { attemptId: string; assessmentId: string }, index: number, untimed: boolean): ChallengeItem {
+  return {
+    ...ids,
+    challengeId: c._id,
+    index,
+    total: MAX_ITEMS,
+    difficulty: displayDifficulty(c.irtB),
+    type: c.type as ChallengeItem['type'],
+    skillId: c.skillIds[0] ?? '',
+    topic: c.topic ?? c.skillIds[0] ?? '',
+    title: c.title?.en ? { en: c.title.en, kn: c.title.kn ?? undefined } : { en: (c.prompt?.en ?? '').slice(0, 60) },
+    prompt: { en: c.prompt?.en ?? '', kn: c.prompt?.kn ?? undefined },
+    starterCode: c.starterCode ?? null,
+    fileName: c.fileName ?? null,
+    options: null,
+    untimed
+  };
+}
+
+/** Mongoose types lean subdocuments loosely; the seed and schema guarantee this shape. */
+function testsOf(c: { hiddenTests?: unknown }): HiddenTest[] {
+  return (c.hiddenTests ?? []) as HiddenTest[];
+}
+
+function normalise(s: string): string {
+  return s.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+export function createAssessmentService(deps: AssessmentDeps) {
+  const now = deps.now ?? (() => new Date());
+
+  /** Earlier kit-history and live answers to this skill's items, oldest first. */
+  async function priorAbility(learnerId: Types.ObjectId, items: ChallengeLean[]) {
+    const byId = new Map(items.map((i) => [i._id, i.irtB]));
+    const past = await deps.attempts.find({ learnerId, challengeId: { $in: [...byId.keys()] } }, { challengeId: 1, correct: 1 }).sort({ seq: 1 }).lean();
+    return warmStart(past.map((a) => ({ b: byId.get(a.challengeId) ?? 0, correct: a.correct })));
+  }
+
+  async function start(learnerId: string, input: { skillId: string; untimed?: boolean }) {
+    const lid = new Types.ObjectId(learnerId);
+    const items = await loadItems(deps.challenges, input.skillId);
+    if (items.length === 0) throw badRequest(`No challenges for skill ${input.skillId} yet`);
+    await deps.assessments.updateMany({ learnerId: lid, skillId: input.skillId, status: 'active' }, { $set: { status: 'done' } });
+
+    const theta = await priorAbility(lid, items);
+    const first = pickNext(items, new Set(), theta);
+    if (!first) throw badRequest('No challenge available');
+    const a = await deps.assessments.create({
+      learnerId: lid, skillId: input.skillId, untimed: Boolean(input.untimed), thetaTrail: [theta],
+      items: [{ challengeId: first._id, servedAt: now() }]
+    });
+    const entry = a.items[0];
+    if (!entry) throw new Error('Assessment created without an item');
+    return { assessmentId: a.id as string, item: toClientItem(first, { attemptId: entry.id as string, assessmentId: a.id as string }, 1, a.untimed) };
+  }
+
+  async function findByAttempt(learnerId: string, attemptId: string) {
+    if (!Types.ObjectId.isValid(attemptId)) throw notFound('Attempt not found');
+    const a = await deps.assessments.findOne({ learnerId, 'items._id': attemptId });
+    const entry = a?.items.id(attemptId);
+    if (!a || !entry) throw notFound('Attempt not found');
+    const challenge = await deps.challenges.findById(entry.challengeId).lean();
+    if (!challenge) throw notFound('Challenge not found');
+    return { a, entry, challenge };
+  }
+
+  async function next(learnerId: string, assessmentId: string) {
+    if (!Types.ObjectId.isValid(assessmentId)) throw notFound('Assessment not found');
+    const a = await deps.assessments.findOne({ _id: assessmentId, learnerId });
+    if (!a) throw notFound('Assessment not found');
+    const ids = (e: { id: string }) => ({ attemptId: e.id, assessmentId: a.id as string });
+    const open = a.items.find((i) => !i.submittedAt);
+    if (open) {
+      const c = await deps.challenges.findById(open.challengeId).lean();
+      if (!c) throw notFound('Challenge not found');
+      return { done: false, item: toClientItem(c, ids(open as unknown as { id: string }), a.items.length, a.untimed) };
+    }
+    if (a.status === 'done' || shouldStop(a.thetaTrail)) {
+      if (a.status !== 'done') await deps.assessments.updateOne({ _id: a._id }, { $set: { status: 'done' } });
+      return { done: true, item: null };
+    }
+    const items = await loadItems(deps.challenges, a.skillId);
+    const c = pickNext(items, new Set(a.items.map((i) => i.challengeId)), a.thetaTrail.at(-1) ?? 0);
+    if (!c) {
+      await deps.assessments.updateOne({ _id: a._id }, { $set: { status: 'done' } });
+      return { done: true, item: null };
+    }
+    a.items.push({ challengeId: c._id, servedAt: now() });
+    await a.save();
+    const entry = a.items[a.items.length - 1] as unknown as { id: string };
+    return { done: false, item: toClientItem(c, ids(entry), a.items.length, a.untimed) };
+  }
+
+  /** Practice run: counts only. Failed labels stay hidden until the result screen. */
+  async function run(learnerId: string, attemptId: string, code: string) {
+    const { a, entry, challenge } = await findByAttempt(learnerId, attemptId);
+    if (challenge.type !== 'code' || !challenge.hiddenTests) throw badRequest('Only code challenges can be run');
+    if (entry.submittedAt) throw new HttpError(409, 'ALREADY_SUBMITTED', 'This challenge is already submitted');
+    if ((entry.practiceRuns ?? 0) >= MAX_PRACTICE_RUNS) throw new HttpError(429, 'RUN_LIMIT', 'Practice run limit reached for this challenge');
+    entry.practiceRuns = (entry.practiceRuns ?? 0) + 1;
+    await a.save();
+    const out = await deps.runCode({ code, harness: challenge.harness ?? '', entry: challenge.entry ?? '', tests: testsOf(challenge) });
+    return { passed: out.passed, total: out.total, failed: out.total - out.passed };
+  }
+
+  async function grade(challenge: ChallengeLean & { hiddenTests?: RunRequest['tests'] | null; harness?: string | null; entry?: string | null; answerKey?: string | null }, input: SubmitInput) {
+    if (challenge.type === 'code') {
+      if (!input.code) throw badRequest('Send your code');
+      const out = await deps.runCode({ code: input.code, harness: challenge.harness ?? '', entry: challenge.entry ?? '', tests: testsOf(challenge) });
+      return { correct: out.total > 0 && out.passed / out.total >= PASS_RATIO, testsPassed: out.passed, testsTotal: out.total, failedLabels: out.failedLabels };
+    }
+    if (input.answer === undefined) throw badRequest('Send your answer');
+    return { correct: normalise(input.answer) === normalise(challenge.answerKey ?? ''), testsPassed: undefined, testsTotal: undefined, failedLabels: undefined };
+  }
+
+  /** Graded submit: runs the tests, moves theta, and appends a hash-chained attempt. */
+  async function submit(learnerId: string, attemptId: string, input: SubmitInput) {
+    const { a, entry, challenge } = await findByAttempt(learnerId, attemptId);
+    if (entry.submittedAt) throw new HttpError(409, 'ALREADY_SUBMITTED', 'This challenge is already submitted');
+    const g = await grade(challenge as never, input);
+    const thetaBefore = a.thetaTrail.at(-1) ?? 0;
+    const thetaAfter = updateTheta(thetaBefore, challenge.irtB, g.correct);
+    const at = now();
+
+    await appendAttempt(deps.attempts, a.learnerId, {
+      challengeId: challenge._id, source: 'live', correct: g.correct,
+      secondsTaken: Math.round((at.getTime() - entry.servedAt.getTime()) / 1000),
+      assessmentId: a._id, code: input.code, answer: input.answer, explanation: input.explanation, signals: input.signals,
+      testsPassed: g.testsPassed, testsTotal: g.testsTotal, failedLabels: g.failedLabels,
+      thetaBefore: Math.round(thetaBefore * 1000) / 1000, thetaAfter: Math.round(thetaAfter * 1000) / 1000
+    }, entry._id);
+
+    entry.submittedAt = at;
+    entry.correct = g.correct;
+    a.thetaTrail.push(thetaAfter);
+    if (shouldStop(a.thetaTrail)) a.status = 'done';
+    await a.save();
+    await deps.challenges.updateOne({ _id: challenge._id }, { $inc: { 'stats.attempts': 1, 'stats.passes': g.correct ? 1 : 0 } });
+    return { attemptId, resultReady: true, hasNext: a.status !== 'done' };
+  }
+
+  return { start, next, run, submit };
+}
+
+export type AssessmentService = ReturnType<typeof createAssessmentService>;
