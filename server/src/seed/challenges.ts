@@ -4,9 +4,9 @@
  * `harness` is trusted code we wrote; it can read `__input.setup` inside the sandbox.
  */
 const RUBRIC = [
-  { criterion: 'Approach', description: 'Says how the solution works' },
-  { criterion: 'Edge cases', description: 'Names an input that could break it and how it is handled' },
-  { criterion: 'Complexity', description: 'Mentions time, cost or number of calls' }
+  { criterion: 'Approach', description: 'Says how the solution works, step by step or in one line' },
+  { criterion: 'Edge cases', description: 'Says what happens in an unusual case (a failure, an empty or bad input) and how the code handles it' },
+  { criterion: 'Complexity', description: 'Says something about speed, cost or how much work is done, such as calls running at once or a single pass' }
 ];
 
 const b = (d: number) => Math.round((d - 3) * 0.9 * 100) / 100;

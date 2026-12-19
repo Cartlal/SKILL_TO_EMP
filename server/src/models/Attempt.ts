@@ -23,6 +23,13 @@ const attemptSchema = new Schema(
     signals: { pasteCount: Number, timeMs: Number, tabSwitches: Number },
     thetaBefore: { type: Number },
     thetaAfter: { type: Number },
+    // Scoring (B4). Hashed with the rest, so a changed score breaks the chain.
+    score: { type: Number },
+    level: { type: Number },
+    solvedDifficulty: { type: Number },
+    attemptedDifficulty: { type: Number },
+    rubricTicks: { type: [{ _id: false, criterion: String, met: String, quote: String, note: String }], default: undefined },
+    scoredBy: { type: String },
     prevHash: { type: String, required: true },
     hash: { type: String, required: true }
   },

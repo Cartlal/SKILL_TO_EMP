@@ -1190,7 +1190,7 @@
     "/api/skills/me/{skillId}/why": {
       "get": {
         "summary": "Why-this-level card for a skill",
-        "description": "Screen: M3. Access: learner. Status: stub (real in B4).",
+        "description": "Screen: M3. Access: learner. Status: live.",
         "tags": [
           "skills"
         ],
@@ -1371,7 +1371,7 @@
     "/api/reviews": {
       "post": {
         "summary": "Ask for a human review of a level",
-        "description": "Screen: M3. Access: learner. Status: stub (real in B4).",
+        "description": "Screen: M3. Access: learner. Status: live.",
         "tags": [
           "reviews"
         ],
@@ -2058,7 +2058,7 @@
     "/api/attempts/{id}/result": {
       "get": {
         "summary": "Score, components and quoted rubric evidence",
-        "description": "Screen: M3. Access: learner. Status: stub (real in B4).",
+        "description": "Screen: M3. Access: learner. Status: live.",
         "tags": [
           "attempts"
         ],

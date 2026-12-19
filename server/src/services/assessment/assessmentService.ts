@@ -7,12 +7,14 @@ import type { Challenge } from '../../models/Challenge.js';
 import { displayDifficulty, MAX_ITEMS, PASS_RATIO, pickNext, shouldStop, updateTheta, warmStart } from '../adaptive/engine.js';
 import { appendAttempt } from '../chain/append.js';
 import type { HiddenTest, RunOutcome, RunRequest } from '../runner/runner.js';
+import type { ScoringService } from '../scoring/scoringService.js';
 
 export interface AssessmentDeps {
   assessments: typeof Assessment;
   attempts: typeof Attempt;
   challenges: typeof Challenge;
   runCode: (req: RunRequest) => Promise<RunOutcome>;
+  scoring: ScoringService;
   now?: () => Date;
 }
 
@@ -142,6 +144,15 @@ export function createAssessmentService(deps: AssessmentDeps) {
     return { correct: normalise(input.answer) === normalise(challenge.answerKey ?? ''), testsPassed: undefined, testsTotal: undefined, failedLabels: undefined };
   }
 
+  /** Display difficulty and outcome of every item in the run, counting the one being submitted. */
+  async function runDifficulties(a: { items: { challengeId: string; correct?: boolean | null }[] }, currentId: string, currentCorrect: boolean) {
+    const cs = await deps.challenges.find({ _id: { $in: a.items.map((i) => i.challengeId) } }, { irtB: 1 }).lean();
+    const d = new Map(cs.map((c) => [c._id, displayDifficulty(c.irtB)]));
+    return a.items
+      .filter((i) => i.challengeId === currentId || i.correct !== undefined && i.correct !== null)
+      .map((i) => ({ difficulty: d.get(i.challengeId) ?? 1, correct: i.challengeId === currentId ? currentCorrect : Boolean(i.correct) }));
+  }
+
   /** Graded submit: runs the tests, moves theta, and appends a hash-chained attempt. */
   async function submit(learnerId: string, attemptId: string, input: SubmitInput) {
     const { a, entry, challenge } = await findByAttempt(learnerId, attemptId);
@@ -150,14 +161,22 @@ export function createAssessmentService(deps: AssessmentDeps) {
     const thetaBefore = a.thetaTrail.at(-1) ?? 0;
     const thetaAfter = updateTheta(thetaBefore, challenge.irtB, g.correct);
     const at = now();
+    const scored = await deps.scoring.scoreSubmission({
+      challenge: challenge as never,
+      testsPassed: g.testsPassed ?? (g.correct ? 1 : 0), testsTotal: g.testsTotal ?? 1, failedLabels: g.failedLabels ?? [],
+      explanation: (input.explanation as { text?: string } | undefined)?.text ?? '', code: input.code,
+      runItems: await runDifficulties(a, challenge._id, g.correct)
+    });
 
     await appendAttempt(deps.attempts, a.learnerId, {
       challengeId: challenge._id, source: 'live', correct: g.correct,
       secondsTaken: Math.round((at.getTime() - entry.servedAt.getTime()) / 1000),
       assessmentId: a._id, code: input.code, answer: input.answer, explanation: input.explanation, signals: input.signals,
       testsPassed: g.testsPassed, testsTotal: g.testsTotal, failedLabels: g.failedLabels,
-      thetaBefore: Math.round(thetaBefore * 1000) / 1000, thetaAfter: Math.round(thetaAfter * 1000) / 1000
+      thetaBefore: Math.round(thetaBefore * 1000) / 1000, thetaAfter: Math.round(thetaAfter * 1000) / 1000,
+      ...scored
     }, entry._id);
+    await deps.scoring.recordEvidence(a.learnerId, a.skillId, { level: scored.level, score: scored.score, attemptId: entry._id });
 
     entry.submittedAt = at;
     entry.correct = g.correct;
