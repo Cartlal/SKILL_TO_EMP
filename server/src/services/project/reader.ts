@@ -1,3 +1,5 @@
+import { gunzipSync } from 'node:zlib';
+
 /** Reading a repository and finding skills in it (BACKEND_PLAN 6.8 steps 1 to 3). */
 
 export interface RepoFile { path: string; content: string }
@@ -11,6 +13,46 @@ export const REPO_LIMITS = { files: 300, bytes: 5 * 1024 * 1024, perFile: 200 * 
  * ever contacted, the URL path is rebuilt from the validated owner and name, and size caps stop
  * a huge repository from tying up the server.
  */
+/** Keeps only the code files worth reading, with the same caps for both ways of reading a repository. */
+const wantedFile = (path: string, size: number) => CODE_EXT.test(path) && !SKIP.test(path) && size <= REPO_LIMITS.perFile;
+
+/**
+ * Reads the code files out of a gzipped tar archive (what GitHub's download link returns). The first folder
+ * in each path is the repository's own wrapper folder and is removed. Pure, so it is unit tested.
+ */
+export function filesFromTarGz(archive: Buffer): RepoFile[] {
+  const tar = gunzipSync(archive, { maxOutputLength: 60 * 1024 * 1024 });
+  const files: RepoFile[] = [];
+  let off = 0;
+  while (off + 512 <= tar.length) {
+    const header = tar.subarray(off, off + 512);
+    if (header.every((b) => b === 0)) break;
+    const field = (a: number, b: number) => header.subarray(a, b).toString('utf8').replace(/\0.*$/s, '');
+    const size = Number.parseInt(field(124, 136).trim() || '0', 8);
+    const type = field(156, 157);
+    const prefix = field(345, 500);
+    const full = prefix ? `${prefix}/${field(0, 100)}` : field(0, 100);
+    const path = full.split('/').slice(1).join('/');
+    if ((type === '0' || type === '') && path && wantedFile(path, size) && files.length < 40) {
+      files.push({ path, content: tar.subarray(off + 512, off + 512 + size).toString('utf8') });
+    }
+    off += 512 + Math.ceil(size / 512) * 512;
+  }
+  return files;
+}
+
+/** Download-link route: not counted by the GitHub API limit, so it works when the API answers 403 (rate limit). */
+async function fetchTarball(owner: string, name: string): Promise<RepoFile[]> {
+  const res = await fetch(`https://codeload.github.com/${owner}/${name}/tar.gz/HEAD`, { headers: { 'user-agent': 'skill-to-emp-demo' }, signal: AbortSignal.timeout(20000) });
+  if (res.status === 404) throw new Error('Repository not found, or it is private. Only public repositories can be read');
+  if (!res.ok) throw new Error(`GitHub download answered ${res.status}`);
+  const len = Number(res.headers.get('content-length') ?? 0);
+  if (len > 25 * 1024 * 1024) throw new Error('Repository is too large to read');
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > 25 * 1024 * 1024) throw new Error('Repository is too large to read');
+  return filesFromTarGz(buf);
+}
+
 export async function fetchGithubRepo(repoUrl: string, token?: string): Promise<RepoFile[]> {
   const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)\/?$/.exec(repoUrl);
   if (!m) throw new Error('Not a GitHub repository link');
@@ -19,13 +61,24 @@ export async function fetchGithubRepo(repoUrl: string, token?: string): Promise<
   if (token) headers.authorization = `Bearer ${token}`;
   const get = async (url: string) => {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(REPO_LIMITS.fetchMs) });
-    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`GitHub answered ${res.status}`), { status: res.status });
     return res;
   };
+  try {
+    return await readViaApi(owner, name, get);
+  } catch (err) {
+    // 403 and 429 are the API's rate limit (60 an hour without a token). The download link is not limited that way.
+    const status = (err as { status?: number }).status;
+    if (status !== 403 && status !== 429) throw err;
+    return fetchTarball(owner, name);
+  }
+}
+
+async function readViaApi(owner: string, name: string, get: (url: string) => Promise<Response>): Promise<RepoFile[]> {
   const repo = (await (await get(`https://api.github.com/repos/${owner}/${name}`)).json()) as { default_branch: string; private: boolean };
   if (repo.private) throw new Error('Only public repositories can be read');
   const tree = (await (await get(`https://api.github.com/repos/${owner}/${name}/git/trees/${encodeURIComponent(repo.default_branch)}?recursive=1`)).json()) as { tree: { path: string; type: string; size?: number }[] };
-  const wanted = tree.tree.filter((t) => t.type === 'blob' && CODE_EXT.test(t.path) && !SKIP.test(t.path) && (t.size ?? 0) <= REPO_LIMITS.perFile).slice(0, 40);
+  const wanted = tree.tree.filter((t) => t.type === 'blob' && wantedFile(t.path, t.size ?? 0)).slice(0, 40);
   if (wanted.reduce((n, t) => n + (t.size ?? 0), 0) > REPO_LIMITS.bytes) throw new Error('Repository is too large to read');
   const files: RepoFile[] = [];
   for (const t of wanted) {
