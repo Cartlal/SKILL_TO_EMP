@@ -29,9 +29,15 @@ const SAMPLE_BODIES: Record<string, unknown> = {
   'patch /admin/reviews/:id': { resolution: 'Level confirmed after review' }
 };
 
+const STATEFUL = new Set([
+  'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit'
+]);
+
 /** Picks a valid sample for each path parameter, by route family. */
 function sampleParam(path: string, key: string): string {
   if (path.startsWith('/roles/')) return 'J02';
+  // Never revoke the demo credential: an unknown id still proves the route is reachable and guarded.
+  if (path.includes('/revoke')) return 'cred_000000';
   if (path.startsWith('/verify/') || path.includes('credentials/:id')) return 'cred_8f2a91';
   return SAMPLE_PARAMS[key] ?? 'x';
 }
@@ -66,10 +72,12 @@ async function main(): Promise<void> {
       headers: { 'content-type': 'application/json', ...(cookie && { cookie }) },
       body: body === undefined ? undefined : JSON.stringify(body)
     });
-    const expected = spec.produces === 'png' || spec.produces === 'pdf' ? 501 : spec.stubStatus ?? 200;
+    const expected = spec.stubStatus ?? 200;
+    // Live routes that depend on the learner's state may refuse with 400 or 409: reachable and guarded.
+    const stateRefusal = spec.status === 'live' && STATEFUL.has(`${spec.method} ${spec.path}`) && [400, 409].includes(res.status);
     // A live route given a sample id that does not exist answers 404: reachable and guarded.
     const liveMissingId = spec.status === 'live' && spec.path.includes(':') && res.status === 404;
-    const good = (res.status === expected || liveMissingId) && (spec.status === 'live' || res.headers.has('x-stub'));
+    const good = (res.status === expected || liveMissingId || stateRefusal) && (spec.status === 'live' || res.headers.has('x-stub'));
     if (!good) failures += 1;
     const note = good ? '' : `  <- expected ${expected}: ${(await res.text()).slice(0, 160)}`;
     console.log(`${good ? 'ok  ' : 'FAIL'} ${res.status} ${spec.method.toUpperCase().padEnd(6)} ${spec.path}${note}`);

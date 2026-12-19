@@ -44,7 +44,11 @@ export function createScoringService(deps: ScoringDeps) {
     const hit = await deps.evalCache.findById(key).lean();
     if (hit) return { ticks: hit.ticks as RubricTick[], scoredBy: hit.scoredBy as 'llm' | 'keyword-fallback' };
     const out = await evaluate(input, deps.llm);
-    if (out.scoredBy === 'llm') await deps.evalCache.create({ _id: key, ticks: out.ticks, scoredBy: out.scoredBy, model: deps.llm?.name });
+    // Upsert, not create: two identical answers scored at the same moment (the fairness probe
+    // sets do exactly that) would otherwise race on the same key.
+    if (out.scoredBy === 'llm') {
+      await deps.evalCache.updateOne({ _id: key }, { $setOnInsert: { ticks: out.ticks, scoredBy: out.scoredBy, model: deps.llm?.name } }, { upsert: true });
+    }
     return out;
   }
 
@@ -61,17 +65,23 @@ export function createScoringService(deps: ScoringDeps) {
   }
 
   /** A skill's level is the best of its evidence. Any change appends a growth snapshot. */
-  async function recordEvidence(learnerId: Types.ObjectId, skillId: string, r: { level: number; score: number; attemptId: Types.ObjectId }) {
+  async function recordEvidence(
+    learnerId: Types.ObjectId, skillId: string,
+    r: { level: number; score: number; attemptId: Types.ObjectId; source?: 'challenge-verified' | 'project-verified' }
+  ) {
+    const source = r.source ?? 'challenge-verified';
     const profile = (await deps.profiles.findOne({ learnerId })) ?? new deps.profiles({ learnerId, skills: [], snapshots: [] });
     const current = profile.skills.find((s) => s.skillId === skillId);
     const at = now();
     if (current && current.level >= r.level && current.score >= r.score) {
       current.evidence.push(r.attemptId);
     } else if (current) {
+      // The source follows the evidence that raised the level, so the screen says where it came from.
+      if (r.level > current.level) current.source = source;
       Object.assign(current, { level: Math.max(current.level, r.level), score: Math.max(current.score, r.score), updatedAt: at });
       current.evidence.push(r.attemptId);
     } else {
-      profile.skills.push({ skillId, level: r.level, score: r.score, source: 'challenge-verified', evidence: [r.attemptId], updatedAt: at });
+      profile.skills.push({ skillId, level: r.level, score: r.score, source, evidence: [r.attemptId], updatedAt: at });
     }
     const levels = Object.fromEntries(profile.skills.map((s) => [s.skillId, s.level]));
     const last = profile.snapshots.at(-1);

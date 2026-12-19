@@ -21,6 +21,14 @@ import {
 } from './transform.js';
 import { buildUsers } from './users.js';
 import { OUR_CHALLENGES } from './challenges.js';
+import { Assessment } from '../models/Assessment.js';
+import { SkillProfile } from '../models/SkillProfile.js';
+import { AuditLog, Credential, FairnessRun, ProjectSubmission, Roadmap, Shortlist } from '../models/Platform.js';
+import { ReviewRequest } from '../models/Support.js';
+import { buildPayload, canIssueFor, newCredentialId } from '../services/credential/credentialService.js';
+import { loadIssuerKey } from '../services/credential/keys.js';
+import { signPayload } from '../services/credential/sign.js';
+import { historySnapshots, levelsFromHistory } from './profiles.js';
 
 function expectCount(label: string, actual: number, expected: number): void {
   if (actual !== expected) throw new Error(`Kit ${label}: expected ${expected}, found ${actual}`);
@@ -77,7 +85,8 @@ async function seed(): Promise<void> {
   // and modelName are used on this list, and those behave the same for every model.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const models: mongoose.Model<any>[] = [
-    User, Skill, Role, Learner, Challenge, Resource, Attempt, EvalAnswer, ProbeRow, RecruiterQuery
+    User, Skill, Role, Learner, Challenge, Resource, Attempt, EvalAnswer, ProbeRow, RecruiterQuery,
+    SkillProfile, Credential, Assessment, Roadmap, Shortlist, AuditLog, FairnessRun, ProjectSubmission, ReviewRequest
   ];
   await Promise.all(models.map((m) => m.deleteMany({})));
 
@@ -111,10 +120,51 @@ async function seed(): Promise<void> {
   await ProbeRow.insertMany(kit.probeRows.map(toProbeRow));
   await RecruiterQuery.insertMany(kit.recruiterQueries.map((q) => ({ _id: q.query_id, need: q.need })));
 
+  await seedEvidence(kit.pastAttempts, learners);
+
   const counts = await Promise.all(models.map(async (m) => [m.modelName, await m.countDocuments()] as const));
   console.table(Object.fromEntries(counts));
   console.log(`Item difficulty: ${calibrated.size} calibrated from history, ${kit.items.length - calibrated.size} from the kit`);
   await mongoose.disconnect();
+}
+
+/** The demo credential id on the Figma screens, kept for Candidate 4821 (kit L004). */
+const DEMO_CREDENTIAL = { kitId: 'L004', id: 'cred_8f2a91' };
+
+/**
+ * Challenge-verified profiles from kit history, then a signed credential for every learner with
+ * at least one skill at Working, issued over the last six weeks.
+ */
+async function seedEvidence(rows: KitAttemptRow[], learners: { _id: mongoose.Types.ObjectId; kitId: string; pseudonym: string; targetRoleId: string }[]) {
+  const items = new Map((await Challenge.find({}, { skillIds: 1, difficulty: 1 }).lean()).map((c) => [c._id, { skillIds: c.skillIds, difficulty: c.difficulty }]));
+  const roles = new Map((await Role.find().lean()).map((r) => [r._id, r]));
+  const names = new Map((await Skill.find({}, { name: 1 }).lean()).map((s) => [s._id, s.name as { en: string }]));
+  const key = loadIssuerKey(process.env.ISSUER_PRIVATE_KEY_PATH ?? 'keys/issuer_ed25519.pem');
+  const end = new Date();
+  const profiles = [];
+  const credentials = [];
+  for (const [i, l] of learners.entries()) {
+    const mine = rows.filter((r) => r.learner_id === l.kitId).map((r) => ({ itemId: r.item_id, correct: r.correct === '1' }));
+    const skills = levelsFromHistory(mine, items).filter((s) => s.level > 0);
+    if (skills.length === 0) continue;
+    const at = new Date(end.getTime() - 86_400_000);
+    profiles.push({
+      learnerId: l._id,
+      skills: skills.map((s) => ({ ...s, source: 'challenge-verified', evidence: [], updatedAt: at })),
+      snapshots: historySnapshots(mine, items, at)
+    });
+    const role = roles.get(l.targetRoleId);
+    if (!role || !canIssueFor(skills)) continue;
+    const id = l.kitId === DEMO_CREDENTIAL.kitId ? DEMO_CREDENTIAL.id : newCredentialId();
+    const issuedAt = new Date(end.getTime() - ((i * 7) % 40) * 86_400_000);
+    const payload = buildPayload({
+      id, issuedAt, kid: key.kid, pseudonym: l.pseudonym, role,
+      skills: skills.map((s) => ({ ...s, source: 'challenge-verified' })), names, required: role.required.map((r) => r.skillId)
+    });
+    credentials.push({ _id: id, learnerId: l._id, payload, ...signPayload(payload, key.privateKey), issuerKeyId: key.kid, issuedAt });
+  }
+  await SkillProfile.insertMany(profiles);
+  await Credential.insertMany(credentials);
 }
 
 seed().catch(async (err: unknown) => {

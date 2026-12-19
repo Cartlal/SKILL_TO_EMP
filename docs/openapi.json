@@ -641,7 +641,7 @@
     "/api/learners/me/dashboard": {
       "get": {
         "summary": "Everything the learner home needs in one call",
-        "description": "Screen: M6, W1. Access: learner. Status: stub (real in B5).",
+        "description": "Screen: M6, W1. Access: learner. Status: live.",
         "tags": [
           "learners"
         ],
@@ -1062,7 +1062,7 @@
     "/api/skills/me": {
       "get": {
         "summary": "Skill table with level, source and score",
-        "description": "Screen: W1. Access: learner. Status: stub (real in B5).",
+        "description": "Screen: W1. Access: learner. Status: live.",
         "tags": [
           "skills"
         ],
@@ -2607,7 +2607,7 @@
     "/api/roadmaps/me": {
       "get": {
         "summary": "Weeks, statuses, resources, counts",
-        "description": "Screen: M4, W1. Access: learner. Status: stub (real in B5).",
+        "description": "Screen: M4, W1. Access: learner. Status: live.",
         "tags": [
           "roadmaps"
         ],
@@ -2900,7 +2900,7 @@
     "/api/roadmaps/me/rebuild": {
       "post": {
         "summary": "Rebuild after a role or hours change",
-        "description": "Screen: M4. Access: learner. Status: stub (real in B5).",
+        "description": "Screen: M4. Access: learner. Status: live.",
         "tags": [
           "roadmaps"
         ],
@@ -3193,7 +3193,7 @@
     "/api/roadmaps/me/weeks/{n}/milestone": {
       "post": {
         "summary": "Start the week's milestone challenge",
-        "description": "Screen: M4, M6. Access: learner. Status: stub (real in B5).",
+        "description": "Screen: M4, M6. Access: learner. Status: live.",
         "tags": [
           "roadmaps"
         ],
@@ -3366,7 +3366,7 @@
     "/api/projects": {
       "post": {
         "summary": "Submit a public GitHub link",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -3673,7 +3673,7 @@
     "/api/projects/{id}": {
       "get": {
         "summary": "Steps, stats, detected skills, questions",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -3959,7 +3959,7 @@
     "/api/projects/{id}/rescan": {
       "post": {
         "summary": "Read the repository again",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -4245,7 +4245,7 @@
     "/api/projects/{id}/answers": {
       "post": {
         "summary": "Answer or skip a code question",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -4585,7 +4585,7 @@
     "/api/projects/{id}/live-change/start": {
       "post": {
         "summary": "Start the 15-minute live change",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -4648,7 +4648,7 @@
     "/api/projects/{id}/live-change/submit": {
       "post": {
         "summary": "Run the task tests and credit skills",
-        "description": "Screen: W2. Access: learner. Status: stub (real in B9).",
+        "description": "Screen: W2. Access: learner. Status: live.",
         "tags": [
           "projects"
         ],
@@ -4754,7 +4754,7 @@
     "/api/credentials": {
       "post": {
         "summary": "Issue or reissue the credential",
-        "description": "Screen: M5. Access: learner. Status: stub (real in B6).",
+        "description": "Screen: M5. Access: learner. Status: live.",
         "tags": [
           "credentials"
         ],
@@ -5065,7 +5065,7 @@
     "/api/credentials/me": {
       "get": {
         "summary": "Active credential, share link, growth",
-        "description": "Screen: M5, W1. Access: learner. Status: stub (real in B6).",
+        "description": "Screen: M5, W1. Access: learner. Status: live.",
         "tags": [
           "credentials"
         ],
@@ -5376,7 +5376,7 @@
     "/api/credentials/{id}/qr.png": {
       "get": {
         "summary": "QR image of the share link",
-        "description": "Screen: M5. Access: learner. Status: stub (real in B6).",
+        "description": "Screen: M5. Access: learner. Status: live.",
         "tags": [
           "credentials"
         ],
@@ -5402,7 +5402,7 @@
     "/api/credentials/{id}/card.pdf": {
       "get": {
         "summary": "Printable credential card",
-        "description": "Screen: M5. Access: learner. Status: stub (real in B6).",
+        "description": "Screen: M5. Access: learner. Status: live.",
         "tags": [
           "credentials"
         ],
@@ -5428,7 +5428,7 @@
     "/api/admin/credentials/{id}/revoke": {
       "post": {
         "summary": "Revoke with a reason",
-        "description": "Screen: W6. Access: admin. Status: stub (real in B6).",
+        "description": "Screen: W6. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -5691,7 +5691,7 @@
     "/api/verify/{id}": {
       "get": {
         "summary": "Issued payload, signature and status (no login)",
-        "description": "Screen: W6. Access: public. Status: stub (real in B6).",
+        "description": "Screen: W6. Access: public. Status: live.",
         "tags": [
           "verify"
         ],
@@ -5933,7 +5933,7 @@
     "/api/.well-known/issuer.json": {
       "get": {
         "summary": "Issuer public keys",
-        "description": "Screen: W6. Access: public. Status: stub (real in B6).",
+        "description": "Screen: W6. Access: public. Status: live.",
         "tags": [
           ".well-known"
         ],
@@ -6018,7 +6018,7 @@
     "/api/recruiter/roles": {
       "get": {
         "summary": "Roles with open posts",
-        "description": "Screen: W3. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6097,7 +6097,7 @@
     "/api/recruiter/search": {
       "post": {
         "summary": "Filter and rank candidates by fit (blind by default)",
-        "description": "Screen: W3. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6399,7 +6399,7 @@
     "/api/recruiter/candidates/{pseudonym}": {
       "get": {
         "summary": "Evidence view; writes an audit entry",
-        "description": "Screen: W4. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W4. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6704,7 +6704,7 @@
     "/api/recruiter/shortlist": {
       "get": {
         "summary": "Current shortlist",
-        "description": "Screen: W3. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6783,7 +6783,7 @@
       },
       "post": {
         "summary": "Add a candidate to the shortlist",
-        "description": "Screen: W3, W4. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3, W4. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6889,7 +6889,7 @@
     "/api/recruiter/shortlist/export.csv": {
       "get": {
         "summary": "CSV export; writes an audit entry",
-        "description": "Screen: W3. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -6919,7 +6919,7 @@
     "/api/recruiter/shortlist/{pseudonym}": {
       "delete": {
         "summary": "Remove from the shortlist",
-        "description": "Screen: W3. Access: recruiter. Status: stub (real in B7).",
+        "description": "Screen: W3. Access: recruiter. Status: live.",
         "tags": [
           "recruiter"
         ],
@@ -7000,7 +7000,7 @@
     "/api/institution/overview": {
       "get": {
         "summary": "Students, credentials, readiness, top gap",
-        "description": "Screen: W5. Access: institution. Status: stub (real in B7).",
+        "description": "Screen: W5. Access: institution. Status: live.",
         "tags": [
           "institution"
         ],
@@ -7106,7 +7106,7 @@
     "/api/institution/heatmap": {
       "get": {
         "summary": "Percent at Working or above, by section and skill",
-        "description": "Screen: W5. Access: institution. Status: stub (real in B7).",
+        "description": "Screen: W5. Access: institution. Status: live.",
         "tags": [
           "institution"
         ],
@@ -7208,7 +7208,7 @@
     "/api/institution/gaps": {
       "get": {
         "summary": "Skills ranked by percent below Working",
-        "description": "Screen: W5. Access: institution. Status: stub (real in B7).",
+        "description": "Screen: W5. Access: institution. Status: live.",
         "tags": [
           "institution"
         ],
@@ -7302,7 +7302,7 @@
     "/api/institution/credentials-timeline": {
       "get": {
         "summary": "Cumulative credentials per week",
-        "description": "Screen: W5. Access: institution. Status: stub (real in B7).",
+        "description": "Screen: W5. Access: institution. Status: live.",
         "tags": [
           "institution"
         ],
@@ -7376,7 +7376,7 @@
     "/api/institution/report.csv": {
       "get": {
         "summary": "CSV of aggregates only",
-        "description": "Screen: W5. Access: institution. Status: stub (real in B7).",
+        "description": "Screen: W5. Access: institution. Status: live.",
         "tags": [
           "institution"
         ],
@@ -7406,7 +7406,7 @@
     "/api/admin/fairness/run": {
       "post": {
         "summary": "Recompute the fairness audit",
-        "description": "Screen: W7. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: W7. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -7655,7 +7655,7 @@
     "/api/admin/fairness/latest": {
       "get": {
         "summary": "Latest fairness run",
-        "description": "Screen: W7. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: W7. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -7904,7 +7904,7 @@
     "/api/admin/items/stats": {
       "get": {
         "summary": "Pass rate per item with too-hard and too-easy flags",
-        "description": "Screen: W7. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: W7. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -8021,7 +8021,7 @@
     "/api/admin/reviews": {
       "get": {
         "summary": "Human review queue",
-        "description": "Screen: not in Figma. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -8120,7 +8120,7 @@
     "/api/admin/reviews/{id}": {
       "patch": {
         "summary": "Resolve a review request",
-        "description": "Screen: not in Figma. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: not in Figma. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],
@@ -8245,7 +8245,7 @@
     "/api/admin/audit-log": {
       "get": {
         "summary": "Paged audit entries",
-        "description": "Screen: W7. Access: admin. Status: stub (real in B8).",
+        "description": "Screen: W7. Access: admin. Status: live.",
         "tags": [
           "admin"
         ],

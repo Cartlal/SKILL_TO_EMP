@@ -20,7 +20,7 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 | Seed | 7 of our own code challenges (S02 x5, S08, S29), difficulty 1 to 5 | [x] | Each passes with a reference solution |
 | B0 | Env check, db timeout, helmet, CORS, rate limits, request log, error envelope, 422 validation | [x] | 22 API checks passed |
 | B1 | Zod contract in `shared/` for all endpoints | [x] | Type check passes |
-| B1 | Route registry, stub routes, fixtures checked against schemas | [x] | `npm run smoke`: 52 of 52 (16 live, 38 stub) |
+| B1 | Route registry, stub routes, fixtures checked against schemas | [x] | `npm run smoke`: 52 of 52 (52 live, 2 stub) |
 | B1 | Generated `docs/API.md` and `docs/openapi.json` | [x] | `npm run contract` |
 | B2 | Users, bcrypt, JWT httpOnly cookie, role guard, login/logout/me | [x] | Wrong password, wrong tab, forged cookie all rejected |
 | B2 | Roles and onboarding (`/roles`, `/learners/me`) | [x] | Audit-only fields never returned |
@@ -31,12 +31,12 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 | B4 | Scorer: 50/25/25, kit 0-4 levels, plain sentences | [x] | Real M3 card: 46/100 Working |
 | B4 | Evaluator: Gemini (`gemini-3.5-flash-lite`, temp 0), keyword fallback EN/KN/HI, quote check, retry on 503, result cache | [x] | Injection and invented quotes rejected; KN scored like EN |
 | B4 | Skill profile with growth snapshots; live result, why and reviews routes | [x] | Smoke 52/52 (16 live) |
-| B5 | Readiness, dashboard, roadmap, milestones | [ ] | Stubbed |
-| B6 | Ed25519 keys, sign, verify, issuer.json, revoke, QR, PDF | [ ] | Stubbed; QR and PDF return 501 |
-| B7 | Recruiter search and fit, candidate detail, audit log, shortlist, CSV, institution aggregates | [ ] | Stubbed |
-| B8 | Fairness run, probe invariance, counterfactual, scorer agreement, item stats | [ ] | Stubbed |
-| B9 | Prove your project (repo reader, questions, live change) | [ ] | Stubbed |
-| B10 | Unit and API tests, tamper test, `npm audit` fixes, README | [ ] | 7 audit warnings open |
+| B5 | Readiness, dashboard, roadmap, milestones | [x] | Live; week state computed from levels |
+| B6 | Ed25519 keys, sign, verify, issuer.json, revoke, QR, PDF | [x] | Live; tampered copy fails signature check |
+| B7 | Recruiter search and fit, candidate detail, audit log, shortlist, CSV, institution aggregates | [x] | Live; no name, gender or college in responses |
+| B8 | Fairness run, probe invariance, counterfactual, scorer agreement, item stats | [~] | Live; outcome and 0-4 scale changed last, not re-run |
+| B9 | Prove your project (repo reader, questions, live change) | [x] | Live; sample repo bundled for no network |
+| B10 | Unit and API tests, tamper test, `npm audit` fixes, README | [ ] | Not started; 7 audit warnings open |
 
 ## Endpoints by screen
 
@@ -44,18 +44,18 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 |---|---|---|
 | W0 Sign in | login, logout, me, forgot-password | [x] live |
 | M1 Onboarding | roles, learners/me (get, patch) | [x] live |
-| M6, W1 Learner home | learners/me/dashboard, skills/me | [~] stub |
+| M6, W1 Learner home | learners/me/dashboard, skills/me | [x] live |
 | M2 Challenge runner | assessments, next, run, submit | [x] live |
 | M2 Challenge runner | offline-pack, sync | [~] stub |
 | M3 Result | attempts/:id/result, skills/me/:id/why, reviews | [x] live |
-| M4 Roadmap | roadmaps/me, rebuild, milestone | [~] stub |
-| M5 Credential | credentials, credentials/me | [~] stub |
+| M4 Roadmap | roadmaps/me, rebuild, milestone | [x] live |
+| M5 Credential | credentials, credentials/me | [x] live |
 | M5 Credential | qr.png, card.pdf | [ ] 501 |
-| W2 Prove project | projects, rescan, answers, live-change | [~] stub |
-| W3, W4 Recruiter | roles, search, candidate, shortlist, export | [~] stub |
-| W5 Institution | overview, heatmap, gaps, timeline, report.csv | [~] stub |
-| W6 Verify | verify/:id, issuer.json, revoke | [~] stub |
-| W7 Admin | fairness, item stats, reviews, audit log | [~] stub |
+| W2 Prove project | projects, rescan, answers, live-change | [x] live |
+| W3, W4 Recruiter | roles, search, candidate, shortlist, export | [x] live |
+| W5 Institution | overview, heatmap, gaps, timeline, report.csv | [x] live |
+| W6 Verify | verify/:id, issuer.json, revoke | [x] live |
+| W7 Admin | fairness, item stats, reviews, audit log | [x] live |
 
 ## Open items
 
@@ -68,3 +68,7 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 - [ ] Rotate the Atlas password after the hackathon.
 - [x] B0 to B2 pushed to `Karthik` (9bfdb96).
 - [x] B3 pushed to `Karthik` (82fe53e).
+- [ ] Re-run smoke and a fairness run after the last scorer and fairness changes.
+- [ ] Run `npm run seed` before a demo (smoke issues a new credential for L004).
+- [ ] Client Verify page: check the Ed25519 signature with issuer.json; decode the fragment as UTF-8.
+- See `docs/CONTEXT_B5_B10.md` for what B5 to B9 do and what is not verified.

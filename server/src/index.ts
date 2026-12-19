@@ -11,7 +11,10 @@ function maskUri(uri: string): string {
 async function start(): Promise<void> {
   const app = createApp(createServices({
     jwtSecret: env.JWT_SECRET,
-    llm: { apiKey: env.GEMINI_API_KEY || undefined, model: env.LLM_MODEL, timeoutMs: env.LLM_TIMEOUT_MS }
+    llm: { apiKey: env.GEMINI_API_KEY || undefined, model: env.LLM_MODEL, timeoutMs: env.LLM_TIMEOUT_MS },
+    issuerKeyPath: env.ISSUER_PRIVATE_KEY_PATH,
+    publicOrigin: allowedOrigins[0] ?? 'http://localhost:5173',
+    githubToken: env.GITHUB_TOKEN || undefined
   }), {
     allowedOrigins,
     secureCookies: env.NODE_ENV === 'production'

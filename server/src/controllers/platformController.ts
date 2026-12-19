@@ -1,0 +1,78 @@
+import type { Request, Response } from 'express';
+import type { SearchBody } from 'shared';
+import { asyncHandler, ok } from '../lib/http.js';
+import type { Services } from '../services/index.js';
+import { ownLearnerId } from './learnerController.js';
+
+const p = (req: Request, key: string) => String(req.params[key]);
+
+/** The signed-in staff user as an audit actor: id plus role and display name, never a learner's name. */
+async function actorOf(req: Request, services: Services) {
+  const user = await services.auth.me(req.session?.sub ?? '');
+  return { userId: user.id, label: `${user.role}: ${user.displayName}` };
+}
+
+function sendFile(res: Response, type: string, body: string | Buffer, filename?: string) {
+  res.type(type);
+  if (filename) res.attachment(filename);
+  res.setHeader('Cache-Control', 'no-store');
+  res.send(body);
+}
+
+/** Handlers for B5 to B9. Each one reads the request, calls one service function and writes the envelope. */
+export function createPlatformController(s: Services) {
+  const learner = (req: Request) => ownLearnerId(req, s.auth);
+  return {
+    // B5 home and roadmap
+    dashboard: asyncHandler(async (req, res) => ok(res, await s.home.dashboard(await learner(req)))),
+    skills: asyncHandler(async (req, res) => ok(res, await s.home.skills(await learner(req)))),
+    roadmap: asyncHandler(async (req, res) => ok(res, await s.home.roadmap(await learner(req)))),
+    rebuild: asyncHandler(async (req, res) => ok(res, await s.home.rebuild(await learner(req)))),
+    milestone: asyncHandler(async (req, res) => ok(res, await s.home.startMilestone(await learner(req), Number(req.params.n)), 201)),
+
+    // B6 credentials
+    issue: asyncHandler(async (req, res) => ok(res, await s.credentials.issue(await learner(req)), 201)),
+    myCredential: asyncHandler(async (req, res) => ok(res, await s.credentials.mine(await learner(req)))),
+    qr: asyncHandler(async (req, res) => sendFile(res, 'png', await s.credentials.qr(await learner(req), p(req, 'id')))),
+    pdf: asyncHandler(async (req, res) => sendFile(res, 'pdf', await s.credentials.pdf(await learner(req), p(req, 'id')), `${p(req, 'id')}.pdf`)),
+    verify: asyncHandler(async (req, res) => ok(res, await s.credentials.verify(p(req, 'id')))),
+    issuer: asyncHandler(async (_req, res) => ok(res, s.credentials.issuer())),
+    revoke: asyncHandler(async (req, res) => {
+      const a = await actorOf(req, s);
+      ok(res, await s.credentials.revoke(p(req, 'id'), String(req.body.reason), a.label));
+    }),
+
+    // B7 recruiter and institution
+    recruiterRoles: asyncHandler(async (_req, res) => ok(res, await s.recruiter.roles())),
+    search: asyncHandler(async (req, res) => ok(res, await s.recruiter.search(req.body as SearchBody))),
+    candidate: asyncHandler(async (req, res) => ok(res, await s.recruiter.candidate(p(req, 'pseudonym'), await actorOf(req, s)))),
+    shortlist: asyncHandler(async (req, res) => ok(res, await s.recruiter.shortlist(await actorOf(req, s)))),
+    shortlistAdd: asyncHandler(async (req, res) => ok(res, await s.recruiter.addToShortlist(await actorOf(req, s), req.body as { roleId: string; pseudonym: string }), 201)),
+    shortlistRemove: asyncHandler(async (req, res) => ok(res, await s.recruiter.removeFromShortlist(await actorOf(req, s), p(req, 'pseudonym')))),
+    shortlistCsv: asyncHandler(async (req, res) => sendFile(res, 'text/csv', await s.recruiter.shortlistCsv(await actorOf(req, s)), 'shortlist.csv')),
+    overview: asyncHandler(async (_req, res) => ok(res, await s.institution.overview())),
+    heatmap: asyncHandler(async (_req, res) => ok(res, await s.institution.heatmap())),
+    gaps: asyncHandler(async (_req, res) => ok(res, await s.institution.gaps())),
+    timeline: asyncHandler(async (_req, res) => ok(res, await s.institution.credentialsTimeline())),
+    reportCsv: asyncHandler(async (req, res) => sendFile(res, 'text/csv', await s.institution.reportCsv(await actorOf(req, s)), 'cohort-report.csv')),
+
+    // B8 admin
+    fairnessRun: asyncHandler(async (_req, res) => ok(res, await s.admin.runFairness(), 201)),
+    fairnessLatest: asyncHandler(async (_req, res) => ok(res, await s.admin.latestFairness())),
+    itemStats: asyncHandler(async (_req, res) => ok(res, await s.admin.itemStats())),
+    reviews: asyncHandler(async (_req, res) => ok(res, await s.admin.reviews())),
+    resolveReview: asyncHandler(async (req, res) => {
+      const a = await actorOf(req, s);
+      ok(res, await s.admin.resolveReview(p(req, 'id'), req.body as { resolution: string; newLevel?: number }, a.label));
+    }),
+    auditLog: asyncHandler(async (req, res) => ok(res, await s.admin.auditLog(req.query as unknown as { page: number; pageSize: number }))),
+
+    // B9 project
+    projectCreate: asyncHandler(async (req, res) => ok(res, await s.projects.create(await learner(req), String(req.body.repoUrl)), 201)),
+    projectGet: asyncHandler(async (req, res) => ok(res, await s.projects.get(await learner(req), p(req, 'id')))),
+    projectRescan: asyncHandler(async (req, res) => ok(res, await s.projects.rescan(await learner(req), p(req, 'id')))),
+    projectAnswer: asyncHandler(async (req, res) => ok(res, await s.projects.answer(await learner(req), p(req, 'id'), req.body as { questionN: number }))),
+    liveStart: asyncHandler(async (req, res) => ok(res, await s.projects.startLive(await learner(req), p(req, 'id')))),
+    liveSubmit: asyncHandler(async (req, res) => ok(res, await s.projects.submitLive(await learner(req), p(req, 'id'), String(req.body.code))))
+  };
+}

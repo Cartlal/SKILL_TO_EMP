@@ -15,8 +15,8 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/roles/:id` | any | M1 | live | One role with its job description |
 | GET | `/api/learners/me` | learner | M1 | live | Own learner profile (no audit-only fields) |
 | PATCH | `/api/learners/me` | learner | M1 | live | Language, target role, hours, access options |
-| GET | `/api/learners/me/dashboard` | learner | M6, W1 | stub until B5 | Everything the learner home needs in one call |
-| GET | `/api/skills/me` | learner | W1 | stub until B5 | Skill table with level, source and score |
+| GET | `/api/learners/me/dashboard` | learner | M6, W1 | live | Everything the learner home needs in one call |
+| GET | `/api/skills/me` | learner | W1 | live | Skill table with level, source and score |
 | GET | `/api/skills/me/:skillId/why` | learner | M3 | live | Why-this-level card for a skill |
 | POST | `/api/reviews` | learner | M3 | live | Ask for a human review of a level |
 | POST | `/api/assessments` | learner | M2 | live | Start an adaptive run for a skill; returns item 1 |
@@ -26,37 +26,37 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/attempts/:id/result` | learner | M3 | live | Score, components and quoted rubric evidence |
 | GET | `/api/challenges/offline-pack` | learner | M6, M2 | stub until B3 | Up to 3 items and a signed pack token |
 | POST | `/api/attempts/sync` | learner | M2 | stub until B3 | Upload offline answers; idempotent |
-| GET | `/api/roadmaps/me` | learner | M4, W1 | stub until B5 | Weeks, statuses, resources, counts |
-| POST | `/api/roadmaps/me/rebuild` | learner | M4 | stub until B5 | Rebuild after a role or hours change |
-| POST | `/api/roadmaps/me/weeks/:n/milestone` | learner | M4, M6 | stub until B5 | Start the week's milestone challenge |
-| POST | `/api/projects` | learner | W2 | stub until B9 | Submit a public GitHub link |
-| GET | `/api/projects/:id` | learner | W2 | stub until B9 | Steps, stats, detected skills, questions |
-| POST | `/api/projects/:id/rescan` | learner | W2 | stub until B9 | Read the repository again |
-| POST | `/api/projects/:id/answers` | learner | W2 | stub until B9 | Answer or skip a code question |
-| POST | `/api/projects/:id/live-change/start` | learner | W2 | stub until B9 | Start the 15-minute live change |
-| POST | `/api/projects/:id/live-change/submit` | learner | W2 | stub until B9 | Run the task tests and credit skills |
-| POST | `/api/credentials` | learner | M5 | stub until B6 | Issue or reissue the credential |
-| GET | `/api/credentials/me` | learner | M5, W1 | stub until B6 | Active credential, share link, growth |
-| GET | `/api/credentials/:id/qr.png` | learner | M5 | stub until B6 | QR image of the share link |
-| GET | `/api/credentials/:id/card.pdf` | learner | M5 | stub until B6 | Printable credential card |
-| POST | `/api/admin/credentials/:id/revoke` | admin | W6 | stub until B6 | Revoke with a reason |
-| GET | `/api/verify/:id` | public | W6 | stub until B6 | Issued payload, signature and status (no login) |
-| GET | `/api/.well-known/issuer.json` | public | W6 | stub until B6 | Issuer public keys |
-| GET | `/api/recruiter/roles` | recruiter | W3 | stub until B7 | Roles with open posts |
-| POST | `/api/recruiter/search` | recruiter | W3 | stub until B7 | Filter and rank candidates by fit (blind by default) |
-| GET | `/api/recruiter/candidates/:pseudonym` | recruiter | W4 | stub until B7 | Evidence view; writes an audit entry |
-| GET | `/api/recruiter/shortlist` | recruiter | W3 | stub until B7 | Current shortlist |
-| POST | `/api/recruiter/shortlist` | recruiter | W3, W4 | stub until B7 | Add a candidate to the shortlist |
-| GET | `/api/recruiter/shortlist/export.csv` | recruiter | W3 | stub until B7 | CSV export; writes an audit entry |
-| DELETE | `/api/recruiter/shortlist/:pseudonym` | recruiter | W3 | stub until B7 | Remove from the shortlist |
-| GET | `/api/institution/overview` | institution | W5 | stub until B7 | Students, credentials, readiness, top gap |
-| GET | `/api/institution/heatmap` | institution | W5 | stub until B7 | Percent at Working or above, by section and skill |
-| GET | `/api/institution/gaps` | institution | W5 | stub until B7 | Skills ranked by percent below Working |
-| GET | `/api/institution/credentials-timeline` | institution | W5 | stub until B7 | Cumulative credentials per week |
-| GET | `/api/institution/report.csv` | institution | W5 | stub until B7 | CSV of aggregates only |
-| POST | `/api/admin/fairness/run` | admin | W7 | stub until B8 | Recompute the fairness audit |
-| GET | `/api/admin/fairness/latest` | admin | W7 | stub until B8 | Latest fairness run |
-| GET | `/api/admin/items/stats` | admin | W7 | stub until B8 | Pass rate per item with too-hard and too-easy flags |
-| GET | `/api/admin/reviews` | admin | not in Figma | stub until B8 | Human review queue |
-| PATCH | `/api/admin/reviews/:id` | admin | not in Figma | stub until B8 | Resolve a review request |
-| GET | `/api/admin/audit-log` | admin | W7 | stub until B8 | Paged audit entries |
+| GET | `/api/roadmaps/me` | learner | M4, W1 | live | Weeks, statuses, resources, counts |
+| POST | `/api/roadmaps/me/rebuild` | learner | M4 | live | Rebuild after a role or hours change |
+| POST | `/api/roadmaps/me/weeks/:n/milestone` | learner | M4, M6 | live | Start the week's milestone challenge |
+| POST | `/api/projects` | learner | W2 | live | Submit a public GitHub link |
+| GET | `/api/projects/:id` | learner | W2 | live | Steps, stats, detected skills, questions |
+| POST | `/api/projects/:id/rescan` | learner | W2 | live | Read the repository again |
+| POST | `/api/projects/:id/answers` | learner | W2 | live | Answer or skip a code question |
+| POST | `/api/projects/:id/live-change/start` | learner | W2 | live | Start the 15-minute live change |
+| POST | `/api/projects/:id/live-change/submit` | learner | W2 | live | Run the task tests and credit skills |
+| POST | `/api/credentials` | learner | M5 | live | Issue or reissue the credential |
+| GET | `/api/credentials/me` | learner | M5, W1 | live | Active credential, share link, growth |
+| GET | `/api/credentials/:id/qr.png` | learner | M5 | live | QR image of the share link |
+| GET | `/api/credentials/:id/card.pdf` | learner | M5 | live | Printable credential card |
+| POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
+| GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |
+| GET | `/api/.well-known/issuer.json` | public | W6 | live | Issuer public keys |
+| GET | `/api/recruiter/roles` | recruiter | W3 | live | Roles with open posts |
+| POST | `/api/recruiter/search` | recruiter | W3 | live | Filter and rank candidates by fit (blind by default) |
+| GET | `/api/recruiter/candidates/:pseudonym` | recruiter | W4 | live | Evidence view; writes an audit entry |
+| GET | `/api/recruiter/shortlist` | recruiter | W3 | live | Current shortlist |
+| POST | `/api/recruiter/shortlist` | recruiter | W3, W4 | live | Add a candidate to the shortlist |
+| GET | `/api/recruiter/shortlist/export.csv` | recruiter | W3 | live | CSV export; writes an audit entry |
+| DELETE | `/api/recruiter/shortlist/:pseudonym` | recruiter | W3 | live | Remove from the shortlist |
+| GET | `/api/institution/overview` | institution | W5 | live | Students, credentials, readiness, top gap |
+| GET | `/api/institution/heatmap` | institution | W5 | live | Percent at Working or above, by section and skill |
+| GET | `/api/institution/gaps` | institution | W5 | live | Skills ranked by percent below Working |
+| GET | `/api/institution/credentials-timeline` | institution | W5 | live | Cumulative credentials per week |
+| GET | `/api/institution/report.csv` | institution | W5 | live | CSV of aggregates only |
+| POST | `/api/admin/fairness/run` | admin | W7 | live | Recompute the fairness audit |
+| GET | `/api/admin/fairness/latest` | admin | W7 | live | Latest fairness run |
+| GET | `/api/admin/items/stats` | admin | W7 | live | Pass rate per item with too-hard and too-easy flags |
+| GET | `/api/admin/reviews` | admin | not in Figma | live | Human review queue |
+| PATCH | `/api/admin/reviews/:id` | admin | not in Figma | live | Resolve a review request |
+| GET | `/api/admin/audit-log` | admin | W7 | live | Paged audit entries |

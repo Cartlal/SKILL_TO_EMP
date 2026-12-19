@@ -10,7 +10,9 @@ const envSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   LLM_MODEL: z.string().default('gemini-3.5-flash-lite'),
   LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
-  DEMO_PASSWORD: z.string().min(8).optional()
+  DEMO_PASSWORD: z.string().min(8).optional(),
+  ISSUER_PRIVATE_KEY_PATH: z.string().default('keys/issuer_ed25519.pem'),
+  GITHUB_TOKEN: z.string().optional()
 });
 
 export type Env = z.infer<typeof envSchema>;
