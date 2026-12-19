@@ -11,3 +11,20 @@ export const apiErrorSchema = z.object({
 });
 
 export type ApiError = z.infer<typeof apiErrorSchema>;
+
+/** Standard success body: `{ success: true, data }`. */
+export function apiSuccessSchema<T extends z.ZodTypeAny>(data: T) {
+  return z.object({ success: z.literal(true), data });
+}
+
+export * from './common.js';
+export * from './auth.js';
+export * from './learner.js';
+export * from './dashboard.js';
+export * from './assessment.js';
+export * from './roadmap.js';
+export * from './project.js';
+export * from './credential.js';
+export * from './recruiter.js';
+export * from './institution.js';
+export * from './admin.js';
