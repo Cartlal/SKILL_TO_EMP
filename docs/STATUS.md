@@ -1,0 +1,60 @@
+# Backend status
+
+Last updated: 20 Dec 2026. Owner: backend (Karthik branch). Plan: `docs/BACKEND_PLAN.md`. Routes: `docs/API.md`.
+
+Legend: [x] done and checked, [~] stub or partial, [ ] not started.
+
+## Phases
+
+| Phase | Work | Status | Check |
+|---|---|---|---|
+| Setup | Repo cloned, `Karthik` branch, dependencies, client :5173, API :5000 | [x] | Both servers run; proxy works |
+| Setup | MongoDB: Atlas connected, Docker `skill-mongo` as fallback | [x] | `/api/health` reports `db: connected` |
+| Setup | LLM switched to Gemini 3.5 Flash Lite (`@google/genai`, env vars) | [x] | Docs and `.env.example` updated; no live call yet |
+| Seed | Mock kit loaded as is (32 skills, 8 roles, 120 learners, 1,680 attempts, 40 items, 60 resources, 22 answers, 20 probes, 6 queries) | [x] | Counts checked against the kit on every seed |
+| Seed | Attempts hash-chained per learner | [x] | seq 1 links to genesis, seq 2 to seq 1 |
+| Seed | 123 demo users (120 learners, recruiter, institution, admin) | [x] | Each role signs in |
+| Seed | Rasch calibration of item difficulty (`calibrate.ts`) | [ ] | TODO(human); seed shows "0 calibrated" |
+| Seed | Kannada and Hindi skill names | [ ] | Names are English only |
+| Seed | Our own code challenges (Sum the prices, etc.) | [ ] | Comes with B3 |
+| B0 | Env check, db timeout, helmet, CORS, rate limits, request log, error envelope, 422 validation | [x] | 22 API checks passed |
+| B1 | Zod contract in `shared/` for all endpoints | [x] | Type check passes |
+| B1 | Route registry, 45 stub routes, fixtures checked against schemas | [x] | `npm run smoke`: 52 of 52 |
+| B1 | Generated `docs/API.md` and `docs/openapi.json` | [x] | `npm run contract` |
+| B2 | Users, bcrypt, JWT httpOnly cookie, role guard, login/logout/me | [x] | Wrong password, wrong tab, forged cookie all rejected |
+| B2 | Roles and onboarding (`/roles`, `/learners/me`) | [x] | Audit-only fields never returned |
+| B3 | Code runner, adaptive engine, run, submit, hash chain, offline pack and sync | [ ] | Stubbed |
+| B4 | Evaluator (Gemini + keyword fallback + quote check), scorer, why card, reviews | [ ] | Stubbed |
+| B5 | Readiness, dashboard, roadmap, milestones | [ ] | Stubbed |
+| B6 | Ed25519 keys, sign, verify, issuer.json, revoke, QR, PDF | [ ] | Stubbed; QR and PDF return 501 |
+| B7 | Recruiter search and fit, candidate detail, audit log, shortlist, CSV, institution aggregates | [ ] | Stubbed |
+| B8 | Fairness run, probe invariance, counterfactual, scorer agreement, item stats | [ ] | Stubbed |
+| B9 | Prove your project (repo reader, questions, live change) | [ ] | Stubbed |
+| B10 | Unit and API tests, tamper test, `npm audit` fixes, README | [ ] | 7 audit warnings open |
+
+## Endpoints by screen
+
+| Screen | Endpoints | Status |
+|---|---|---|
+| W0 Sign in | login, logout, me, forgot-password | [x] live |
+| M1 Onboarding | roles, learners/me (get, patch) | [x] live |
+| M6, W1 Learner home | learners/me/dashboard, skills/me | [~] stub |
+| M2 Challenge runner | assessments, next, run, submit, offline-pack, sync | [~] stub |
+| M3 Result | attempts/:id/result, skills/me/:id/why, reviews | [~] stub |
+| M4 Roadmap | roadmaps/me, rebuild, milestone | [~] stub |
+| M5 Credential | credentials, credentials/me | [~] stub |
+| M5 Credential | qr.png, card.pdf | [ ] 501 |
+| W2 Prove project | projects, rescan, answers, live-change | [~] stub |
+| W3, W4 Recruiter | roles, search, candidate, shortlist, export | [~] stub |
+| W5 Institution | overview, heatmap, gaps, timeline, report.csv | [~] stub |
+| W6 Verify | verify/:id, issuer.json, revoke | [~] stub |
+| W7 Admin | fairness, item stats, reviews, audit log | [~] stub |
+
+## Open items
+
+- [ ] Write `calibrate.ts` and rerun `npm run seed` (expect "40 calibrated").
+- [ ] Add `GEMINI_API_KEY` in `server/.env` and confirm the model id in AI Studio.
+- [ ] Team decision: show levels 0 (None) and 4 (Advanced) in the UI.
+- [ ] Figma screens for the admin review queue and revoke credential.
+- [ ] Rotate the Atlas password after the hackathon.
+- [ ] Commit the work on `Karthik` (nothing committed yet).
