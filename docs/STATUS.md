@@ -63,4 +63,4 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 - [ ] Figma screens for the admin review queue and revoke credential.
 - [ ] Rotate the Atlas password after the hackathon.
 - [x] B0 to B2 pushed to `Karthik` (9bfdb96).
-- [ ] Commit and push B3.
+- [x] B3 pushed to `Karthik` (82fe53e).
