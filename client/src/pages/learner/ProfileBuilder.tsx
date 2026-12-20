@@ -24,13 +24,12 @@ function toBase64(file: File): Promise<string> {
   });
 }
 
-/** Profile text, projects (title first, details on click), and the three quick ways to fill them: resume, LinkedIn, GitHub. */
+/** Profile text, projects (title first, details on click), and the three quick ways to fill them: resume, GitHub. */
 export default function ProfileBuilder({ profile, skillCount, onChange, onSkills, onName }: Props) {
   const { t: tr } = useTranslation();
   const [error, setError] = useState<Error | null>(null);
-  const [busy, setBusy] = useState<'resume' | 'linkedin' | 'github' | null>(null);
+  const [busy, setBusy] = useState<'resume' | 'github' | null>(null);
   const [note, setNote] = useState('');
-  const [linkedinText, setLinkedinText] = useState('');
   const [ghUser, setGhUser] = useState('');
   const [offers, setOffers] = useState<ProfileProject[]>([]);
   const [picked, setPicked] = useState<Set<number>>(new Set());
@@ -60,7 +59,7 @@ export default function ProfileBuilder({ profile, skillCount, onChange, onSkills
     setNote(tr('profile.scanDone', { projects: p.projects.length, skills: r.skillIds.length }));
   };
 
-  const run = async (kind: 'resume' | 'linkedin' | 'github', job: () => Promise<void>) => {
+  const run = async (kind: 'resume' | 'github', job: () => Promise<void>) => {
     setBusy(kind);
     setError(null);
     setNote('');
@@ -97,18 +96,6 @@ export default function ProfileBuilder({ profile, skillCount, onChange, onSkills
             </label>
             <span className="small muted">{tr('profile.scanHint')}</span>
           </div>
-          <details>
-            <summary style={{ cursor: 'pointer' }}>{tr('profile.linkedinTitle')}</summary>
-            <p className="small muted">{tr('profile.linkedinHint')}</p>
-            <textarea className="input" rows={5} value={linkedinText} onChange={(e) => setLinkedinText(e.target.value)} aria-label={tr('profile.linkedinTitle')} />
-            <div className="row" style={{ marginTop: 8 }}>
-              <button type="button" className="btn" disabled={busy !== null || linkedinText.trim().length < 80}
-                onClick={() => void run('linkedin', async () => applyScan(await post<ResumeScanResult>('/profile/resume-scan', { text: linkedinText })))}>
-                {busy === 'linkedin' ? tr('profile.reading') : tr('profile.readText')}
-              </button>
-              <span className="small muted">{tr('profile.linkedinMin')}</span>
-            </div>
-          </details>
           <div className="row">
             <input className="input" style={{ maxWidth: 240 }} placeholder={tr('profile.githubPlaceholder')} value={ghUser} aria-label={tr('profile.githubUser')} onChange={(e) => setGhUser(e.target.value)} />
             <button type="button" className="btn" disabled={busy !== null || ghUser.trim().length === 0}
