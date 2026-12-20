@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0a0a0a" />
-  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f2f2ee" stroke-width="10" />
-  <text x="256" y="236" text-anchor="middle" fill="#f2f2ee" font-family="Arial Narrow, sans-serif" font-weight="800" font-size="104" letter-spacing="4">SKILL</text>
-  <text x="256" y="352" text-anchor="middle" fill="#f2f2ee" font-family="monospace" font-weight="700" font-size="88" letter-spacing="6">//EMP</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Udyog Setu">
+  <rect width="64" height="64" rx="14" fill="#1D3A8A" />
+  <path d="M10 44h44" stroke="#F4F6FC" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M14 44c0-14 8-22 18-22s18 8 18 22" stroke="#F4F6FC" stroke-width="4" stroke-linecap="round" fill="none" />
+  <rect x="28" y="16" width="8" height="9" rx="2" fill="#F2A20C" />
 </svg>

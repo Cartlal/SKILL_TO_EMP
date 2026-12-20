@@ -10,11 +10,11 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['icon-192.svg', 'icon-512.svg'],
       manifest: {
-        name: 'Skill//Emp - Verified Readiness',
-        short_name: 'Skill//Emp',
-        description: 'Adaptive skill challenges, signed Ed25519 credentials, roadmaps and blind recruiter search.',
-        theme_color: '#0a0a0a',
-        background_color: '#efefeb',
+        name: 'Udyog Setu - Prove your skill',
+        short_name: 'Udyog Setu',
+        description: 'Prove your skill. Cross the bridge to work. Adaptive skill challenges, signed Ed25519 credentials, roadmaps and blind recruiter search.',
+        theme_color: '#0F1F4D',
+        background_color: '#F7F6F2',
         display: 'standalone',
         start_url: '/',
         icons: [

@@ -127,3 +127,15 @@ export function BackButton({ fallback = '/' }: { fallback?: string }) {
     </button>
   );
 }
+
+/** Udyog Setu mark: an arch bridge over a baseline with a saffron keystone. Decorative; the name is shown beside it. */
+export function BrandMark({ className = 'brand-mark' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="14" fill="#1D3A8A" />
+      <path d="M10 44h44" stroke="#F4F6FC" strokeWidth="4" strokeLinecap="round" fill="none" />
+      <path d="M14 44c0-14 8-22 18-22s18 8 18 22" stroke="#F4F6FC" strokeWidth="4" strokeLinecap="round" fill="none" />
+      <rect x="28" y="16" width="8" height="9" rx="2" fill="#F2A20C" />
+    </svg>
+  );
+}

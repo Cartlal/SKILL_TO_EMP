@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import type { UserRole } from 'shared';
 import { LangSwitch } from '../components/Shell';
-import { ErrorBox } from '../components/ui';
+import { BrandMark, ErrorBox } from '../components/ui';
 import { ApiError } from '../lib/api';
 import { HOME, useAuth } from '../lib/auth';
 
@@ -53,7 +53,7 @@ export default function Login() {
     <div className="grid g2 login-grid" style={{ minHeight: '100vh', gap: 0 }}>
       <section className="panel inverse login-hero">
         <div className="between">
-          <div className="display h2">{tr('common.brand')}</div>
+          <div className="row" style={{ gap: 10 }}><BrandMark /><span className="display h2">{tr('common.brand')}</span></div>
           <LangSwitch inverse />
         </div>
         <div>
