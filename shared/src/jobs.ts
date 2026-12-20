@@ -6,7 +6,7 @@ import { isoDateSchema, levelSchema, localizedSchema, pseudonymSchema, roleIdSch
  * Jobs, ranked matches, the hiring pipeline and consent-based invites. A candidate stays a
  * pseudonym until they accept an invite for that job; only then does the recruiter see a name and email.
  */
-export const STAGES = ['shortlisted', 'invited', 'interviewing', 'offered', 'hired', 'rejected'] as const;
+export const STAGES = ['applied', 'review', 'shortlisted', 'invited', 'interviewing', 'interview_done', 'selected', 'offered', 'hired', 'rejected'] as const;
 export const stageSchema = z.enum(STAGES);
 export type Stage = z.infer<typeof stageSchema>;
 export const consentSchema = z.enum(['none', 'pending', 'accepted', 'declined']);
@@ -24,9 +24,52 @@ export const jobBodySchema = z.object({
   description: z.string().trim().max(1000).default(''),
   skills: z.array(jobSkillSchema).min(1).max(12),
   workLanguages: z.array(z.string().trim().min(2).max(20)).max(6).default([]),
-  openings: z.number().int().min(1).max(500).default(1)
+  openings: z.number().int().min(1).max(500).default(1),
+  // Optional details for the fuller posting form; all are plain job facts and never about a person.
+  company: z.string().trim().max(120).optional(),
+  department: z.string().trim().max(80).optional(),
+  category: z.string().trim().max(80).optional(),
+  employmentType: z.enum(['full-time', 'part-time', 'contract', 'internship']).optional(),
+  workMode: z.enum(['remote', 'hybrid', 'on-site']).optional(),
+  location: z.string().trim().max(120).optional(),
+  qualification: z.string().trim().max(120).optional(),
+  preferredSkillsText: z.string().trim().max(300).optional(),
+  experienceMin: z.number().min(0).max(40).optional(),
+  experienceMax: z.number().min(0).max(40).optional(),
+  salaryMin: z.number().min(0).max(1e9).optional(),
+  salaryMax: z.number().min(0).max(1e9).optional(),
+  deadline: z.string().date().optional(),
+  requiredDocuments: z.array(z.string().trim().min(1).max(60)).max(10).optional(),
+  additional: z.string().trim().max(600).optional(),
+  /** New jobs are open unless the recruiter saves a draft. */
+  status: z.enum(['draft', 'open']).optional()
+}).refine((b) => b.experienceMin === undefined || b.experienceMax === undefined || b.experienceMin <= b.experienceMax, { message: 'Minimum experience is above the maximum' })
+  .refine((b) => b.salaryMin === undefined || b.salaryMax === undefined || b.salaryMin <= b.salaryMax, { message: 'Minimum salary is above the maximum' });
+export const JOB_STATUSES = ['draft', 'open', 'paused', 'closed'] as const;
+export const jobPatchSchema = z.object({
+  title: z.string().trim().min(3).max(120).optional(),
+  roleId: roleIdSchema.optional(),
+  description: z.string().trim().max(1000).optional(),
+  skills: z.array(jobSkillSchema).min(1).max(12).optional(),
+  workLanguages: z.array(z.string().trim().min(2).max(20)).max(6).optional(),
+  openings: z.number().int().min(1).max(500).optional(),
+  company: z.string().trim().max(120).optional(),
+  department: z.string().trim().max(80).optional(),
+  category: z.string().trim().max(80).optional(),
+  employmentType: z.enum(['full-time', 'part-time', 'contract', 'internship']).optional(),
+  workMode: z.enum(['remote', 'hybrid', 'on-site']).optional(),
+  location: z.string().trim().max(120).optional(),
+  qualification: z.string().trim().max(120).optional(),
+  preferredSkillsText: z.string().trim().max(300).optional(),
+  experienceMin: z.number().min(0).max(40).optional(),
+  experienceMax: z.number().min(0).max(40).optional(),
+  salaryMin: z.number().min(0).max(1e9).optional(),
+  salaryMax: z.number().min(0).max(1e9).optional(),
+  deadline: z.string().date().optional(),
+  requiredDocuments: z.array(z.string().trim().min(1).max(60)).max(10).optional(),
+  additional: z.string().trim().max(600).optional(),
+  status: z.enum(JOB_STATUSES).optional()
 });
-export const jobPatchSchema = jobBodySchema.partial().extend({ status: z.enum(['open', 'closed']).optional() });
 
 export const jobParamsSchema = z.object({ id: z.string().min(1).max(64) });
 export const jobCandidateParamsSchema = z.object({ id: z.string().min(1).max(64), pseudonym: pseudonymSchema });
@@ -39,8 +82,9 @@ export const jobViewSchema = z.object({
   skills: z.array(jobSkillSchema.extend({ name: localizedSchema.nullable() })),
   workLanguages: z.array(z.string()),
   openings: z.number().int(),
-  status: z.enum(['open', 'closed']),
+  status: z.enum(JOB_STATUSES),
   createdAt: isoDateSchema,
+  details: z.record(z.string(), z.unknown()).optional(),
   counts: z.record(z.string(), z.number().int())
 });
 export const jobListSchema = z.object({ items: z.array(jobViewSchema) });
@@ -104,7 +148,7 @@ export const pipelineSchema = z.object({ job: jobViewSchema, items: z.array(pipe
 export const addToPipelineBodySchema = z.object({ pseudonym: pseudonymSchema });
 export const inviteBodySchema = z.object({ message: z.string().trim().min(10).max(600) });
 export const moveBodySchema = z.object({
-  stage: z.enum(['shortlisted', 'interviewing', 'offered', 'hired', 'rejected']).optional(),
+  stage: z.enum(['review', 'shortlisted', 'interviewing', 'interview_done', 'selected', 'offered', 'hired', 'rejected']).optional(),
   note: z.string().trim().max(600).optional(),
   reason: z.string().trim().max(300).optional()
 }).refine((b) => b.stage !== 'rejected' || (b.reason && b.reason.length >= 3), { message: 'Say why when rejecting' });

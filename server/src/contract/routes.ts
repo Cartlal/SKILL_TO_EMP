@@ -3,6 +3,7 @@ import * as S from 'shared';
 import type { UserRole } from 'shared';
 import type { ZodTypeAny } from 'zod';
 import * as F from '../stubs/fixtures/index.js';
+import { HIRING_ROUTES } from './hiringRoutes.js';
 
 export type Access = 'public' | 'any' | UserRole[];
 
@@ -171,5 +172,6 @@ export const ROUTES: RouteSpec[] = [
   wired({ method: 'post', path: '/admin/reviews/:id/recheck', access: A, screen: 'not in Figma', summary: 'Score the reviewed answer again with the model; changes nothing', params: S.idParamsSchema, response: S.reviewRecheckSchema, stub: () => ({ available: false, message: 'x', score: null, level: null, scoredBy: null, ticks: [], differs: false }) }),
   wired({ method: 'get', path: '/reviews/me', access: L, screen: 'M3', summary: 'My review requests and their outcome', response: S.myReviewsSchema, stub: () => ({ items: [] }) }),
   wired({ method: 'patch', path: '/admin/reviews/:id', access: A, screen: 'not in Figma', summary: 'Resolve a review request', params: S.idParamsSchema, body: S.resolveReviewBodySchema, response: S.adminReviewsSchema, stub: () => ({ items: [] }) }),
-  wired({ method: 'get', path: '/admin/audit-log', access: A, screen: 'W7', summary: 'Paged audit entries', query: S.pageQuerySchema, response: S.auditLogSchema, stub: () => F.auditLog })
+  wired({ method: 'get', path: '/admin/audit-log', access: A, screen: 'W7', summary: 'Paged audit entries', query: S.pageQuerySchema, response: S.auditLogSchema, stub: () => F.auditLog }),
+  ...HIRING_ROUTES
 ];

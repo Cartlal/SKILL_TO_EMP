@@ -35,3 +35,4 @@ export * from './profile.js';
 export * from './videoQuestions.js';
 export * from './jobs.js';
 export * from './verification.js';
+export * from './hiring.js';

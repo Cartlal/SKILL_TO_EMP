@@ -22,6 +22,12 @@ function sendFile(res: Response, type: string, body: string | Buffer, filename?:
 /** Handlers for B5 to B9. Each one reads the request, calls one service function and writes the envelope. */
 export function createPlatformController(s: Services) {
   const learner = (req: Request) => ownLearnerId(req, s.auth);
+  /** The company owner as the data owner, so team members see the same jobs; writes check the member's team role. */
+  const staff = async (req: Request, cap?: 'jobs.write' | 'apps.write') => {
+    const sc = await s.hiring.scope(req.session?.sub ?? '');
+    if (cap) s.hiring.need(sc, cap);
+    return { userId: sc.ownerId, label: sc.label };
+  };
   return {
     // B5 home and roadmap
     dashboard: asyncHandler(async (req, res) => ok(res, await s.home.dashboard(await learner(req)))),
@@ -62,19 +68,19 @@ export function createPlatformController(s: Services) {
     vqReview: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.review(req.body, await actorOf(req, s), s.auditWriter))),
 
     // Jobs, matches, pipeline and invites
-    jobList: asyncHandler(async (req, res) => ok(res, await s.jobs.list(await actorOf(req, s)))),
-    jobCreate: asyncHandler(async (req, res) => ok(res, await s.jobs.create(await actorOf(req, s), req.body), 201)),
-    jobGet: asyncHandler(async (req, res) => ok(res, await s.jobs.get(await actorOf(req, s), p(req, 'id')))),
-    jobUpdate: asyncHandler(async (req, res) => ok(res, await s.jobs.update(await actorOf(req, s), p(req, 'id'), req.body))),
+    jobList: asyncHandler(async (req, res) => ok(res, await s.jobs.list(await staff(req)))),
+    jobCreate: asyncHandler(async (req, res) => ok(res, await s.jobs.create(await staff(req, 'jobs.write'), req.body), 201)),
+    jobGet: asyncHandler(async (req, res) => ok(res, await s.jobs.get(await staff(req), p(req, 'id')))),
+    jobUpdate: asyncHandler(async (req, res) => ok(res, await s.jobs.update(await staff(req, 'jobs.write'), p(req, 'id'), req.body))),
     jobMatches: asyncHandler(async (req, res) => {
       const q = req.query as unknown as { verifiedOnly: string; page: number; pageSize: number };
-      ok(res, await s.jobs.matches(await actorOf(req, s), p(req, 'id'), { verifiedOnly: q.verifiedOnly !== 'false', page: Number(q.page) || 1, pageSize: Number(q.pageSize) || 20 }));
+      ok(res, await s.jobs.matches(await staff(req), p(req, 'id'), { verifiedOnly: q.verifiedOnly !== 'false', page: Number(q.page) || 1, pageSize: Number(q.pageSize) || 20 }));
     }),
-    jobGap: asyncHandler(async (req, res) => ok(res, await s.jobs.gap(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym')))),
-    jobPipeline: asyncHandler(async (req, res) => ok(res, await s.jobs.pipeline(await actorOf(req, s), p(req, 'id')))),
-    jobAdd: asyncHandler(async (req, res) => ok(res, await s.jobs.addToPipeline(await actorOf(req, s), p(req, 'id'), (req.body as { pseudonym: string }).pseudonym), 201)),
-    jobInvite: asyncHandler(async (req, res) => ok(res, await s.jobs.invite(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym'), (req.body as { message: string }).message), 201)),
-    jobMove: asyncHandler(async (req, res) => ok(res, await s.jobs.move(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym'), req.body))),
+    jobGap: asyncHandler(async (req, res) => ok(res, await s.jobs.gap(await staff(req), p(req, 'id'), p(req, 'pseudonym')))),
+    jobPipeline: asyncHandler(async (req, res) => ok(res, await s.jobs.pipeline(await staff(req), p(req, 'id')))),
+    jobAdd: asyncHandler(async (req, res) => ok(res, await s.jobs.addToPipeline(await staff(req, 'apps.write'), p(req, 'id'), (req.body as { pseudonym: string }).pseudonym), 201)),
+    jobInvite: asyncHandler(async (req, res) => ok(res, await s.jobs.invite(await staff(req, 'apps.write'), p(req, 'id'), p(req, 'pseudonym'), (req.body as { message: string }).message), 201)),
+    jobMove: asyncHandler(async (req, res) => ok(res, await s.jobs.move(await staff(req, 'apps.write'), p(req, 'id'), p(req, 'pseudonym'), req.body))),
     jobBoard: asyncHandler(async (req, res) => ok(res, await s.jobs.board(await learner(req)))),
     jobApply: asyncHandler(async (req, res) => ok(res, await s.jobs.apply(await learner(req), p(req, 'id'), String((req.body as { note: string }).note ?? '')), 201)),
     applicationsMine: asyncHandler(async (req, res) => ok(res, await s.jobs.applications(await learner(req)))),

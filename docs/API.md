@@ -118,3 +118,51 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/reviews/me` | learner | M3 | live | My review requests and their outcome |
 | PATCH | `/api/admin/reviews/:id` | admin | not in Figma | live | Resolve a review request |
 | GET | `/api/admin/audit-log` | admin | W7 | live | Paged audit entries |
+| GET | `/api/recruiter/me` | recruiter | Recruiter | live | Team role and permissions of the signed-in recruiter |
+| GET | `/api/notifications` | any | All | live | Notifications with unread count; writes due reminders first |
+| POST | `/api/notifications/read` | any | All | live | Mark some or all notifications read |
+| GET | `/api/recruiter/overview` | recruiter | Overview | live | KPIs with previous-period comparison, timeline, pipeline, sources |
+| GET | `/api/recruiter/activity` | recruiter | Overview | live | Recent activity from stored records |
+| GET | `/api/recruiter/analytics` | recruiter | Analytics | live | Rates, top jobs and six-month trend |
+| GET | `/api/recruiter/export/:kind` | recruiter | Analytics | live | CSV export (applications, jobs, interviews, summary); audited |
+| GET | `/api/recruiter/my-jobs` | recruiter | Jobs | live | Jobs with per-job pipeline metrics |
+| POST | `/api/recruiter/jobs/:id/duplicate` | recruiter | Jobs | live | Copy a job as a draft |
+| DELETE | `/api/recruiter/jobs/:id` | recruiter | Jobs | live | Delete a job that has no applications |
+| GET | `/api/recruiter/applications` | recruiter | Applications | live | Applications with filters, sorting and paging; contact only after consent |
+| POST | `/api/recruiter/applications/bulk` | recruiter | Applications | live | Bulk review, shortlist, reject or save to the talent pool |
+| GET | `/api/recruiter/applications/:id` | recruiter | Applications | live | One application with explanation, history, notes, interviews, offer, messages |
+| PATCH | `/api/recruiter/applications/:id/stage` | recruiter | Pipeline | live | Move to a stage; validated, audited, reject and offer need confirmation |
+| POST | `/api/recruiter/applications/:id/notes` | recruiter | Applications | live | Add an internal note |
+| POST | `/api/recruiter/applications/:id/rating` | recruiter | Applications | live | Rate a candidate 1 to 5 |
+| GET | `/api/recruiter/interviews` | recruiter | Interviews | live | Interviews, optionally for one month |
+| POST | `/api/recruiter/interviews` | recruiter | Interviews | live | Schedule an interview for a consenting candidate |
+| PATCH | `/api/recruiter/interviews/:id` | recruiter | Interviews | live | Reschedule, edit or cancel |
+| POST | `/api/recruiter/interviews/:id/feedback` | recruiter | Interviews | live | Record feedback; completes the interview |
+| GET | `/api/interviews/me` | learner | Applications | live | The learner's own interviews |
+| GET | `/api/recruiter/message-templates` | recruiter | Messages | live | Eight templates with job and company filled in |
+| POST | `/api/recruiter/messages` | recruiter | Messages | live | Send an in-app message; logged as delivered only after it is stored |
+| GET | `/api/recruiter/messages` | recruiter | Messages | live | Communication log |
+| GET | `/api/recruiter/talent` | recruiter | Talent pool | live | Saved candidates |
+| POST | `/api/recruiter/talent` | recruiter | Talent pool | live | Save a candidate; duplicates are reported, not repeated |
+| PATCH | `/api/recruiter/talent/:id` | recruiter | Talent pool | live | Edit tags and note |
+| DELETE | `/api/recruiter/talent/:id` | recruiter | Talent pool | live | Remove from the pool |
+| GET | `/api/recruiter/talent/:id/matches` | recruiter | Talent pool | live | Open jobs ranked for a saved candidate |
+| GET | `/api/recruiter/offers` | recruiter | Offers | live | Offers with status |
+| POST | `/api/recruiter/offers` | recruiter | Offers | live | Draft an offer after the interview |
+| POST | `/api/recruiter/offers/:id/action` | recruiter | Offers | live | Send or withdraw; needs confirm true |
+| GET | `/api/offers/me` | learner | Applications | live | The learner's own offers |
+| POST | `/api/offers/:id/respond` | learner | Applications | live | Accept or decline an offer |
+| POST | `/api/recruiter/ai/resume` | recruiter | AI assistant | live | Score an uploaded resume against a job; recommendation only |
+| GET | `/api/recruiter/ai/resumes` | recruiter | AI assistant | live | Past resume analyses |
+| POST | `/api/recruiter/ai/compare` | recruiter | AI assistant | live | Compare 2 to 4 candidates against a job |
+| POST | `/api/recruiter/ai/interview-questions` | recruiter | AI assistant | live | Generate interview questions; optionally save |
+| GET | `/api/recruiter/ai/question-sets` | recruiter | AI assistant | live | Saved question sets |
+| GET | `/api/recruiter/ai/question-sets/:id` | recruiter | AI assistant | live | One saved question set |
+| GET | `/api/recruiter/company` | recruiter | Company | live | Company profile, verification state and notification choices |
+| PATCH | `/api/recruiter/company` | recruiter | Company | live | Edit the company profile |
+| PATCH | `/api/recruiter/prefs` | recruiter | Settings | live | Notification choices |
+| GET | `/api/recruiter/team` | recruiter | Settings | live | Team members and roles |
+| POST | `/api/recruiter/team` | recruiter | Settings | live | Add an existing recruiter account to the team |
+| PATCH | `/api/recruiter/team/:id` | recruiter | Settings | live | Change a member's role |
+| DELETE | `/api/recruiter/team/:id` | recruiter | Settings | live | Remove a member |
+| POST | `/api/account/password` | any | Settings | live | Change own password |

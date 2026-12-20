@@ -37,6 +37,9 @@ import { createIntegrityService } from './integrity/integrityService.js';
 import { createInstitutionService } from './institution/institutionService.js';
 import { createLearnerService } from './learner/learnerService.js';
 import { createProjectService } from './project/projectService.js';
+import { Interview, MessageLog, Notification, Offer, QuestionSet, ResumeAnalysis, TalentEntry, TeamMember } from '../models/Hiring.js';
+import { createHiringService } from './hiring/hiringService.js';
+import { createReportService } from './hiring/reportService.js';
 import { createRecruiterService } from './recruiter/recruiterService.js';
 import { runCode } from './runner/runner.js';
 import { createScoringService } from './scoring/scoringService.js';
@@ -72,7 +75,17 @@ export function createServices(config: ServiceConfig) {
     challenges: Challenge, credentials: Credential, attempts: Attempt, startAssessment: assessments.start
   });
   const verification = createVerificationService({ profiles: RecruiterProfile, users: User, jobs: Job, candidacies: Candidacy, audit: AuditLog });
+  const hiring = createHiringService({
+    jobs: Job, candidacies: Candidacy, learners: Learner, users: User, skills: Skill, profiles: SkillProfile, company: RecruiterProfile, audit: AuditLog,
+    notifications: Notification, interviews: Interview, messages: MessageLog, talent: TalentEntry, offers: Offer, team: TeamMember
+  });
+  const reports = createReportService({
+    hiring, jobs: Job, candidacies: Candidacy, learners: Learner, users: User, skills: Skill, profiles: SkillProfile, company: RecruiterProfile, audit: AuditLog,
+    interviews: Interview, offers: Offer, team: TeamMember, questionSets: QuestionSet, resumes: ResumeAnalysis
+  });
   return {
+    hiring,
+    reports,
     scoring,
     integrity,
     spotChecks,
@@ -80,7 +93,7 @@ export function createServices(config: ServiceConfig) {
     verification,
     recommend: createRecommendService({ skillRows: async (id) => (await home.skills(id)).skills, topics: LearningTopic, progress: LearningProgress, questions: VideoQuestion, answers: VideoAnswer }),
     auditWriter: AuditLog,
-    jobs: createJobService({ jobs: Job, candidacies: Candidacy, learners: Learner, users: User, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, roadmaps: Roadmap, audit: AuditLog, isApproved: verification.isApproved, companyOf: verification.companyOf }),
+    jobs: createJobService({ onApplied: (a) => hiring.notifyCompany(a.ownerId, { kind: 'application', title: `New application for ${a.title}`, body: `${a.pseudonym} applied`, link: '/recruiter/applications' }), jobs: Job, candidacies: Candidacy, learners: Learner, users: User, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, roadmaps: Roadmap, audit: AuditLog, isApproved: verification.isApproved, companyOf: verification.companyOf }),
     videoQuestions: createVideoQuestionService({ topics: LearningTopic, questions: VideoQuestion, answers: VideoAnswer, switches: VideoSwitch, llm, transcripts: fetchTranscript }),
     assessments,
     codeChallenges: createCodeChallengeService({ llm, enabled: config.generateQuestions ?? true, skills: Skill, challenges: Challenge, drafts: GeneratedChallenge, audit: AuditLog, runCode }),

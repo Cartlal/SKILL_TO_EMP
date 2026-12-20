@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import type { UserRole } from 'shared';
 import { patch } from '../lib/api';
-import { BackButton, BrandMark } from './ui';
 import { useAuth, type Lang } from '../lib/auth';
+import { useRecruiterMe } from '../lib/recruiterMe';
 import { useOfflineQueue } from '../lib/useOfflineQueue';
+import { NotificationBell } from './NotificationBell';
+import { BackButton, BrandMark } from './ui';
 
 /** Line icons for the menu, keyed by the last part of each nav key. Decorative only: the label carries the meaning. */
 const ICONS: Record<string, string> = {
   dashboard: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  overview: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   learn: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13',
   challenges: 'M13 2L4 14h7l-1 8 9-12h-7z',
   proveProject: 'M9 18l-6-6 6-6M15 6l6 6-6 6',
@@ -17,9 +20,19 @@ const ICONS: Record<string, string> = {
   credential: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5zM9 12l2 2 4-4',
   jobsBoard: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
   applications: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+  pipeline: 'M4 5h4v14H4zM10 5h4v10h-4zM16 5h4v12h-4z',
   invites: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  messages: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  interviews: 'M4 5h16v15H4zM8 3v4M16 3v4M4 10h16',
+  talent: 'M16 11a4 4 0 1 0-8 0M4 20a8 8 0 0 1 16 0M19 8v4M17 10h4',
+  assistant: 'M12 3l2.2 5.3L19.5 10l-5.3 1.7L12 17l-2.2-5.3L4.5 10l5.3-1.7zM19 16l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z',
+  analytics: 'M4 19h16M7 16v-5M12 16V7M17 16v-8',
+  offers: 'M6 3h12v18l-6-3-6 3zM9 9h6M9 13h4',
+  company: 'M4 21V5h10v16M14 10h6v11M8 9h2M8 13h2M8 17h2M17 14h1',
+  settings: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.9.3l-.1.1-3.1-1.8v-.2a1.7 1.7 0 0 0-1.4 0v.2l-3.1 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3l-.2.1-1.8-3.1.1-.1a1.7 1.7 0 0 0 .3-1.8v-.2a1.7 1.7 0 0 0-1.1-1H4v-3.6h.2a1.7 1.7 0 0 0 1.1-1v-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1L6.7 4l.2.1a1.7 1.7 0 0 0 1.9-.3l.1-.1L12 1.9l3.1 1.8.1.1a1.7 1.7 0 0 0 1.9.3l.2-.1 1.8 3.1-.1.1a1.7 1.7 0 0 0-.3 1.8v.2a1.7 1.7 0 0 0 1.1 1h.2V14h-.2a1.7 1.7 0 0 0-1.1 1z',
   myReviews: 'M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z',
   candidateSearch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   jobs: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
   shortlist: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
   cohort: 'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M20 8a3 3 0 0 0-3-3M4 8a3 3 0 0 1 3-3',
@@ -43,7 +56,7 @@ function NavIcon({ navKey }: { navKey: string }) {
   );
 }
 
-type NavItem = { to: string; key: string; group?: string; phone?: boolean };
+type NavItem = { to: string; key: string; group?: string; phone?: boolean; perm?: string };
 
 const NAV_KEYS: Record<UserRole, NavItem[]> = {
   learner: [
@@ -59,9 +72,14 @@ const NAV_KEYS: Record<UserRole, NavItem[]> = {
     { to: '/learner/reviews', key: 'shell.nav.myReviews', group: 'shell.group.support' }
   ],
   recruiter: [
-    { to: '/recruiter', key: 'shell.nav.candidateSearch' },
-    { to: '/recruiter/jobs', key: 'shell.nav.jobs' },
-    { to: '/recruiter/shortlist', key: 'shell.nav.shortlist' }
+    { to: '/recruiter', key: 'hiring.nav.overview', phone: true },
+    { to: '/recruiter/jobs', key: 'hiring.nav.jobs', phone: true },
+    { to: '/recruiter/applications', key: 'hiring.nav.applications', phone: true },
+    { to: '/recruiter/pipeline', key: 'hiring.nav.pipeline', phone: true },
+    { to: '/recruiter/shortlist', key: 'hiring.nav.shortlist' },
+    { to: '/recruiter/interviews', key: 'hiring.nav.interviews' },
+    { to: '/recruiter/offers', key: 'hiring.nav.offers', perm: 'offers.read' },
+    { to: '/recruiter/search', key: 'hiring.nav.search' }
   ],
   institution: [{ to: '/institution', key: 'shell.nav.cohort' }],
   admin: [
@@ -122,14 +140,17 @@ function OfflineBar() {
 export function Shell({ children }: { children: ReactNode }) {
   const { t: tr } = useTranslation();
   const { user, logout } = useAuth();
+  const { can } = useRecruiterMe();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   if (!user) return <>{children}</>;
-  const items = NAV_KEYS[user.role];
-  // The first menu entry of each role is its home page, where there is nothing to go back to.
+
+  const rawItems = NAV_KEYS[user.role];
+  const items = user.role === 'recruiter' ? rawItems.filter((i) => !i.perm || can(i.perm)) : rawItems;
+
   const flagged = items.filter((i) => i.phone);
-  const phoneTabs = flagged.length > 0 ? flagged : items.slice(0, 4);
+  const phoneTabs = flagged.length > 0 ? flagged.slice(0, 4) : items.slice(0, 4);
   const hasMore = items.length > phoneTabs.length;
   const isHome = pathname === items[0]?.to;
   const signOut = async () => {
@@ -148,7 +169,10 @@ export function Shell({ children }: { children: ReactNode }) {
           {items.map((i) => (
             <span key={i.to} className="side-item">
               {i.group && <span className="side-group">{tr(i.group)}</span>}
-              <NavLink to={i.to} end><NavIcon navKey={i.key} /><span className="nav-label">{tr(i.key)}</span></NavLink>
+              <NavLink to={i.to} end={i.to === '/recruiter' || i.to === '/learner' || i.to === '/admin' || i.to === '/institution'}>
+                <NavIcon navKey={i.key} />
+                <span className="nav-label">{tr(i.key)}</span>
+              </NavLink>
             </span>
           ))}
         </nav>
@@ -169,6 +193,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="row" style={{ gap: 10 }}>
             <span className="topbar-note">{tr('shell.sampleData')}</span>
+            <NotificationBell />
             <div className="mobile-only-inline">
               <LangSwitch inverse />
             </div>

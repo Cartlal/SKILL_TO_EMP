@@ -11,6 +11,8 @@ import type { jobBodySchema, jobPatchSchema, moveBodySchema } from 'shared';
 import { gapRows, levelMap, type ProvenSkill } from '../gap/gap.js';
 
 export interface JobDeps {
+  /** Called after a learner applies, so the company's team can be told. */
+  onApplied?: (a: { ownerId: string; title: string; pseudonym: string }) => Promise<void>;
   jobs: typeof Job;
   candidacies: typeof Candidacy;
   learners: typeof Learner;
@@ -31,13 +33,13 @@ type Name = { en: string; kn?: string; hi?: string };
 type JobBody = z.infer<typeof jobBodySchema>;
 type JobPatch = z.infer<typeof jobPatchSchema>;
 type Move = z.infer<typeof moveBodySchema>;
-type JobSkill = { skillId: string; minLevel: number; must: boolean };
-type Stage = 'shortlisted' | 'invited' | 'interviewing' | 'offered' | 'hired' | 'rejected';
+export type JobSkill = { skillId: string; minLevel: number; must: boolean };
+type Stage = import('shared').Stage;
 
 /** Must-haves count double: a candidate who lacks one should rank under one who only lacks a nice-to-have. */
 const requirements = (skills: JobSkill[]) => skills.map((s) => ({ skillId: s.skillId, minLevel: s.minLevel, weight: s.must ? 2 : 1 }));
 
-function fitOf(skills: JobSkill[], proven: ProvenSkill[]): number {
+export function fitOf(skills: JobSkill[], proven: ProvenSkill[]): number {
   const m = levelMap(proven);
   let num = 0;
   let den = 0;
@@ -48,7 +50,7 @@ function fitOf(skills: JobSkill[], proven: ProvenSkill[]): number {
   return den === 0 ? 0 : Math.round((100 * num) / den);
 }
 
-const tally = (skills: JobSkill[], proven: ProvenSkill[]) => {
+export const tally = (skills: JobSkill[], proven: ProvenSkill[]) => {
   const rows = gapRows(requirements(skills), proven);
   const met = rows.map((r) => r.state !== 'gap');
   return {
@@ -81,13 +83,17 @@ export function createJobService(deps: JobDeps) {
     return job;
   }
 
+  const DETAIL_KEYS = ['company', 'department', 'category', 'employmentType', 'workMode', 'location', 'qualification', 'preferredSkillsText', 'experienceMin', 'experienceMax', 'salaryMin', 'salaryMax', 'deadline', 'requiredDocuments', 'additional'] as const;
+  const detailsOf = (job: Record<string, unknown>) => Object.fromEntries(DETAIL_KEYS.filter((k) => job[k] !== undefined && job[k] !== null && job[k] !== '').map((k) => [k, job[k] instanceof Date ? (job[k] as Date).toISOString().slice(0, 10) : job[k]]));
+
   async function view(job: Awaited<ReturnType<typeof ownJob>>, map?: Map<string, Name>) {
     const nm = map ?? (await names());
     const counts = await deps.candidacies.aggregate<{ _id: string; n: number }>([{ $match: { jobId: job._id } }, { $group: { _id: '$stage', n: { $sum: 1 } } }]);
     return {
       id: String(job._id), title: job.title, roleId: job.roleId, description: job.description ?? '',
       skills: (job.skills as JobSkill[]).map((s) => ({ skillId: s.skillId, minLevel: s.minLevel, must: s.must, name: nm.get(s.skillId) ?? null })),
-      workLanguages: job.workLanguages ?? [], openings: job.openings ?? 1, status: job.status as 'open' | 'closed',
+      workLanguages: job.workLanguages ?? [], openings: job.openings ?? 1, status: job.status as 'draft' | 'open' | 'paused' | 'closed',
+      details: detailsOf(job as unknown as Record<string, unknown>),
       createdAt: (job as unknown as { createdAt: Date }).createdAt.toISOString(),
       counts: Object.fromEntries(counts.map((c) => [c._id, c.n]))
     };
@@ -265,7 +271,7 @@ export function createJobService(deps: JobDeps) {
     const { c } = await candidacyOf(job, pseudonym);
     if (!c) throw notFound('This candidate is not in the pipeline');
     if (m.stage && m.stage !== c.stage) {
-      const needsConsent = m.stage === 'interviewing' || m.stage === 'offered' || m.stage === 'hired';
+      const needsConsent = ['interviewing', 'interview_done', 'selected', 'offered', 'hired'].includes(m.stage);
       if (needsConsent && c.consent !== 'accepted') throw new HttpError(409, 'NO_CONSENT', 'The candidate has not accepted an invite for this job yet');
       if (c.stage === 'rejected' && c.consent === 'declined') throw new HttpError(409, 'DECLINED', 'The candidate declined this job');
       if (m.stage === 'shortlisted' && c.consent !== 'none') throw new HttpError(409, 'ALREADY_INVITED', 'Cannot go back to shortlisted after an invite');
@@ -326,7 +332,7 @@ export function createJobService(deps: JobDeps) {
   /** Open jobs from approved recruiters, ranked by how well the learner's proven skills fit. Fit never reads anything but proven levels. */
   async function board(learnerId: string) {
     const [jobs, profile, map, roles, mine] = await Promise.all([
-      deps.jobs.find({ status: 'open' }).sort({ createdAt: -1 }).limit(200).lean(),
+      deps.jobs.find({ status: 'open', $or: [{ deadline: null }, { deadline: { $exists: false } }, { deadline: { $gte: new Date() } }] }).sort({ createdAt: -1 }).limit(200).lean(),
       deps.profiles.findOne({ learnerId }, { skills: 1 }).lean(),
       names(),
       deps.roles.find({}, { title: 1 }).lean(),
@@ -375,11 +381,12 @@ export function createJobService(deps: JobDeps) {
       await existing.save();
     } else {
       await deps.candidacies.create({
-        jobId: job._id, recruiterUserId: job.recruiterUserId, learnerId, pseudonym: learner.pseudonym, stage: 'shortlisted', consent: 'accepted',
-        source: 'applied', message: note, sentAt: now, respondedAt: now, history: [{ stage: 'shortlisted', at: now }]
+        jobId: job._id, recruiterUserId: job.recruiterUserId, learnerId, pseudonym: learner.pseudonym, stage: 'applied', consent: 'accepted',
+        source: 'applied', message: note, sentAt: now, respondedAt: now, history: [{ stage: 'applied', at: now, by: 'candidate', reason: '' }]
       });
     }
     await deps.audit.create({ actorUserId: job.recruiterUserId, actor: 'learner consent', action: 'reveal-contact', target: `${learner.pseudonym} applied to "${job.title}" and agreed to share name and email` });
+    await deps.onApplied?.({ ownerId: String(job.recruiterUserId), title: job.title, pseudonym: learner.pseudonym });
     return applications(learnerId);
   }
 

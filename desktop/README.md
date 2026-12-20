@@ -37,4 +37,4 @@ Build the client first (`npm run build -w client`) for release builds: the app b
 
 ## Privacy
 
-The app reads process names only, and sends only blocked category names, counts and focus-loss totals. It does not read window titles, files, the clipboard, the screen, the camera or the microphone, and it never ends other programs.
+The app reads process names only, and sends only blocked category names, counts and focus-loss totals. The program itself does not read window titles, files, the clipboard, the screen, the camera or the microphone, and it never ends other programs. During a Challenges exam the web page asks the learner for camera permission and runs face detection on the device (MediaPipe, loaded from the site's own files). No video or image leaves the device: only counters (camera on, face missing, more than one face, looking away) are sent, and they are context for a reviewer, never an automatic decision.

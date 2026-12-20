@@ -136,7 +136,7 @@ export const auditLogSchema = z.object({
     z.object({
       at: isoDateSchema,
       actor: z.string(),
-      action: z.enum(['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'review-questions']),
+      action: z.enum(['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'stage-change', 'bulk-action', 'offer', 'team', 'analyze-resume', 'delete-job', 'password-change', 'review-questions']),
       target: z.string()
     })
   )

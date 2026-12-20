@@ -10,7 +10,9 @@ const userSchema = new Schema(
     role: { type: String, enum: USER_ROLES, required: true },
     displayName: { type: String, required: true },
     learnerId: { type: Schema.Types.ObjectId, ref: 'Learner', default: null },
-    lastLoginAt: { type: Date }
+    lastLoginAt: { type: Date },
+    /** Notification choices for staff accounts. */
+    prefs: { type: Schema.Types.Mixed, default: undefined }
   },
   { versionKey: false, timestamps: true }
 );

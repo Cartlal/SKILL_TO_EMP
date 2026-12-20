@@ -56,7 +56,7 @@ const auditLogSchema = new Schema(
   {
     actorUserId: { type: Schema.Types.ObjectId, ref: 'User' },
     actor: { type: String, required: true },
-    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'review-questions'], required: true },
+    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'stage-change', 'bulk-action', 'offer', 'team', 'analyze-resume', 'delete-job', 'password-change', 'review-questions'], required: true },
     target: { type: String, required: true },
     at: { type: Date, default: () => new Date() }
   },
@@ -115,7 +115,11 @@ const jobSchema = new Schema(
     skills: [{ _id: false, skillId: String, minLevel: Number, must: { type: Boolean, default: true } }],
     workLanguages: { type: [String], default: [] },
     openings: { type: Number, default: 1 },
-    status: { type: String, enum: ['open', 'closed'], default: 'open' }
+    status: { type: String, enum: ['draft', 'open', 'paused', 'closed'], default: 'open' },
+    // Extra posting details. All optional so jobs created before this existed keep working.
+    company: String, department: String, category: String, employmentType: String, workMode: String, location: String,
+    qualification: String, preferredSkillsText: String, experienceMin: Number, experienceMax: Number,
+    salaryMin: Number, salaryMax: Number, deadline: Date, requiredDocuments: [String], additional: String
   },
   { versionKey: false, timestamps: true }
 );
@@ -131,7 +135,7 @@ const candidacySchema = new Schema(
     recruiterUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     learnerId: { type: Schema.Types.ObjectId, ref: 'Learner', required: true },
     pseudonym: { type: String, required: true },
-    stage: { type: String, enum: ['shortlisted', 'invited', 'interviewing', 'offered', 'hired', 'rejected'], default: 'shortlisted' },
+    stage: { type: String, enum: ['applied', 'review', 'shortlisted', 'invited', 'interviewing', 'interview_done', 'selected', 'offered', 'hired', 'rejected'], default: 'shortlisted' },
     consent: { type: String, enum: ['none', 'pending', 'accepted', 'declined'], default: 'none' },
     /** 'applied' when the learner applied; 'recruiter' when the recruiter shortlisted or invited first. */
     source: { type: String, enum: ['applied', 'recruiter'], default: 'recruiter' },
@@ -140,7 +144,9 @@ const candidacySchema = new Schema(
     reason: { type: String, default: '' },
     sentAt: { type: Date, default: null },
     respondedAt: { type: Date, default: null },
-    history: [{ _id: false, stage: String, at: Date }]
+    rating: { type: Number, min: 1, max: 5, default: null },
+    notes: [{ _id: false, text: String, by: String, at: Date }],
+    history: [{ _id: false, stage: String, at: Date, by: String, reason: String }]
   },
   { versionKey: false, timestamps: true }
 );
@@ -155,6 +161,14 @@ const recruiterProfileSchema = new Schema(
     company: { type: String, required: true },
     website: { type: String, default: '' },
     about: { type: String, default: '' },
+    industry: { type: String, default: '' }, email: { type: String, default: '' }, phone: { type: String, default: '' },
+    address: { type: String, default: '' }, city: { type: String, default: '' }, state: { type: String, default: '' }, country: { type: String, default: '' },
+    size: { type: String, default: '' }, established: { type: Number, default: null }, logoUrl: { type: String, default: '' },
+    prefs: {
+      notifyApplications: { type: Boolean, default: true }, notifyInterviews: { type: Boolean, default: true },
+      notifyOffers: { type: Boolean, default: true }, notifyJobs: { type: Boolean, default: true },
+      digest: { type: String, enum: ['off', 'daily', 'weekly'], default: 'off' }
+    },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
     decisionNote: { type: String, default: '' },
     decidedBy: { type: String, default: '' },

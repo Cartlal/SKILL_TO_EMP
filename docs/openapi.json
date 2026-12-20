@@ -2748,6 +2748,29 @@
                       "pauseCount": {
                         "type": "integer",
                         "minimum": 0
+                      },
+                      "fullscreenExits": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "cameraOn": {
+                        "type": "boolean"
+                      },
+                      "faceMissingCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "faceMissingMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "multiFaceCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "lookAwayCount": {
+                        "type": "integer",
+                        "minimum": 0
                       }
                     },
                     "additionalProperties": false
@@ -11272,13 +11295,19 @@
                               "status": {
                                 "type": "string",
                                 "enum": [
+                                  "draft",
                                   "open",
+                                  "paused",
                                   "closed"
                                 ]
                               },
                               "createdAt": {
                                 "type": "string",
                                 "format": "date-time"
+                              },
+                              "details": {
+                                "type": "object",
+                                "additionalProperties": {}
                               },
                               "counts": {
                                 "type": "object",
@@ -11398,6 +11427,91 @@
                     "minimum": 1,
                     "maximum": 500,
                     "default": 1
+                  },
+                  "company": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "department": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "category": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "employmentType": {
+                    "type": "string",
+                    "enum": [
+                      "full-time",
+                      "part-time",
+                      "contract",
+                      "internship"
+                    ]
+                  },
+                  "workMode": {
+                    "type": "string",
+                    "enum": [
+                      "remote",
+                      "hybrid",
+                      "on-site"
+                    ]
+                  },
+                  "location": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "qualification": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "preferredSkillsText": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "experienceMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "experienceMax": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "salaryMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "salaryMax": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "requiredDocuments": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "maxItems": 10
+                  },
+                  "additional": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "open"
+                    ]
                   }
                 },
                 "required": [
@@ -11497,13 +11611,19 @@
                         "status": {
                           "type": "string",
                           "enum": [
+                            "draft",
                             "open",
+                            "paused",
                             "closed"
                           ]
                         },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
                         },
                         "counts": {
                           "type": "object",
@@ -11641,13 +11761,19 @@
                         "status": {
                           "type": "string",
                           "enum": [
+                            "draft",
                             "open",
+                            "paused",
                             "closed"
                           ]
                         },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
                         },
                         "counts": {
                           "type": "object",
@@ -11714,8 +11840,7 @@
                   },
                   "description": {
                     "type": "string",
-                    "maxLength": 1000,
-                    "default": ""
+                    "maxLength": 1000
                   },
                   "skills": {
                     "type": "array",
@@ -11752,19 +11877,97 @@
                       "minLength": 2,
                       "maxLength": 20
                     },
-                    "maxItems": 6,
-                    "default": []
+                    "maxItems": 6
                   },
                   "openings": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 500,
-                    "default": 1
+                    "maximum": 500
+                  },
+                  "company": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "department": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "category": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "employmentType": {
+                    "type": "string",
+                    "enum": [
+                      "full-time",
+                      "part-time",
+                      "contract",
+                      "internship"
+                    ]
+                  },
+                  "workMode": {
+                    "type": "string",
+                    "enum": [
+                      "remote",
+                      "hybrid",
+                      "on-site"
+                    ]
+                  },
+                  "location": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "qualification": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "preferredSkillsText": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "experienceMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "experienceMax": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "salaryMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "salaryMax": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "requiredDocuments": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "maxItems": 10
+                  },
+                  "additional": {
+                    "type": "string",
+                    "maxLength": 600
                   },
                   "status": {
                     "type": "string",
                     "enum": [
+                      "draft",
                       "open",
+                      "paused",
                       "closed"
                     ]
                   }
@@ -11861,13 +12064,19 @@
                         "status": {
                           "type": "string",
                           "enum": [
+                            "draft",
                             "open",
+                            "paused",
                             "closed"
                           ]
                         },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
                         },
                         "counts": {
                           "type": "object",
@@ -11890,6 +12099,47 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a job that has no applications",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
                   },
                   "required": [
                     "success",
@@ -12031,9 +12281,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -12330,13 +12584,19 @@
                             "status": {
                               "type": "string",
                               "enum": [
+                                "draft",
                                 "open",
+                                "paused",
                                 "closed"
                               ]
                             },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time"
+                            },
+                            "details": {
+                              "type": "object",
+                              "additionalProperties": {}
                             },
                             "counts": {
                               "type": "object",
@@ -12371,9 +12631,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -12437,9 +12701,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -12616,13 +12884,19 @@
                             "status": {
                               "type": "string",
                               "enum": [
+                                "draft",
                                 "open",
+                                "paused",
                                 "closed"
                               ]
                             },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time"
+                            },
+                            "details": {
+                              "type": "object",
+                              "additionalProperties": {}
                             },
                             "counts": {
                               "type": "object",
@@ -12657,9 +12931,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -12723,9 +13001,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -12905,13 +13187,19 @@
                             "status": {
                               "type": "string",
                               "enum": [
+                                "draft",
                                 "open",
+                                "paused",
                                 "closed"
                               ]
                             },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time"
+                            },
+                            "details": {
+                              "type": "object",
+                              "additionalProperties": {}
                             },
                             "counts": {
                               "type": "object",
@@ -12946,9 +13234,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13012,9 +13304,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -13093,8 +13389,11 @@
                   "stage": {
                     "type": "string",
                     "enum": [
+                      "review",
                       "shortlisted",
                       "interviewing",
+                      "interview_done",
+                      "selected",
                       "offered",
                       "hired",
                       "rejected"
@@ -13204,13 +13503,19 @@
                             "status": {
                               "type": "string",
                               "enum": [
+                                "draft",
                                 "open",
+                                "paused",
                                 "closed"
                               ]
                             },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time"
+                            },
+                            "details": {
+                              "type": "object",
+                              "additionalProperties": {}
                             },
                             "counts": {
                               "type": "object",
@@ -13245,9 +13550,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13311,9 +13620,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -13506,9 +13819,13 @@
                               "applied": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13637,9 +13954,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13683,9 +14004,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -13792,9 +14117,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13838,9 +14167,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -13947,9 +14280,13 @@
                               "stage": {
                                 "type": "string",
                                 "enum": [
+                                  "applied",
+                                  "review",
                                   "shortlisted",
                                   "invited",
                                   "interviewing",
+                                  "interview_done",
+                                  "selected",
                                   "offered",
                                   "hired",
                                   "rejected"
@@ -13993,9 +14330,13 @@
                                     "stage": {
                                       "type": "string",
                                       "enum": [
+                                        "applied",
+                                        "review",
                                         "shortlisted",
                                         "invited",
                                         "interviewing",
+                                        "interview_done",
+                                        "selected",
                                         "offered",
                                         "hired",
                                         "rejected"
@@ -17825,6 +18166,13 @@
                                   "reveal-contact",
                                   "verify-recruiter",
                                   "reinstate-credential",
+                                  "stage-change",
+                                  "bulk-action",
+                                  "offer",
+                                  "team",
+                                  "analyze-resume",
+                                  "delete-job",
+                                  "password-change",
                                   "review-questions"
                                 ]
                               },
@@ -17849,6 +18197,2864 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/me": {
+      "get": {
+        "summary": "Team role and permissions of the signed-in recruiter",
+        "description": "Screen: Recruiter. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "summary": "Notifications with unread count; writes due reminders first",
+        "description": "Screen: All. Access: any. Status: live.",
+        "tags": [
+          "notifications"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/notifications/read": {
+      "post": {
+        "summary": "Mark some or all notifications read",
+        "description": "Screen: All. Access: any. Status: live.",
+        "tags": [
+          "notifications"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{24}$"
+                    },
+                    "maxItems": 100
+                  },
+                  "all": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/overview": {
+      "get": {
+        "summary": "KPIs with previous-period comparison, timeline, pipeline, sources",
+        "description": "Screen: Overview. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/activity": {
+      "get": {
+        "summary": "Recent activity from stored records",
+        "description": "Screen: Overview. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/analytics": {
+      "get": {
+        "summary": "Rates, top jobs and six-month trend",
+        "description": "Screen: Analytics. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/export/{kind}": {
+      "get": {
+        "summary": "CSV export (applications, jobs, interviews, summary); audited",
+        "description": "Screen: Analytics. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/my-jobs": {
+      "get": {
+        "summary": "Jobs with per-job pipeline metrics",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/duplicate": {
+      "post": {
+        "summary": "Copy a job as a draft",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications": {
+      "get": {
+        "summary": "Applications with filters, sorting and paging; contact only after consent",
+        "description": "Screen: Applications. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications/bulk": {
+      "post": {
+        "summary": "Bulk review, shortlist, reject or save to the talent pool",
+        "description": "Screen: Applications. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{24}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "review",
+                      "shortlist",
+                      "reject",
+                      "talent"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "confirm": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "ids",
+                  "action"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications/{id}": {
+      "get": {
+        "summary": "One application with explanation, history, notes, interviews, offer, messages",
+        "description": "Screen: Applications. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications/{id}/stage": {
+      "patch": {
+        "summary": "Move to a stage; validated, audited, reject and offer need confirmation",
+        "description": "Screen: Pipeline. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "applied",
+                      "review",
+                      "shortlisted",
+                      "invited",
+                      "interviewing",
+                      "interview_done",
+                      "selected",
+                      "offered",
+                      "hired",
+                      "rejected"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "confirm": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "stage"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications/{id}/notes": {
+      "post": {
+        "summary": "Add an internal note",
+        "description": "Screen: Applications. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/applications/{id}/rating": {
+      "post": {
+        "summary": "Rate a candidate 1 to 5",
+        "description": "Screen: Applications. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "rating"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/interviews": {
+      "get": {
+        "summary": "Interviews, optionally for one month",
+        "description": "Screen: Interviews. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Schedule an interview for a consenting candidate",
+        "description": "Screen: Interviews. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "applicationId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{24}$"
+                  },
+                  "scheduledAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "durationMin": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 480,
+                    "default": 45
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "online",
+                      "offline",
+                      "telephone"
+                    ]
+                  },
+                  "location": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "default": ""
+                  },
+                  "interviewers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "maxItems": 8,
+                    "default": []
+                  },
+                  "instructions": {
+                    "type": "string",
+                    "maxLength": 600,
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "applicationId",
+                  "scheduledAt",
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/interviews/{id}": {
+      "patch": {
+        "summary": "Reschedule, edit or cancel",
+        "description": "Screen: Interviews. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scheduledAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "durationMin": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 480
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "online",
+                      "offline",
+                      "telephone"
+                    ]
+                  },
+                  "location": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "interviewers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "maxItems": 8
+                  },
+                  "instructions": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "cancelled"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/interviews/{id}/feedback": {
+      "post": {
+        "summary": "Record feedback; completes the interview",
+        "description": "Screen: Interviews. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "recommend": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "maybe",
+                      "no"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "rating",
+                  "recommend"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/interviews/me": {
+      "get": {
+        "summary": "The learner's own interviews",
+        "description": "Screen: Applications. Access: learner. Status: live.",
+        "tags": [
+          "interviews"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/message-templates": {
+      "get": {
+        "summary": "Eight templates with job and company filled in",
+        "description": "Screen: Messages. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/messages": {
+      "post": {
+        "summary": "Send an in-app message; logged as delivered only after it is stored",
+        "description": "Screen: Messages. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "applicationId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{24}$"
+                  },
+                  "template": {
+                    "type": "string",
+                    "enum": [
+                      "received",
+                      "shortlisted",
+                      "interview",
+                      "reminder",
+                      "rescheduled",
+                      "selected",
+                      "rejected",
+                      "offer"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 140
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "applicationId",
+                  "subject",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "get": {
+        "summary": "Communication log",
+        "description": "Screen: Messages. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/talent": {
+      "get": {
+        "summary": "Saved candidates",
+        "description": "Screen: Talent pool. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Save a candidate; duplicates are reported, not repeated",
+        "description": "Screen: Talent pool. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pseudonym": {
+                    "type": "string",
+                    "pattern": "^Candidate \\d{4}$"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30
+                    },
+                    "maxItems": 10,
+                    "default": []
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 600,
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "pseudonym"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/talent/{id}": {
+      "patch": {
+        "summary": "Edit tags and note",
+        "description": "Screen: Talent pool. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30
+                    },
+                    "maxItems": 10
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 600
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove from the pool",
+        "description": "Screen: Talent pool. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/talent/{id}/matches": {
+      "get": {
+        "summary": "Open jobs ranked for a saved candidate",
+        "description": "Screen: Talent pool. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/offers": {
+      "get": {
+        "summary": "Offers with status",
+        "description": "Screen: Offers. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Draft an offer after the interview",
+        "description": "Screen: Offers. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "applicationId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{24}$"
+                  },
+                  "designation": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "salary": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3,
+                    "default": "INR"
+                  },
+                  "period": {
+                    "type": "string",
+                    "enum": [
+                      "year",
+                      "month"
+                    ],
+                    "default": "year"
+                  },
+                  "joiningDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "validUntil": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "conditions": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "applicationId",
+                  "designation",
+                  "salary",
+                  "joiningDate"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/offers/{id}/action": {
+      "post": {
+        "summary": "Send or withdraw; needs confirm true",
+        "description": "Screen: Offers. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "send",
+                      "withdraw"
+                    ]
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "confirm"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/offers/me": {
+      "get": {
+        "summary": "The learner's own offers",
+        "description": "Screen: Applications. Access: learner. Status: live.",
+        "tags": [
+          "offers"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/offers/{id}/respond": {
+      "post": {
+        "summary": "Accept or decline an offer",
+        "description": "Screen: Applications. Access: learner. Status: live.",
+        "tags": [
+          "offers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accept": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "accept"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/resume": {
+      "post": {
+        "summary": "Score an uploaded resume against a job; recommendation only",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jobId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{24}$"
+                  },
+                  "mimeType": {
+                    "type": "string",
+                    "enum": [
+                      "application/pdf",
+                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "dataBase64": {
+                    "type": "string",
+                    "minLength": 100,
+                    "maxLength": 5592414
+                  },
+                  "filename": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "jobId",
+                  "mimeType",
+                  "dataBase64"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/resumes": {
+      "get": {
+        "summary": "Past resume analyses",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/compare": {
+      "post": {
+        "summary": "Compare 2 to 4 candidates against a job",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jobId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{24}$"
+                  },
+                  "pseudonyms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^Candidate \\d{4}$"
+                    },
+                    "minItems": 2,
+                    "maxItems": 4
+                  }
+                },
+                "required": [
+                  "jobId",
+                  "pseudonyms"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/interview-questions": {
+      "post": {
+        "summary": "Generate interview questions; optionally save",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "fresher",
+                      "junior",
+                      "mid",
+                      "senior"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "technical",
+                      "hr",
+                      "behavioural",
+                      "situational",
+                      "problem-solving"
+                    ]
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "maxItems": 8,
+                    "default": []
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 15,
+                    "default": 6
+                  },
+                  "save": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "role",
+                  "level",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/question-sets": {
+      "get": {
+        "summary": "Saved question sets",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/ai/question-sets/{id}": {
+      "get": {
+        "summary": "One saved question set",
+        "description": "Screen: AI assistant. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/company": {
+      "get": {
+        "summary": "Company profile, verification state and notification choices",
+        "description": "Screen: Company. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit the company profile",
+        "description": "Screen: Company. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "company": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "website": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "about": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "industry": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "email": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "not": {}
+                          },
+                          {
+                            "type": "string",
+                            "format": "email",
+                            "maxLength": 120
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 30
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "state": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "country": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "1-10",
+                      "11-50",
+                      "51-200",
+                      "201-1000",
+                      "1000+"
+                    ]
+                  },
+                  "established": {
+                    "type": "integer",
+                    "minimum": 1800,
+                    "maximum": 2100
+                  },
+                  "logoUrl": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "not": {}
+                          },
+                          {
+                            "type": "string",
+                            "format": "uri",
+                            "maxLength": 300
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/prefs": {
+      "patch": {
+        "summary": "Notification choices",
+        "description": "Screen: Settings. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notifyApplications": {
+                    "type": "boolean"
+                  },
+                  "notifyInterviews": {
+                    "type": "boolean"
+                  },
+                  "notifyOffers": {
+                    "type": "boolean"
+                  },
+                  "notifyJobs": {
+                    "type": "boolean"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "daily",
+                      "weekly"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/team": {
+      "get": {
+        "summary": "Team members and roles",
+        "description": "Screen: Settings. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an existing recruiter account to the team",
+        "description": "Screen: Settings. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 120
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "manager",
+                      "recruiter",
+                      "interviewer"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/team/{id}": {
+      "patch": {
+        "summary": "Change a member's role",
+        "description": "Screen: Settings. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "manager",
+                      "recruiter",
+                      "interviewer"
+                    ]
+                  }
+                },
+                "required": [
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a member",
+        "description": "Screen: Settings. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/account/password": {
+      "post": {
+        "summary": "Change own password",
+        "description": "Screen: Settings. Access: any. Status: live.",
+        "tags": [
+          "account"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "current": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "next": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "current",
+                  "next"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
                   },
                   "required": [
                     "success",

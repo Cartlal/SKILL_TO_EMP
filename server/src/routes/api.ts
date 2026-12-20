@@ -8,6 +8,7 @@ import { createResultController } from '../controllers/resultController.js';
 import { createAuthController } from '../controllers/authController.js';
 import { createLearnerController } from '../controllers/learnerController.js';
 import { createRoleController } from '../controllers/roleController.js';
+import { createHiringController } from '../controllers/hiringController.js';
 import { createPlatformController } from '../controllers/platformController.js';
 import type { RequestHandler } from 'express';
 import type { RouteSpec } from '../contract/routes.js';
@@ -71,6 +72,7 @@ export function createApiRouter(services: Services, secureCookies: boolean): Rou
 function handlersFor(services: Services): Record<string, RequestHandler> {
   const c = createPlatformController(services);
   return {
+    ...createHiringController(services),
     'get /learners/me/dashboard': c.dashboard, 'get /skills/me': c.skills,
     'get /roadmaps/me': c.roadmap, 'post /roadmaps/me/rebuild': c.rebuild, 'post /roadmaps/me/weeks/:n/milestone': c.milestone,
     'post /credentials': c.issue, 'get /credentials/me': c.myCredential, 'get /credentials/:id/qr.png': c.qr, 'get /credentials/:id/card.pdf': c.pdf,
