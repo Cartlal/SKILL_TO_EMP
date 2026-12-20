@@ -49,6 +49,7 @@ Sign in as a learner with `l004@demo.test`, or `recruiter@demo.test`, `instituti
 | `DEMO_PASSWORD` | no | Password for seeded demo accounts |
 | `ISSUER_PRIVATE_KEY_PATH` | no | Ed25519 key for credentials, created on first start |
 | `GITHUB_TOKEN` | no | Higher GitHub rate limit for the project route |
+| `HOST`, `TRUST_PROXY`, `PUBLIC_ORIGIN` | no | Deployment behind nginx; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | `GENERATE_QUESTIONS` | no | `true` (default) lets the model write project and learning questions; `false` uses only written ones |
 
 Secrets live only in `server/.env`, which is git-ignored. Full table and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md).

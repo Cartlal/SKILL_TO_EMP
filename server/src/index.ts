@@ -13,12 +13,13 @@ async function start(): Promise<void> {
     jwtSecret: env.JWT_SECRET,
     llm: { apiKey: env.GEMINI_API_KEY || undefined, model: env.LLM_MODEL, timeoutMs: env.LLM_TIMEOUT_MS },
     issuerKeyPath: env.ISSUER_PRIVATE_KEY_PATH,
-    publicOrigin: allowedOrigins[0] ?? 'http://localhost:5173',
+    publicOrigin: env.PUBLIC_ORIGIN ?? allowedOrigins[0] ?? 'http://localhost:5173',
     githubToken: env.GITHUB_TOKEN || undefined,
     generateQuestions: env.GENERATE_QUESTIONS === 'true'
   }), {
     allowedOrigins,
-    secureCookies: env.NODE_ENV === 'production'
+    secureCookies: env.NODE_ENV === 'production',
+    trustProxy: env.TRUST_PROXY
   });
 
   mongoose.connection.on('disconnected', () => console.warn('MongoDB disconnected'));
@@ -29,7 +30,9 @@ async function start(): Promise<void> {
     // Start anyway: /api/health then reports db "disconnected" instead of the API being down.
     console.warn('MongoDB not reachable, starting without it:', (err as Error).message);
   }
-  app.listen(env.PORT, () => console.log(`API listening on http://localhost:${env.PORT}`));
+  const onListen = () => console.log(`API listening on http://${env.HOST || 'localhost'}:${env.PORT}`);
+  if (env.HOST) app.listen(env.PORT, env.HOST, onListen);
+  else app.listen(env.PORT, onListen);
 }
 
 void start();

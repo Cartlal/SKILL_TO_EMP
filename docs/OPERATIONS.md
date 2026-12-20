@@ -52,6 +52,9 @@ All server settings are read once at start by `server/src/config/env.ts`. A bad 
 | `DEMO_PASSWORD` | no | none | 8 or more characters; the password for seeded accounts |
 | `ISSUER_PRIVATE_KEY_PATH` | no | `keys/issuer_ed25519.pem` | Ed25519 key for credentials; made by `npm run keys` or on first start |
 | `GITHUB_TOKEN` | no | none | Raises the GitHub rate limit for the project route |
+| `HOST` | no | all addresses | Set `127.0.0.1` behind nginx. See DEPLOYMENT.md |
+| `TRUST_PROXY` | no | `0` | `1` behind nginx |
+| `PUBLIC_ORIGIN` | no | first `CLIENT_ORIGIN` | Public site address used in verify links and QR codes |
 | `GENERATE_QUESTIONS` | no | `true` | `false` turns off model-written project and learning questions |
 
 Never commit `server/.env` or the key file. Both are git-ignored.

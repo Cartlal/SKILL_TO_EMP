@@ -4,6 +4,12 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
+  /** Address to listen on. Behind nginx on the server this is 127.0.0.1, so the API is not reachable directly. Empty means all addresses. */
+  HOST: z.string().default(''),
+  /** How many reverse proxies sit in front (nginx is 1). Needed for the real client address and secure cookies. */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+  /** The public address of the web app, used in verify links and QR codes. Defaults to the first CLIENT_ORIGIN. */
+  PUBLIC_ORIGIN: z.string().url().optional(),
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),

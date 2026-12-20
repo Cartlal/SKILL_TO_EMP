@@ -1,1 +1,1 @@
-{"default":{"identifier":"default","description":"Window events and the exam commands only. No file system, shell or network plugins.","local":true,"windows":["main"],"permissions":["core:default"]}}
+{"default":{"identifier":"default","description":"Window events and the exam commands only. No file system, shell or network plugins. Also granted to the hosted app and the local dev server, because the window loads them.","remote":{"urls":["https://udyogsetu.nivasetu.info/*","http://localhost:5173/*"]},"local":true,"windows":["main"],"permissions":["core:default"]}}

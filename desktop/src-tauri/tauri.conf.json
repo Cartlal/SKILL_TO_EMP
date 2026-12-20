@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "in.skilltoemp.exam",
   "build": {
-    "frontendDist": "../../client/dist",
+    "frontendDist": "https://udyogsetu.nivasetu.info",
     "devUrl": "http://localhost:5173",
     "beforeDevCommand": "",
     "beforeBuildCommand": ""
@@ -23,7 +23,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' http://localhost:5000 ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'"
+      "csp": "default-src 'self'; connect-src 'self' http://localhost:5000 https://udyogsetu.nivasetu.info ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'"
     }
   },
   "bundle": {

@@ -1,7 +1,17 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Window events and the exam commands only. No file system, shell or network plugins.",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "Window events and the exam commands only. No file system, shell or network plugins. Also granted to the hosted app and the local dev server, because the window loads them.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default"
+  ],
+  "remote": {
+    "urls": [
+      "https://udyogsetu.nivasetu.info/*",
+      "http://localhost:5173/*"
+    ]
+  }
 }

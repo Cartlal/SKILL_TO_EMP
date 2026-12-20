@@ -11,12 +11,16 @@ import type { Services } from './services/index.js';
 export interface AppConfig {
   allowedOrigins: string[];
   secureCookies: boolean;
+  /** Number of reverse proxies in front of the API; 0 when it is reached directly. */
+  trustProxy?: number;
 }
 
 /** Builds the Express app without connecting or listening, so tests can mount it directly. */
 export function createApp(services: Services, config: AppConfig): Express {
   const app = express();
   app.disable('x-powered-by');
+  // Behind nginx the client address is in X-Forwarded-For. Without this every visitor shares one rate limit bucket.
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
   app.use(helmet());
   app.use(cors({ origin: config.allowedOrigins, credentials: true }));
   app.use(requestLog);

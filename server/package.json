@@ -6,7 +6,7 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "npm run typecheck && node scripts/build.mjs",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "seed": "tsx src/seed/index.ts",
@@ -46,6 +46,7 @@
     "@types/node": "^20.14.0",
     "@types/pdfkit": "^0.17.7",
     "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
     "tsx": "^4.16.0",
     "typescript": "^5.5.0",
     "zod-to-json-schema": "^3.25.2"
