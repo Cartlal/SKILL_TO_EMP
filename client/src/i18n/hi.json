@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "SKILL//EMP",
+    "brand": "उद्योग सेतु",
     "loading": "लोड हो रहा है",
     "tryAgain": "पुनः प्रयास करें",
     "checkingSession": "सत्र की जाँच हो रही है",
@@ -42,7 +42,7 @@
     "console": "कंसोल",
     "signedIn": "साइन इन किया हुआ",
     "signOut": "साइन आउट",
-    "topbarTitle": "SKILL//EMP // सत्यापित कौशल तत्परता प्रणाली",
+    "topbarTitle": "उद्योग सेतु - सत्यापित कौशल तत्परता प्रणाली",
     "sampleData": "केवल नमूना डेटा",
     "roles": {
       "learner": "शिक्षार्थी दृश्य",
@@ -75,14 +75,14 @@
     "weekShort": "सप्ता {{week}}"
   },
   "login": {
-    "heroKicker": "सत्यापित कौशल // वास्तविक नौकरियाँ",
-    "heroTitle": "दिखाएँ कि आप क्या कर सकते हैं।",
+    "heroKicker": "सत्यापित कौशल, वास्तविक नौकरियाँ",
+    "heroTitle": "अपना कौशल साबित करें। काम तक का सेतु पार करें।",
     "heroBody": "अंग्रेज़ी, कन्नड़ और हिन्दी में अनुकूली चुनौतियाँ। बिना लॉगिन खुलने वाला हस्ताक्षरित प्रमाणपत्र। आपकी मनचाही नौकरी के लिए साप्ताहिक योजना।",
     "statLanguages": "भाषाएँ",
     "statVerifyValue": "10 से",
     "statVerifyLabel": "सत्यापन समय",
     "statColleges": "दिखाए गए कॉलेज नाम",
-    "accessKicker": "प्रवेश // चरण 01",
+    "accessKicker": "प्रवेश · चरण 01",
     "title": "साइन इन",
     "tabs": {
       "learner": "शिक्षार्थी",
@@ -105,25 +105,25 @@
   "verify": {
     "signIn": "साइन इन",
     "checkAnother": "दूसरा जाँचें",
-    "lookupKicker": "सार्वजनिक // लॉगिन आवश्यक नहीं",
+    "lookupKicker": "सार्वजनिक · लॉगिन आवश्यक नहीं",
     "lookupTitle": "प्रमाणपत्र सत्यापित करें",
     "credentialId": "प्रमाणपत्र आईडी",
     "credentialIdAria": "प्रमाणपत्र आईडी",
     "check": "जाँचें",
     "lookupHint": "cred_8f2a91 जैसी प्रमाणपत्र आईडी दर्ज करें या धारक का QR कोड स्कैन करें।",
     "verifying": "हस्ताक्षर सत्यापित हो रहा है",
-    "credentialChecked": "प्रमाणपत्र {{id}} // जाँच तिथि {{date}}",
+    "credentialChecked": "प्रमाणपत्र {{id}} · जाँच तिथि {{date}}",
     "revokedLine": "निरस्त तिथि {{date}}",
     "holderTitle": "धारक",
     "holderAside": "केवल छद्मनाम",
-    "issuedLine": "जारी तिथि {{date}} // {{conditions}}",
+    "issuedLine": "जारी तिथि {{date}} · {{conditions}}",
     "conditions": {
       "unproctored": "बिना निगरानी"
     },
     "provenSkillsTitle": "सिद्ध कौशल",
     "proofTitle": "प्रमाण",
-    "proofAside": "Ed25519 // ब्राउज़र सत्यापित",
-    "issuerLine": "जारीकर्ता: {{issuer}} // कुंजी {{kid}}",
+    "proofAside": "Ed25519 · ब्राउज़र सत्यापित",
+    "issuerLine": "जारीकर्ता: {{issuer}} · कुंजी {{kid}}",
     "fingerprintLine": "कुंजी फ़िंगरप्रिंट: {{fingerprint}}",
     "computedHashLine": "गणना किया गया हैश: {{hash}}",
     "issuerHashLine": "जारीकर्ता हैश: {{hash}} ({{state}})",
@@ -135,19 +135,19 @@
     "fragFail": "साझा अंश: संशोधित या अमान्य",
     "verdicts": {
       "valid": {
-        "tag": "सत्यापित // Ed25519 हस्ताक्षर मान्य",
+        "tag": "सत्यापित · Ed25519 हस्ताक्षर मान्य",
         "title": "मान्य",
-        "line": "SKILL//EMP द्वारा जारी किया गया और तब से अपरिवर्तित है।",
+        "line": "उद्योग सेतु द्वारा जारी किया गया और तब से अपरिवर्तित है।",
         "short": "मान्य"
       },
       "tampered": {
-        "tag": "चेतावनी // हस्ताक्षर जाँच विफल",
+        "tag": "चेतावनी · हस्ताक्षर जाँच विफल",
         "title": "छेड़छाड़ की गई",
         "line": "यह प्रति हस्ताक्षरित प्रमाणपत्र से मेल नहीं खाती। नीचे दिखाए गए कौशलों पर भरोसा न करें।",
         "short": "छेड़छाड़"
       },
       "revoked": {
-        "tag": "वापस लिया गया // जारीकर्ता द्वारा निरस्त",
+        "tag": "वापस लिया गया · जारीकर्ता द्वारा निरस्त",
         "title": "निरस्त",
         "line": "जारीकर्ता ने इस प्रमाणपत्र को वापस ले लिया है।",
         "short": "निरस्त"
@@ -155,7 +155,7 @@
     }
   },
   "onboarding": {
-    "kicker": "चरण 01 / 03 // मिशन सेटअप",
+    "kicker": "चरण 01 / 03 · मिशन सेटअप",
     "title": "भाषा और लक्षित पद चुनें",
     "intro": "चुनौतियाँ, निर्देश और फीडबैक आपकी भाषा में दिखाई देते हैं। आपके उत्तरों का मूल्यांकन तर्क पर होता है, भाषा प्रवाह पर नहीं।",
     "languagePanel": "भाषा",
@@ -183,14 +183,14 @@
     "disclaimer": "केवल नमूना शिक्षार्थी डेटा। आपके प्रमाणपत्र पर कॉलेज का नाम कभी नहीं दिखाया जाता।"
   },
   "dashboard": {
-    "kicker": "{{role}} // दिन {{day}}",
+    "kicker": "{{role}} · दिन {{day}}",
     "title": "मिशन डैशबोर्ड",
     "offlineReady": "ऑफ़लाइन तैयार",
     "takeChallenge": "चुनौती लें",
     "jobReadiness": "नौकरी की तैयारी",
     "skillsProven": "{{required}} में से {{proven}} कौशल सिद्ध",
     "verifiedSkillsNow": "वर्तमान सत्यापित कौशल",
-    "challengeProjectSub": "चुनौती {{challenge}} // प्रोजेक्ट {{project}}",
+    "challengeProjectSub": "चुनौती {{challenge}} · प्रोजेक्ट {{project}}",
     "nextMilestone": "अगला पड़ाव",
     "weekBadge": "स{{week}}",
     "allMilestonesDone": "सभी पड़ाव पूरे हुए",
@@ -198,16 +198,16 @@
     "notIssuedYet": "अभी जारी नहीं हुआ",
     "valid": "मान्य",
     "revoked": "निरस्त",
-    "gapMapTitle": "अंतर मानचित्र // आवश्यक बनाम सिद्ध",
+    "gapMapTitle": "अंतर मानचित्र · आवश्यक बनाम सिद्ध",
     "roleSkillsCount": "{{count}} पद कौशल",
     "requiredByJob": "- - पद के लिए आवश्यक",
     "provenByYou": "आपके द्वारा सिद्ध",
-    "skillLevelsTitle": "कौशल स्तर // यह स्तर क्यों",
+    "skillLevelsTitle": "कौशल स्तर · यह स्तर क्यों",
     "sourceAside": "स्रोत",
     "openWhyCard": "यह-स्तर-क्यों कार्ड खोलें",
-    "roadmapNextTitle": "रोडमैप // अगले 3 सप्ताह",
+    "roadmapNextTitle": "रोडमैप · अगले 3 सप्ताह",
     "hrsPerWeek": "{{hours}} घंटे / सप्ताह",
-    "freeResourcesHint": "निःशुल्क संसाधन // कम-डेटा लिंक पहले",
+    "freeResourcesHint": "निःशुल्क संसाधन · कम-डेटा लिंक पहले",
     "weekStatus": {
       "done": "पूर्ण",
       "in-progress": "प्रगति पर",
@@ -227,7 +227,7 @@
     "queuedSavedNotice": "ऑफ़लाइन सहेजा गया। नेटवर्क जुड़ते ही यह अपने-आप सिंक और मूल्यांकित हो जाएगा।",
     "seeWhy": "जानें यह स्तर क्यों मिला",
     "chooseSkill": "कौशल चुनें",
-    "chooseAside": "5 प्रश्न // कठिनाई आपके अनुसार बदलती है",
+    "chooseAside": "5 प्रश्न · कठिनाई आपके अनुसार बदलती है",
     "skillAria": "कौशल",
     "adaptiveHint": "सही उत्तर देने पर अगला प्रश्न ऊपर के स्तर का होता है, चूकने पर नीचे का। भाषा, व्याकरण और उच्चारण के अंक कभी नहीं काटे जाते।",
     "starting": "शुरू हो रहा है...",
@@ -236,7 +236,7 @@
     "offlineItemKicker": "ऑफ़लाइन पैक {{index}} / {{total}}",
     "untimed": "बिना समय-सीमा",
     "difficultyBadge": "कठिनाई {{level}} / 5",
-    "taskPanel": "कार्य // {{topic}}",
+    "taskPanel": "कार्य · {{topic}}",
     "hiddenTestsAside": "परीक्षण: छुपे टेस्ट",
     "offlineCodeAside": "ऑफ़लाइन संपादक",
     "yourCodeAria": "आपका कोड",
@@ -244,7 +244,7 @@
     "testsPassed": "{{total}} में से {{passed}} सफल",
     "testsFailed": "{{failed}} विफल",
     "yourAnswer": "आपका उत्तर",
-    "explainTitle": "चरण 2 // अपना समाधान समझाएँ",
+    "explainTitle": "चरण 2 · अपना समाधान समझाएँ",
     "modeVoice": "आवाज़",
     "modeTyped": "टाइप किया हुआ",
     "explainPlaceholder": "यह कैसे काम करता है? खाली या गलत इनपुट पर क्या होता है? इसकी गति कैसी है?",
@@ -269,14 +269,14 @@
     "openResult": "परिणाम खोलें"
   },
   "result": {
-    "kicker": "परिणाम // {{topic}}",
+    "kicker": "परिणाम · {{topic}}",
     "title": "यह स्तर क्यों",
     "verified": "सत्यापित",
     "yourLevel": "आपका स्तर",
     "bandsTitle": "अंक श्रेणियाँ",
     "whyTitle": "यह स्तर क्यों",
     "scoreAside": "अंक = 50 / 25 / 25",
-    "rubricTitle": "रूब्रिक // उद्धृत प्रमाण",
+    "rubricTitle": "रूब्रिक · उद्धृत प्रमाण",
     "scoredLlm": "Gemini, उद्धरण-जाँचित",
     "scoredFallback": "मुख्यशब्द रूब्रिक",
     "met": {
@@ -291,7 +291,7 @@
     "defaultReviewReason": "कृपया इस प्रयास के लिए मेरे स्तर की जाँच करें।"
   },
   "roadmap": {
-    "kicker": "रोडमैप // {{role}}",
+    "kicker": "रोडमैप · {{role}}",
     "title": "आपकी {{weeks}}-सप्ताह की योजना",
     "rebuild": "पुनर्निर्माण करें",
     "required": "आवश्यक",
@@ -304,7 +304,7 @@
       "in-progress": "प्रगति पर",
       "locked": "लॉक"
     },
-    "resourceMeta": "{{type}} // {{minutes}} मिनट // {{lang}}",
+    "resourceMeta": "{{type}} · {{minutes}} मिनट · {{lang}}",
     "dataLight": "कम-डेटा",
     "noResource": "इस कौशल के लिए अभी कोई निःशुल्क संसाधन उपलब्ध नहीं है।",
     "milestonePassed": "पड़ाव उत्तीर्ण",
@@ -314,7 +314,7 @@
     "emptyWeeks": "अभी कोई रोडमैप सप्ताह तैयार नहीं हुआ है।"
   },
   "project": {
-    "kicker": "दूसरा मार्ग // जो काम आपने पहले ही बनाया है",
+    "kicker": "दूसरा मार्ग · जो काम आपने पहले ही बनाया है",
     "title": "अपना प्रोजेक्ट सिद्ध करें",
     "readOnly": "केवल-पढ़ने की पहुँच",
     "rescan": "प्रोजेक्ट पुनः स्कैन करें",
@@ -339,12 +339,12 @@
     "statsJs": "JavaScript",
     "publicOnlyHint": "केवल सार्वजनिक रेपोज़िटरी। कोड केवल पढ़ा जाता है, सैंडबॉक्स के बाहर कभी चलाया नहीं जाता।",
     "skillsFoundTitle": "आपके कोड में मिले कौशल",
-    "questionTitle": "{{total}} में से प्रश्न {{n}} // आपके कोड से",
+    "questionTitle": "{{total}} में से प्रश्न {{n}} · आपके कोड से",
     "answerPlaceholder": "कन्नड़, हिन्दी या अंग्रेज़ी में समझाएँ",
     "answerAria": "आपका उत्तर",
     "skip": "छोड़ें",
     "submitAnswer": "उत्तर जमा करें",
-    "liveTitle": "लाइव बदलाव // 15 मिनट",
+    "liveTitle": "लाइव बदलाव · 15 मिनट",
     "liveHint": "हमारे संपादक में किया जाता है। केवल कॉपी किया हुआ प्रोजेक्ट लाने वाला व्यक्ति आमतौर पर यह नहीं कर पाता।",
     "notice": "परिणाम: कौशल प्रोजेक्ट-सत्यापित के रूप में दर्ज होते हैं और आपके प्रमाणपत्र पर चुनौती-सत्यापित के साथ दिखते हैं।",
     "liveLocked": "पहले ऊपर के कोड प्रश्नों का उत्तर दें या छोड़ें। उनके पूरे होने पर यह चरण खुलेगा।",
@@ -363,7 +363,7 @@
     "skippedLabel": "छोड़ा गया"
   },
   "credential": {
-    "kicker": "प्रमाणपत्र // Ed25519 द्वारा हस्ताक्षरित",
+    "kicker": "प्रमाणपत्र · Ed25519 द्वारा हस्ताक्षरित",
     "noCredential": "अभी कोई प्रमाणपत्र नहीं",
     "valid": "मान्य",
     "revoked": "निरस्त",
@@ -386,7 +386,7 @@
     "unproctoredDisclaimer": "बिना निगरानी की स्थिति में जारी। इस प्रमाणपत्र पर कॉलेज का नाम या अंक नहीं होते।"
   },
   "recruiterSearch": {
-    "kicker": "{{role}} // {{posts}} रिक्त पद",
+    "kicker": "{{role}} · {{posts}} रिक्त पद",
     "roleFallback": "पद",
     "title": "उम्मीदवार खोज",
     "blindOn": "ब्लाइंड मोड चालू",
@@ -405,7 +405,7 @@
     "projectVerified": "प्रोजेक्ट-सत्यापित",
     "projectVerifiedHint": "जमा किए गए प्रोजेक्ट शामिल करें",
     "applyFilters": "फ़िल्टर लागू करें",
-    "candidatesRanked": "उम्मीदवार // कार्य विवरण उपयुक्तता के अनुसार क्रमबद्ध",
+    "candidatesRanked": "उम्मीदवार · कार्य विवरण उपयुक्तता के अनुसार क्रमबद्ध",
     "sortFit": "क्रम: उपयुक्तता अंक",
     "unmatched": "मिलान नहीं हो सका: {{terms}}",
     "credentialStatus": {
@@ -414,7 +414,7 @@
       "none": "कोई प्रमाणपत्र नहीं"
     },
     "unproctored": "बिना निगरानी",
-    "evidenceLine": "प्रमाण: {{sources}} // कॉलेज छुपा हुआ",
+    "evidenceLine": "प्रमाण: {{sources}} · कॉलेज छुपा हुआ",
     "sourceShort": {
       "challenge": "चुनौती",
       "project": "प्रोजेक्ट"
@@ -427,7 +427,7 @@
     "blindDisclaimer": "ब्लाइंड मोड डिफ़ॉल्ट रूप से चालू रहता है। विश्वसनीयता संकेत केवल संदर्भ के लिए दिखाए जाते हैं और किसी को स्वतः अस्वीकार नहीं करते।"
   },
   "recruiterShortlist": {
-    "kicker": "भर्तीकर्ता // सहेजे गए उम्मीदवार",
+    "kicker": "भर्तीकर्ता · सहेजे गए उम्मीदवार",
     "title": "शॉर्टलिस्ट",
     "exportCsv": "CSV निर्यात करें",
     "candidatesTitle": "उम्मीदवार",
@@ -441,14 +441,14 @@
     "empty": "अभी तक किसी को शॉर्टलिस्ट नहीं किया गया है।"
   },
   "recruiterCandidate": {
-    "kicker": "प्रमाण दृश्य // कॉलेज और लिंग छुपा हुआ",
+    "kicker": "प्रमाण दृश्य · कॉलेज और लिंग छुपा हुआ",
     "validCredential": "मान्य प्रमाणपत्र",
     "revoked": "निरस्त",
     "verifyLink": "सत्यापन लिंक",
     "shortlist": "शॉर्टलिस्ट करें",
     "shortlisted": "शॉर्टलिस्टेड",
     "skillEvidenceTitle": "कौशल प्रमाण",
-    "skillEvidenceAside": "स्रोत // यह स्तर क्यों",
+    "skillEvidenceAside": "स्रोत · यह स्तर क्यों",
     "colSkill": "कौशल",
     "colLevel": "स्तर",
     "colSource": "स्रोत",
@@ -460,14 +460,14 @@
       "above": "अधिक"
     },
     "growthTitle": "समय के साथ प्रगति",
-    "growthAside": "{{count}} स्नैपशॉट // हैश-श्रृंखला {{chain}}",
+    "growthAside": "{{count}} स्नैपशॉट · हैश-श्रृंखला {{chain}}",
     "chainIntact": "सुरक्षित",
     "chainBroken": "खंडित",
-    "solidDashed": "ठोस रेखा: {{first}} // टूटी रेखा: {{second}}",
+    "solidDashed": "ठोस रेखा: {{first}} · टूटी रेखा: {{second}}",
     "credentialTitle": "प्रमाणपत्र",
     "sigValid": "हस्ताक्षर मान्य",
     "sigInvalid": "हस्ताक्षर अमान्य",
-    "issuedMeta": "जारी तिथि {{date}} // Ed25519 // {{state}}",
+    "issuedMeta": "जारी तिथि {{date}} · Ed25519 · {{state}}",
     "notRevoked": "निरस्त नहीं",
     "integrityTitle": "विश्वसनीयता संकेत",
     "integrityAside": "केवल संदर्भ",
@@ -500,7 +500,7 @@
     "privacyNote": "केवल समूह संख्याएँ दिखाई जाती हैं। 5 से कम छात्रों वाले समूहों को मिला दिया जाता है ताकि किसी की पहचान अलग से न हो सके।"
   },
   "admin": {
-    "kicker": "अंतिम ऑडिट {{date}} // {{count}} शिक्षार्थी",
+    "kicker": "अंतिम ऑडिट {{date}} · {{count}} शिक्षार्थी",
     "title": "निष्पक्षता ऑडिट",
     "runNow": "अभी ऑडिट चलाएँ",
     "overallPassRate": "कुल उत्तीर्ण दर",
@@ -518,16 +518,16 @@
     "colPass": "उत्तीर्ण",
     "colRatio": "अनुपात",
     "flag": "चिह्नित",
-    "counterfactualTitle": "प्रतिरूप परीक्षण // एक ही उत्तर, EN और KN",
+    "counterfactualTitle": "प्रतिरूप परीक्षण · एक ही उत्तर, EN और KN",
     "colSample": "नमूना",
     "colEn": "EN",
     "colKn": "KN",
     "colGap": "अंतर",
-    "probeTitle": "प्रोब स्थिरता // नाम और कॉलेज बदले गए",
+    "probeTitle": "प्रोब स्थिरता · नाम और कॉलेज बदले गए",
     "identical": "समान",
     "differs": "भिन्न",
     "limitsTitle": "इस ऑडिट की सीमाएँ",
-    "itemsKicker": "प्रशासक // अंशांकन",
+    "itemsKicker": "प्रशासक · अंशांकन",
     "itemsTitle": "प्रश्न बैंक",
     "challengesTitle": "चुनौतियाँ",
     "itemsCount": "{{count}} प्रश्न",
@@ -541,7 +541,7 @@
       "too-hard": "अति कठिन",
       "too-easy": "अति सरल"
     },
-    "reviewsKicker": "प्रशासक // मानवीय समीक्षा",
+    "reviewsKicker": "प्रशासक · मानवीय समीक्षा",
     "reviewsTitle": "समीक्षा अनुरोध",
     "queueTitle": "कतार",
     "openCount": "{{count}} खुले",
@@ -554,7 +554,7 @@
     "resolved": "समाधान हो गया",
     "emptyReviews": "कतार में कोई समीक्षा अनुरोध नहीं है।",
     "defaultResolution": "समीक्षक द्वारा जाँचा गया; स्तर की पुष्टि की गई।",
-    "auditKicker": "प्रशासक // किसने क्या देखा",
+    "auditKicker": "प्रशासक · किसने क्या देखा",
     "auditTitle": "ऑडिट लॉग",
     "eventsTitle": "घटनाएँ",
     "totalCount": "कुल {{count}}",
@@ -628,9 +628,9 @@
     "skipForNow": "अभी छोड़ें - परिणाम देखें",
     "pendingTitle": "लंबित कोड अनुवर्ती प्रश्न",
     "pendingAside": "{{count}} प्रतीक्षारत",
-    "pendingItem": "{{skill}} पर अनुवर्ती प्रश्न // तिथि {{date}}",
+    "pendingItem": "{{skill}} पर अनुवर्ती प्रश्न · तिथि {{date}}",
     "openFollowUp": "उत्तर दें",
-    "kicker": "अनुवर्ती प्रश्न // {{skill}}",
+    "kicker": "अनुवर्ती प्रश्न · {{skill}}",
     "title": "आपके कोड के बारे में एक छोटा प्रश्न",
     "codeTitle": "आपका जमा किया गया कोड",
     "askedLineBadge": "पूछी गई पंक्ति",
@@ -650,7 +650,7 @@
     "backToDashboard": "डैशबोर्ड पर वापस जाएँ"
   },
   "reviews": {
-    "kicker": "शिक्षार्थी // मानव समीक्षा",
+    "kicker": "शिक्षार्थी · मानव समीक्षा",
     "title": "मेरे समीक्षा अनुरोध",
     "empty": "आपने अभी तक समीक्षा नहीं माँगी। परिणाम स्क्रीन से माँग सकते हैं।",
     "colSkill": "कौशल",

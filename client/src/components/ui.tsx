@@ -127,3 +127,8 @@ export function BackButton({ fallback = '/' }: { fallback?: string }) {
     </button>
   );
 }
+
+/** Udyog Setu logo mark (bridge, handshake and shield). Decorative: the name is shown beside it. */
+export function BrandMark({ className = 'brand-mark' }: { className?: string }) {
+  return <img className={className} src="/logo-small.png" alt="" width={32} height={32} />;
+}

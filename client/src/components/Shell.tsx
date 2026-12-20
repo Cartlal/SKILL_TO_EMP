@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import type { UserRole } from 'shared';
 import { patch } from '../lib/api';
-import { BackButton } from './ui';
+import { BackButton, BrandMark } from './ui';
 import { useAuth, type Lang } from '../lib/auth';
 import { useOfflineQueue } from '../lib/useOfflineQueue';
 
@@ -90,7 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="shell">
       <aside className="side">
-        <div className="side-brand">{tr('common.brand')}</div>
+        <div className="side-brand"><BrandMark />{tr('common.brand')}</div>
         <div className="side-role">
           <span className="mono muted">{tr('shell.console')}</span>
           <b>{tr(`shell.roles.${user.role}`)}</b>

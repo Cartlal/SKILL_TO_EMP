@@ -50,7 +50,7 @@ function CredentialQr({ shareUrl, serverQrUrl }: { shareUrl: string; serverQrUrl
       errorCorrectionLevel: 'M',
       margin: 1,
       width: 200,
-      color: { dark: '#0a0a0a', light: '#ffffff' }
+      color: { dark: '#14213D', light: '#ffffff' }
     }).then((dataUrl) => {
       if (active) setClientQr(dataUrl);
     });

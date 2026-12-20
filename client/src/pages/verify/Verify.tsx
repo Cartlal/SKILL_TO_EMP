@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LangSwitch } from '../../components/Shell';
-import { BackButton, ErrorBox, LevelBadge, Loading, PageHead, Panel, pickLang, shortDate, SourceLabel } from '../../components/ui';
+import { BackButton, BrandMark, ErrorBox, LevelBadge, Loading, PageHead, Panel, pickLang, shortDate, SourceLabel } from '../../components/ui';
 import { useApi } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import {
@@ -23,7 +23,7 @@ function Lookup() {
   return (
     <div className="page" style={{ maxWidth: 560, margin: '0 auto' }}>
       <div className="between" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
-        <div className="row"><BackButton fallback="/login" /><span className="display h2">{tr('common.brand')}</span></div>
+        <div className="row"><BackButton fallback="/login" /><span className="row" style={{ gap: 8 }}><BrandMark /><span className="display h2">{tr('common.brand')}</span></span></div>
         <div className="row">
           <LangSwitch />
           <Link className="mono" to="/login">{tr('verify.signIn')}</Link>
@@ -79,7 +79,7 @@ export default function Verify() {
   return (
     <div className="page" style={{ maxWidth: 960, margin: '0 auto' }}>
       <div className="between" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
-        <div className="row"><BackButton fallback="/verify" /><span className="display h2">{tr('common.brand')}</span></div>
+        <div className="row"><BackButton fallback="/verify" /><span className="row" style={{ gap: 8 }}><BrandMark /><span className="display h2">{tr('common.brand')}</span></span></div>
         <div className="row">
           <LangSwitch />
           <Link className="mono" to="/verify">{tr('verify.checkAnother')}</Link>
@@ -107,20 +107,18 @@ function VerifyCard({
 }) {
   const { t: tr } = useTranslation();
   const v = check.verdict;
-  const borderStyle = v === 'revoked' ? 'dashed' : 'solid';
-  const borderWidth = v === 'valid' ? 1 : v === 'revoked' ? 2 : 3;
 
   return (
     <div className="stack">
       <section
-        className={`panel ${v === 'valid' ? 'inverse' : ''}`.trim()}
-        style={{ padding: 24, borderStyle, borderWidth }}
+        className={`panel verdict verdict-${v}`}
+        style={{ padding: 24 }}
         role="status"
         aria-live="polite"
       >
         <div className="between" style={{ flexWrap: 'wrap' }}>
           <span className="mono">{tr('verify.credentialChecked', { id: d.id, date: shortDate(d.checkedAt) })}</span>
-          <span className={`badge ${v === 'tampered' ? 'fill' : ''}`.trim()}>{tr(`verify.verdicts.${v}.tag`)}</span>
+          <span className={`badge ${v === 'valid' ? 'ok' : v === 'revoked' ? 'warn' : 'bad'}`}>{tr(`verify.verdicts.${v}.tag`)}</span>
         </div>
         <h1 className="display verify-verdict-title">{tr(`verify.verdicts.${v}.title`)}</h1>
         <div>{tr(`verify.verdicts.${v}.line`)}</div>

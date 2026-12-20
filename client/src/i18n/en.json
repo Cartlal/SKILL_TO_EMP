@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "SKILL//EMP",
+    "brand": "Udyog Setu",
     "loading": "Loading",
     "tryAgain": "Try again",
     "checkingSession": "Checking session",
@@ -42,7 +42,7 @@
     "console": "Console",
     "signedIn": "Signed in",
     "signOut": "Sign out",
-    "topbarTitle": "SKILL//EMP // Verified readiness system",
+    "topbarTitle": "Udyog Setu - Verified readiness system",
     "sampleData": "Sample data only",
     "roles": {
       "learner": "Learner view",
@@ -77,14 +77,14 @@
     "weekShort": "Wk {{week}}"
   },
   "login": {
-    "heroKicker": "Verified skills // Real jobs",
-    "heroTitle": "Prove what you can do.",
+    "heroKicker": "Verified skills, real jobs",
+    "heroTitle": "Prove your skill. Cross the bridge to work.",
     "heroBody": "Adaptive challenges in English, Kannada and Hindi. A signed credential that opens without login. A weekly plan to the job you want.",
     "statLanguages": "Languages",
     "statVerifyValue": "10 s",
     "statVerifyLabel": "To verify",
     "statColleges": "College names shown",
-    "accessKicker": "Access // Step 01",
+    "accessKicker": "Access · Step 01",
     "title": "Sign in",
     "tabs": {
       "learner": "Learner",
@@ -107,25 +107,25 @@
   "verify": {
     "signIn": "Sign in",
     "checkAnother": "Check another",
-    "lookupKicker": "Public // No login",
+    "lookupKicker": "Public · No login",
     "lookupTitle": "Verify a credential",
     "credentialId": "Credential ID",
     "credentialIdAria": "Credential ID",
     "check": "Check",
     "lookupHint": "Enter a credential ID such as cred_8f2a91 or scan a holder QR code.",
     "verifying": "Verifying signature",
-    "credentialChecked": "Credential {{id}} // checked {{date}}",
+    "credentialChecked": "Credential {{id}} · checked {{date}}",
     "revokedLine": "Revoked {{date}}",
     "holderTitle": "Holder",
     "holderAside": "Pseudonym only",
-    "issuedLine": "Issued {{date}} // {{conditions}}",
+    "issuedLine": "Issued {{date}} · {{conditions}}",
     "conditions": {
       "unproctored": "unproctored"
     },
     "provenSkillsTitle": "Proven skills",
     "proofTitle": "Proof",
-    "proofAside": "Ed25519 // Browser verified",
-    "issuerLine": "Issuer: {{issuer}} // key {{kid}}",
+    "proofAside": "Ed25519 · Browser verified",
+    "issuerLine": "Issuer: {{issuer}} · key {{kid}}",
     "fingerprintLine": "Key fingerprint: {{fingerprint}}",
     "computedHashLine": "Computed hash: {{hash}}",
     "issuerHashLine": "Issuer hash: {{hash}} ({{state}})",
@@ -137,19 +137,19 @@
     "fragFail": "Share fragment: modified or invalid",
     "verdicts": {
       "valid": {
-        "tag": "Verified // Ed25519 signature valid",
+        "tag": "Verified · Ed25519 signature valid",
         "title": "Valid",
-        "line": "Issued by SKILL//EMP and not changed since.",
+        "line": "Issued by Udyog Setu and not changed since.",
         "short": "valid"
       },
       "tampered": {
-        "tag": "Alert // Signature check failed",
+        "tag": "Alert · Signature check failed",
         "title": "Tampered",
         "line": "This copy does not match the signed credential. Do not trust the skills shown below.",
         "short": "tampered"
       },
       "revoked": {
-        "tag": "Withdrawn // Issuer revoked credential",
+        "tag": "Withdrawn · Issuer revoked credential",
         "title": "Revoked",
         "line": "The issuer withdrew this credential.",
         "short": "revoked"
@@ -157,7 +157,7 @@
     }
   },
   "onboarding": {
-    "kicker": "Step 01 / 03 // Mission setup",
+    "kicker": "Step 01 / 03 · Mission setup",
     "title": "Choose language and target role",
     "intro": "Challenges, prompts and feedback appear in your language. Your answers are graded on logic, not fluency.",
     "languagePanel": "Language",
@@ -185,14 +185,14 @@
     "disclaimer": "Sample learner data only. No college name is ever shown on your credential."
   },
   "dashboard": {
-    "kicker": "{{role}} // Day {{day}}",
+    "kicker": "{{role}} · Day {{day}}",
     "title": "Mission dashboard",
     "offlineReady": "Offline ready",
     "takeChallenge": "Take a challenge",
     "jobReadiness": "Job readiness",
     "skillsProven": "{{proven}} of {{required}} skills proven",
     "verifiedSkillsNow": "Verified skills now",
-    "challengeProjectSub": "Challenge {{challenge}} // Project {{project}}",
+    "challengeProjectSub": "Challenge {{challenge}} · Project {{project}}",
     "nextMilestone": "Next milestone",
     "weekBadge": "W{{week}}",
     "allMilestonesDone": "All milestones done",
@@ -200,16 +200,16 @@
     "notIssuedYet": "Not issued yet",
     "valid": "Valid",
     "revoked": "Revoked",
-    "gapMapTitle": "Gap map // required vs proven",
+    "gapMapTitle": "Gap map · required vs proven",
     "roleSkillsCount": "{{count}} role skills",
     "requiredByJob": "- - Required by job",
     "provenByYou": "Proven by you",
-    "skillLevelsTitle": "Skill levels // why this level",
+    "skillLevelsTitle": "Skill levels · why this level",
     "sourceAside": "Source",
     "openWhyCard": "Open why-this-level card",
-    "roadmapNextTitle": "Roadmap // next 3 weeks",
+    "roadmapNextTitle": "Roadmap · next 3 weeks",
     "hrsPerWeek": "{{hours}} hrs / week",
-    "freeResourcesHint": "Free resources // low-data links first",
+    "freeResourcesHint": "Free resources · low-data links first",
     "weekStatus": {
       "done": "Done",
       "in-progress": "In progress",
@@ -229,7 +229,7 @@
     "queuedSavedNotice": "Saved offline. It will sync and grade automatically when you reconnect.",
     "seeWhy": "See why this level",
     "chooseSkill": "Choose a skill",
-    "chooseAside": "5 items // difficulty adapts to you",
+    "chooseAside": "5 items · difficulty adapts to you",
     "skillAria": "Skill",
     "adaptiveHint": "A pass moves the next item up a level, a miss moves it down. Language, grammar and accent are never scored.",
     "starting": "Starting...",
@@ -238,7 +238,7 @@
     "offlineItemKicker": "Offline pack {{index}} / {{total}}",
     "untimed": "Untimed",
     "difficultyBadge": "Difficulty {{level}} / 5",
-    "taskPanel": "Task // {{topic}}",
+    "taskPanel": "Task · {{topic}}",
     "hiddenTestsAside": "Run: hidden tests",
     "offlineCodeAside": "Offline editor",
     "yourCodeAria": "Your code",
@@ -246,7 +246,7 @@
     "testsPassed": "{{passed}} / {{total}} passed",
     "testsFailed": "{{failed}} failed",
     "yourAnswer": "Your answer",
-    "explainTitle": "Step 2 // Explain your solution",
+    "explainTitle": "Step 2 · Explain your solution",
     "modeVoice": "Voice",
     "modeTyped": "Typed",
     "explainPlaceholder": "How does it work? What happens with an empty or failing input? How fast is it?",
@@ -271,14 +271,14 @@
     "openResult": "Open result"
   },
   "result": {
-    "kicker": "Result // {{topic}}",
+    "kicker": "Result · {{topic}}",
     "title": "Why this level",
     "verified": "Verified",
     "yourLevel": "Your level",
     "bandsTitle": "Bands",
     "whyTitle": "Why this level",
     "scoreAside": "Score = 50 / 25 / 25",
-    "rubricTitle": "Rubric // quoted evidence",
+    "rubricTitle": "Rubric · quoted evidence",
     "scoredLlm": "Gemini, quote-checked",
     "scoredFallback": "Keyword rubric",
     "met": {
@@ -293,7 +293,7 @@
     "defaultReviewReason": "Please check my level for this attempt."
   },
   "roadmap": {
-    "kicker": "Roadmap // {{role}}",
+    "kicker": "Roadmap · {{role}}",
     "title": "Your {{weeks}}-week plan",
     "rebuild": "Rebuild",
     "required": "Required",
@@ -306,7 +306,7 @@
       "in-progress": "In progress",
       "locked": "Locked"
     },
-    "resourceMeta": "{{type}} // {{minutes}} min // {{lang}}",
+    "resourceMeta": "{{type}} · {{minutes}} min · {{lang}}",
     "dataLight": "Data-light",
     "noResource": "No free resource in the kit for this skill yet.",
     "milestonePassed": "Milestone passed",
@@ -316,7 +316,7 @@
     "emptyWeeks": "No roadmap weeks generated yet."
   },
   "project": {
-    "kicker": "Second route in // Work you already built",
+    "kicker": "Second route in · Work you already built",
     "title": "Prove your project",
     "readOnly": "Read-only access",
     "rescan": "Re-scan project",
@@ -341,12 +341,12 @@
     "statsJs": "JavaScript",
     "publicOnlyHint": "Public repositories only. Code is read, never run outside the sandbox.",
     "skillsFoundTitle": "Skills found in your code",
-    "questionTitle": "Question {{n}} of {{total}} // from your code",
+    "questionTitle": "Question {{n}} of {{total}} · from your code",
     "answerPlaceholder": "Explain in Kannada, Hindi or English",
     "answerAria": "Your answer",
     "skip": "Skip",
     "submitAnswer": "Submit answer",
-    "liveTitle": "Live change // 15 minutes",
+    "liveTitle": "Live change · 15 minutes",
     "liveHint": "Done in our editor. Someone who only copied a project usually cannot do this.",
     "notice": "Result: skills are credited as project-verified and shown next to challenge-verified on your credential, so a recruiter sees where each piece of evidence came from.",
     "liveLocked": "Answer or skip the code questions above first. This step opens when they are done.",
@@ -365,7 +365,7 @@
     "skippedLabel": "Skipped"
   },
   "credential": {
-    "kicker": "Credential // Signed with Ed25519",
+    "kicker": "Credential · Signed with Ed25519",
     "noCredential": "No credential yet",
     "valid": "Valid",
     "revoked": "Revoked",
@@ -388,7 +388,7 @@
     "unproctoredDisclaimer": "Issued under unproctored conditions. No college name or marks appear on this credential."
   },
   "recruiterSearch": {
-    "kicker": "{{role}} // {{posts}} open posts",
+    "kicker": "{{role}} · {{posts}} open posts",
     "roleFallback": "Role",
     "title": "Candidate search",
     "blindOn": "Blind mode on",
@@ -407,7 +407,7 @@
     "projectVerified": "Project-verified",
     "projectVerifiedHint": "Include submitted projects",
     "applyFilters": "Apply filters",
-    "candidatesRanked": "candidates // ranked by fit to job description",
+    "candidatesRanked": "candidates · ranked by fit to job description",
     "sortFit": "Sort: Fit score",
     "unmatched": "Could not match: {{terms}}",
     "credentialStatus": {
@@ -416,7 +416,7 @@
       "none": "No credential"
     },
     "unproctored": "Unproctored",
-    "evidenceLine": "Evidence: {{sources}} // college hidden",
+    "evidenceLine": "Evidence: {{sources}} · college hidden",
     "sourceShort": {
       "challenge": "challenge",
       "project": "project"
@@ -429,7 +429,7 @@
     "blindDisclaimer": "Blind mode is on by default. Integrity signals are shown as context and never reject anyone automatically."
   },
   "recruiterShortlist": {
-    "kicker": "Recruiter // Saved candidates",
+    "kicker": "Recruiter · Saved candidates",
     "title": "Shortlist",
     "exportCsv": "Export CSV",
     "candidatesTitle": "Candidates",
@@ -443,14 +443,14 @@
     "empty": "No one shortlisted yet."
   },
   "recruiterCandidate": {
-    "kicker": "Evidence view // College and gender hidden",
+    "kicker": "Evidence view · College and gender hidden",
     "validCredential": "Valid credential",
     "revoked": "Revoked",
     "verifyLink": "Verify link",
     "shortlist": "Shortlist",
     "shortlisted": "Shortlisted",
     "skillEvidenceTitle": "Skill evidence",
-    "skillEvidenceAside": "Source // Why this level",
+    "skillEvidenceAside": "Source · Why this level",
     "colSkill": "Skill",
     "colLevel": "Level",
     "colSource": "Source",
@@ -462,14 +462,14 @@
       "above": "Above"
     },
     "growthTitle": "Growth over time",
-    "growthAside": "{{count}} snapshots // hash-chain {{chain}}",
+    "growthAside": "{{count}} snapshots · hash-chain {{chain}}",
     "chainIntact": "intact",
     "chainBroken": "broken",
-    "solidDashed": "Solid: {{first}} // Dashed: {{second}}",
+    "solidDashed": "Solid: {{first}} · Dashed: {{second}}",
     "credentialTitle": "Credential",
     "sigValid": "Signature valid",
     "sigInvalid": "Signature invalid",
-    "issuedMeta": "Issued {{date}} // Ed25519 // {{state}}",
+    "issuedMeta": "Issued {{date}} · Ed25519 · {{state}}",
     "notRevoked": "Not revoked",
     "integrityTitle": "Integrity signals",
     "integrityAside": "Context only",
@@ -502,7 +502,7 @@
     "privacyNote": "Only group numbers are shown. Groups under 5 students are merged so no one can be singled out."
   },
   "admin": {
-    "kicker": "Last run {{date}} // {{count}} learners",
+    "kicker": "Last run {{date}} · {{count}} learners",
     "title": "Fairness audit",
     "runNow": "Run audit now",
     "overallPassRate": "Overall pass rate",
@@ -520,16 +520,16 @@
     "colPass": "Pass",
     "colRatio": "Ratio",
     "flag": "Flag",
-    "counterfactualTitle": "Counterfactual // same answer, EN and KN",
+    "counterfactualTitle": "Counterfactual · same answer, EN and KN",
     "colSample": "Sample",
     "colEn": "EN",
     "colKn": "KN",
     "colGap": "Gap",
-    "probeTitle": "Probe invariance // names and colleges swapped",
+    "probeTitle": "Probe invariance · names and colleges swapped",
     "identical": "Identical",
     "differs": "Differs",
     "limitsTitle": "Limits of this audit",
-    "itemsKicker": "Admin // Calibration",
+    "itemsKicker": "Admin · Calibration",
     "itemsTitle": "Item bank",
     "challengesTitle": "Challenges",
     "itemsCount": "{{count}} items",
@@ -543,7 +543,7 @@
       "too-hard": "Too hard",
       "too-easy": "Too easy"
     },
-    "reviewsKicker": "Admin // Human review",
+    "reviewsKicker": "Admin · Human review",
     "reviewsTitle": "Review requests",
     "queueTitle": "Queue",
     "openCount": "{{count}} open",
@@ -556,7 +556,7 @@
     "resolved": "Resolved",
     "emptyReviews": "No review requests in the queue.",
     "defaultResolution": "Checked by a reviewer; level confirmed.",
-    "auditKicker": "Admin // Who saw what",
+    "auditKicker": "Admin · Who saw what",
     "auditTitle": "Audit log",
     "eventsTitle": "Events",
     "totalCount": "{{count}} total",
@@ -630,9 +630,9 @@
     "skipForNow": "Skip for now - view result",
     "pendingTitle": "Pending code follow-ups",
     "pendingAside": "{{count}} waiting",
-    "pendingItem": "Follow-up on {{skill}} // saved {{date}}",
+    "pendingItem": "Follow-up on {{skill}} · saved {{date}}",
     "openFollowUp": "Answer question",
-    "kicker": "Follow-up // {{skill}}",
+    "kicker": "Follow-up · {{skill}}",
     "title": "One quick question about your code",
     "codeTitle": "Your submitted code",
     "askedLineBadge": "Asked line",
@@ -652,7 +652,7 @@
     "backToDashboard": "Back to dashboard"
   },
   "reviews": {
-    "kicker": "Learner // Human review",
+    "kicker": "Learner · Human review",
     "title": "My review requests",
     "empty": "You have not asked for a review yet. You can ask from a result screen.",
     "colSkill": "Skill",

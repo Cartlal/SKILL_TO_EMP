@@ -156,7 +156,7 @@ export function createCredentialService(deps: CredentialDeps) {
     const chunks: Buffer[] = [];
     doc.on('data', (b: Buffer) => chunks.push(b));
     const done = new Promise<Buffer>((resolve) => doc.on('end', () => resolve(Buffer.concat(chunks))));
-    doc.font('Helvetica-Bold').fontSize(22).text('SKILL//EMP');
+    doc.font('Helvetica-Bold').fontSize(22).text('UDYOG SETU');
     doc.font('Helvetica').fontSize(9).text(`VERIFIED SKILL CREDENTIAL  //  ${c._id.toUpperCase()}  //  ${c.status.toUpperCase()}`);
     doc.moveDown().font('Helvetica-Bold').fontSize(18).text(p.holder.pseudonym);
     doc.font('Helvetica').fontSize(11).text(`${p.role.title}  //  issued ${p.issuedAt.slice(0, 10)}  //  unproctored`);

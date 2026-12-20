@@ -8,32 +8,32 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['icon-192.svg', 'icon-512.svg'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo.png', 'logo-mark.png', 'logo-small.png'],
       manifest: {
-        name: 'Skill//Emp - Verified Readiness',
-        short_name: 'Skill//Emp',
-        description: 'Adaptive skill challenges, signed Ed25519 credentials, roadmaps and blind recruiter search.',
-        theme_color: '#0a0a0a',
-        background_color: '#efefeb',
+        name: 'Udyog Setu - Prove your skill',
+        short_name: 'Udyog Setu',
+        description: 'Prove your skill. Cross the bridge to work. Adaptive skill challenges, signed Ed25519 credentials, roadmaps and blind recruiter search.',
+        theme_color: '#0F1F4D',
+        background_color: '#F7F6F2',
         display: 'standalone',
         start_url: '/',
         icons: [
           {
-            src: '/icon-192.svg',
+            src: '/icon-192.png',
             sizes: '192x192',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any'
           },
           {
-            src: '/icon-512.svg',
+            src: '/icon-512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any maskable'
           }
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,ico}'],
+        globPatterns: ['**/*.{js,css,html,svg,ico,png}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//]
       }
