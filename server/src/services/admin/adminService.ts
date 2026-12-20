@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { HttpError, notFound } from '../../lib/http.js';
+import { HttpError, notFound, firstLine } from '../../lib/http.js';
 import type { Attempt } from '../../models/Attempt.js';
 import type { Challenge } from '../../models/Challenge.js';
 import type { EvalAnswer, ProbeRow } from '../../models/KitReference.js';
@@ -142,7 +142,7 @@ export function createAdminService(deps: AdminDeps) {
         const s = stats.get(c._id);
         const passRate = s && s.n ? Math.round((100 * s.p) / s.n) : 0;
         const enough = (s?.n ?? 0) >= 10;
-        const title = c.title?.en ?? (c.prompt?.en ?? c._id).slice(0, 60);
+        const title = c.title?.en ?? firstLine(c.prompt?.en ?? c._id);
         const skillId = c.skillIds[0] ?? '';
         return {
           challengeId: c._id, title, skillId, skillName: names.get(skillId) ?? { en: skillId }, difficulty: c.difficulty, attempts: s?.n ?? 0, passRate,

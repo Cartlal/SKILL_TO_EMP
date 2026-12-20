@@ -256,3 +256,8 @@ pre.codeblock { background: var(--code-bg); border: 1px solid var(--line); borde
   .shell { display: block; padding-left: 240px; }
   .side { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; height: 100vh; height: 100dvh; z-index: 20; }
 }
+
+/* Language switch: equal-width segments that fill the control, so no empty space is left at the end. */
+.seg { flex-wrap: nowrap; }
+.seg button { flex: 1 1 0; text-align: center; white-space: nowrap; }
+.side-foot .seg { display: flex; width: 100%; }

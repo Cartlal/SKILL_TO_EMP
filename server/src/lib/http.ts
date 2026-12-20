@@ -34,3 +34,10 @@ export function asyncHandler(
     fn(req, res, next).catch(next);
   };
 }
+
+/** A short heading from a prompt: its first line, cut at a word break so a code line is never chopped mid-expression. */
+export function firstLine(text: string, max = 70): string {
+  const line = text.split(/\r?\n/)[0]!.trim();
+  if (line.length <= max) return line;
+  return `${line.slice(0, line.lastIndexOf(' ', max) > 20 ? line.lastIndexOf(' ', max) : max).trimEnd()}...`;
+}

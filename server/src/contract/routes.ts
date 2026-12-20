@@ -62,6 +62,7 @@ export const ROUTES: RouteSpec[] = [
   live({ method: 'post', path: '/reviews', access: L, screen: 'M3', summary: 'Ask for a human review of a level', body: S.reviewRequestBodySchema, response: S.reviewRequestSchema, stub: () => F.reviewRequest, stubStatus: 201 }),
 
   // 4.3 Assessment
+  live({ method: 'get', path: '/assessments/skills', access: L, screen: 'M2', summary: 'Skills that have challenges to take', response: S.availableSkillsSchema, stub: () => ({ skillIds: [] }) }),
   live({ method: 'post', path: '/assessments', access: L, screen: 'M2', summary: 'Start an adaptive run for a skill; returns item 1', body: S.startAssessmentBodySchema, response: S.startAssessmentSchema, stub: () => F.startAssessment, stubStatus: 201 }),
   live({ method: 'get', path: '/assessments/:id/next', access: L, screen: 'M2', summary: 'Next item from the adaptive engine', params: S.idParamsSchema, response: S.nextItemSchema, stub: () => F.nextItem }),
   live({ method: 'post', path: '/attempts/:id/run', access: L, screen: 'M2', summary: 'Practice run: test counts only', params: S.idParamsSchema, body: S.runBodySchema, response: S.runResultSchema, stub: () => F.runResult }),

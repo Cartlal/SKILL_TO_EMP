@@ -1673,6 +1673,32 @@
                             "saved"
                           ],
                           "additionalProperties": false
+                        },
+                        "practice": {
+                          "type": "object",
+                          "properties": {
+                            "answered": {
+                              "type": "integer"
+                            },
+                            "correct": {
+                              "type": "integer"
+                            },
+                            "today": {
+                              "type": "integer"
+                            },
+                            "accuracy": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "answered",
+                            "correct",
+                            "today",
+                            "accuracy"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1685,7 +1711,8 @@
                         "skills",
                         "roadmapNext",
                         "growth",
-                        "offlinePack"
+                        "offlinePack",
+                        "practice"
                       ],
                       "additionalProperties": false
                     }
@@ -2098,6 +2125,63 @@
                         "skillId",
                         "status",
                         "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/assessments/skills": {
+      "get": {
+        "summary": "Skills that have challenges to take",
+        "description": "Screen: M2. Access: learner. Status: live.",
+        "tags": [
+          "assessments"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "skillIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "skillIds"
                       ],
                       "additionalProperties": false
                     }

@@ -251,7 +251,9 @@
     "openResult": "Open result",
     "lastCorrect": "Previous answer: correct",
     "lastNotCorrect": "Previous answer: not correct",
-    "lastTests": "Hidden tests passed: {{passed}} of {{total}}"
+    "lastTests": "Hidden tests passed: {{passed}} of {{total}}",
+    "noneYet": "no challenges yet",
+    "tally": "{{right}} of {{count}} correct so far"
   },
   "result": {
     "kicker": "Result · {{topic}}",

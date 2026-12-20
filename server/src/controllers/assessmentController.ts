@@ -11,6 +11,9 @@ export function createAssessmentController(assessments: AssessmentService, auth:
     start: asyncHandler(async (req: Request, res: Response) => {
       ok(res, await assessments.start(await ownLearnerId(req, auth), req.body as { skillId: string; untimed?: boolean }), 201);
     }),
+    skills: asyncHandler(async (_req: Request, res: Response) => {
+      ok(res, await assessments.availableSkills());
+    }),
     next: asyncHandler(async (req: Request, res: Response) => {
       ok(res, await assessments.next(await ownLearnerId(req, auth), id(req)));
     }),

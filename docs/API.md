@@ -22,6 +22,7 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | GET | `/api/skills/me` | learner | W1 | live | Skill table with level, source and score |
 | GET | `/api/skills/me/:skillId/why` | learner | M3 | live | Why-this-level card for a skill |
 | POST | `/api/reviews` | learner | M3 | live | Ask for a human review of a level |
+| GET | `/api/assessments/skills` | learner | M2 | live | Skills that have challenges to take |
 | POST | `/api/assessments` | learner | M2 | live | Start an adaptive run for a skill; returns item 1 |
 | GET | `/api/assessments/:id/next` | learner | M2 | live | Next item from the adaptive engine |
 | POST | `/api/attempts/:id/run` | learner | M2 | live | Practice run: test counts only |

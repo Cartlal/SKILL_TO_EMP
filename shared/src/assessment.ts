@@ -28,6 +28,8 @@ export type ChallengeItem = z.infer<typeof challengeItemSchema>;
 
 /** POST /assessments */
 export const startAssessmentBodySchema = z.object({ skillId: skillIdSchema, untimed: z.boolean().optional() });
+/** Skills that have at least one graded challenge, so the picker never offers an empty one. */
+export const availableSkillsSchema = z.object({ skillIds: z.array(z.string()) });
 export const startAssessmentSchema = z.object({ assessmentId: objectIdSchema, item: challengeItemSchema });
 
 /** GET /assessments/:id/next */

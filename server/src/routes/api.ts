@@ -48,6 +48,7 @@ export function createApiRouter(services: Services, secureCookies: boolean): Rou
   const learnerOnly = [requireAuth, requireRole('learner')];
   const byId = validate(idParamsSchema, 'params');
   router.post('/assessments', ...learnerOnly, validate(startAssessmentBodySchema), asm.start);
+  router.get('/assessments/skills', ...learnerOnly, asm.skills);
   router.get('/assessments/:id/next', ...learnerOnly, byId, asm.next);
   router.post('/attempts/:id/run', ...learnerOnly, byId, validate(runBodySchema), asm.run);
   router.get('/challenges/offline-pack', ...learnerOnly, asm.offlinePack);

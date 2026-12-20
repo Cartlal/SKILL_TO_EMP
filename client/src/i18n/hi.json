@@ -280,7 +280,9 @@
     "openResult": "परिणाम खोलें",
     "lastCorrect": "पिछला उत्तर: सही",
     "lastNotCorrect": "पिछला उत्तर: सही नहीं",
-    "lastTests": "छिपे टेस्ट पास: {{passed}} / {{total}}"
+    "lastTests": "छिपे टेस्ट पास: {{passed}} / {{total}}",
+    "noneYet": "अभी कोई चुनौती नहीं",
+    "tally": "अब तक {{right}} / {{count}} सही"
   },
   "result": {
     "kicker": "परिणाम · {{topic}}",

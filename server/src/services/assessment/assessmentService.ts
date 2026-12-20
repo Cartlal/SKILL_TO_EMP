@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { Types } from 'mongoose';
 import type { ChallengeItem, IntegritySignals, SignedReport, SyncBody } from 'shared';
-import { badRequest, HttpError, notFound } from '../../lib/http.js';
+import { badRequest, HttpError, notFound, firstLine } from '../../lib/http.js';
 import type { Assessment } from '../../models/Assessment.js';
 import type { Attempt } from '../../models/Attempt.js';
 import type { Challenge } from '../../models/Challenge.js';
@@ -60,7 +60,7 @@ function toClientItem(c: ChallengeLean, ids: { attemptId: string; assessmentId: 
     type: c.type as ChallengeItem['type'],
     skillId: c.skillIds[0] ?? '',
     topic: c.topic ?? c.skillIds[0] ?? '',
-    title: c.title?.en ? { en: c.title.en, kn: c.title.kn ?? undefined } : { en: (c.prompt?.en ?? '').slice(0, 60) },
+    title: c.title?.en ? { en: c.title.en, kn: c.title.kn ?? undefined } : { en: firstLine(c.prompt?.en ?? '') },
     prompt: { en: c.prompt?.en ?? '', kn: c.prompt?.kn ?? undefined },
     starterCode: c.starterCode ?? null,
     fileName: c.fileName ?? null,
@@ -318,7 +318,12 @@ export function createAssessmentService(deps: AssessmentDeps) {
     return out;
   }
 
-  return { start, next, run, submit, offlinePack, sync };
+  async function availableSkills() {
+    const ids = await deps.challenges.distinct('skillIds', { type: { $in: GRADED_TYPES } });
+    return { skillIds: (ids as string[]).sort() };
+  }
+
+  return { start, next, run, submit, offlinePack, sync, availableSkills };
 }
 
 export type AssessmentService = ReturnType<typeof createAssessmentService>;

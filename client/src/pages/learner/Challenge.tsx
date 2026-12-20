@@ -42,6 +42,7 @@ function buildSessionKey(
 export default function Challenge() {
   const { t: tr } = useTranslation();
   const dash = useApi<Dashboard>('/learners/me/dashboard');
+  const available = useApi<{ skillIds: string[] }>('/assessments/skills');
   const { lang } = useAuth();
   const offline = useOfflineQueue();
   const desktopExam = useDesktopExam();
@@ -59,6 +60,7 @@ export default function Challenge() {
   const [spotCheckId, setSpotCheckId] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [queuedNotice, setQueuedNotice] = useState(false);
+  const [tally, setTally] = useState<boolean[]>([]);
   const [outcome, setOutcome] = useState<{ correct: boolean; passed: number | null; total: number | null } | null>(null);
   const [savingPack, setSavingPack] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -179,6 +181,7 @@ export default function Challenge() {
     setSpotCheckId(null);
     setQueuedNotice(false);
     setOutcome(null);
+    setTally([]);
     const d = await startAssessment(skillId);
     await showLive(d.item, useSecure);
   });
@@ -293,6 +296,7 @@ export default function Challenge() {
       });
       clearStoredSignals(currentKey);
       setLastAttempt(item.attemptId);
+      if (typeof res.correct === 'boolean') setTally((t) => [...t, res.correct as boolean]);
       setOutcome(typeof res.correct === 'boolean' ? { correct: res.correct, passed: res.testsPassed ?? null, total: res.testsTotal ?? null } : null);
       if (res.spotCheckId) setSpotCheckId(res.spotCheckId);
       if (!res.hasNext) {
@@ -317,9 +321,12 @@ export default function Challenge() {
   });
 
   useEffect(() => {
-    const s = dash.data?.skills.find((x) => x.level < x.requiredLevel);
+    const ready = available.data ? new Set(available.data.skillIds) : null;
+    const skills = (dash.data?.skills ?? []).filter((x) => !ready || ready.has(x.skillId));
+    const s = skills.find((x) => x.level < x.requiredLevel) ?? skills[0];
     if (s) setSkillId(s.skillId);
-  }, [dash.data]);
+    else if (ready && ready.size > 0 && !ready.has(skillId)) setSkillId([...ready][0]!);
+  }, [dash.data, available.data]);
 
   const activeItem = item ?? activeOfflineItem;
   const isOfflineRun = activeOfflineItem !== null;
@@ -356,6 +363,7 @@ export default function Challenge() {
           <div className="notice row" style={{ marginBottom: 16 }} role="status">
             <span className={`badge ${outcome.correct ? 'ok' : 'warn'}`}>{outcome.correct ? tr('challenge.lastCorrect') : tr('challenge.lastNotCorrect')}</span>
             {outcome.total !== null && outcome.total > 0 && <span className="small">{tr('challenge.lastTests', { passed: outcome.passed ?? 0, total: outcome.total })}</span>}
+            <span className="small muted">{tr('challenge.tally', { right: tally.filter(Boolean).length, count: tally.length })}</span>
           </div>
         )}
         {queuedNotice && (
@@ -381,7 +389,9 @@ export default function Challenge() {
             <div className="panel-body stack">
               <select className="select" value={skillId} onChange={(e) => setSkillId(e.target.value)} aria-label={tr('challenge.skillAria')}>
                 {(dash.data?.skills ?? [{ skillId: 'S02', name: { en: 'JavaScript' }, requiredLevel: 2, level: 0 }]).map((s) => (
-                  <option key={s.skillId} value={s.skillId}>{pickLang(s.name, lang)} ({s.skillId})</option>
+                  <option key={s.skillId} value={s.skillId} disabled={available.data ? !available.data.skillIds.includes(s.skillId) : false}>
+                    {pickLang(s.name, lang)} ({s.skillId}){available.data && !available.data.skillIds.includes(s.skillId) ? ` - ${tr('challenge.noneYet')}` : ''}
+                  </option>
                 ))}
               </select>
               <p className="small muted">{tr('challenge.adaptiveHint')}</p>
@@ -475,6 +485,13 @@ export default function Challenge() {
           })
         }
       />
+      {outcome && (
+        <div className="notice row" style={{ marginBottom: 16 }} role="status">
+          <span className={`badge ${outcome.correct ? 'ok' : 'warn'}`}>{outcome.correct ? tr('challenge.lastCorrect') : tr('challenge.lastNotCorrect')}</span>
+          {outcome.total !== null && outcome.total > 0 && <span className="small">{tr('challenge.lastTests', { passed: outcome.passed ?? 0, total: outcome.total })}</span>}
+          <span className="small muted">{tr('challenge.tally', { right: tally.filter(Boolean).length, count: tally.length })}</span>
+        </div>
+      )}
       <PageHead
         kicker={tr(isOfflineRun ? 'challenge.offlineItemKicker' : 'challenge.itemKicker', {
           index: String(itemIndex).padStart(2, '0'),

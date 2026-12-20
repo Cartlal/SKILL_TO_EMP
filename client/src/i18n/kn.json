@@ -280,7 +280,9 @@
     "openResult": "ಫಲಿತಾಂಶ ತೆರೆಯಿರಿ",
     "lastCorrect": "ಹಿಂದಿನ ಉತ್ತರ: ಸರಿ",
     "lastNotCorrect": "ಹಿಂದಿನ ಉತ್ತರ: ಸರಿಯಲ್ಲ",
-    "lastTests": "ಗುಪ್ತ ಪರೀಕ್ಷೆಗಳು ಪಾಸ್: {{passed}} / {{total}}"
+    "lastTests": "ಗುಪ್ತ ಪರೀಕ್ಷೆಗಳು ಪಾಸ್: {{passed}} / {{total}}",
+    "noneYet": "ಇನ್ನೂ ಸವಾಲುಗಳಿಲ್ಲ",
+    "tally": "ಇಲ್ಲಿಯವರೆಗೆ {{right}} / {{count}} ಸರಿ"
   },
   "result": {
     "kicker": "ಫಲಿತಾಂಶ · {{topic}}",
