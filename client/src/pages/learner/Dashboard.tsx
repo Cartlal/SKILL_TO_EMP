@@ -22,7 +22,6 @@ export default function Dashboard() {
         <>
           <PageHead kicker={tr('dashboard.kicker', { role: d.learner.role.title, day: d.learner.day })} title={tr('dashboard.title')}>
             {d.offlinePack.saved > 0 && <span className="badge">{tr('dashboard.offlineReady')}</span>}
-            <Link className="btn primary" to="/learner/challenge">{tr('dashboard.takeChallenge')}</Link>
           </PageHead>
 
           {pendingSpots.data && pendingSpots.data.items.length > 0 && (

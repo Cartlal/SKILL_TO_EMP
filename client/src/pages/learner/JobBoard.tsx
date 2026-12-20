@@ -70,7 +70,7 @@ export default function JobBoard() {
                   <div className="stack" style={{ marginTop: 10 }}>
                     {j.description && <p style={{ margin: 0 }}>{j.description}</p>}
                     {j.workLanguages.length > 0 && <div className="small muted">{tr('jobsBoard.languages')}: {j.workLanguages.join(', ')}</div>}
-                    {j.skills.some((s) => s.state === 'gap') && <div className="notice">{tr('jobsBoard.gapHelp')} <Link to="/learner/challenge">{tr('jobsBoard.prove')}</Link></div>}
+                    {j.skills.some((s) => s.state === 'gap') && <div className="notice">{tr('jobsBoard.gapHelp')} <Link to="/learner/project">{tr('jobsBoard.prove')}</Link></div>}
                     {!j.applied && (
                       <>
                         <label className="field"><span className="field-label">{tr('jobsBoard.note')}</span>

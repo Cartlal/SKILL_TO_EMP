@@ -13,7 +13,6 @@ const NAV_KEYS: Record<UserRole, NavItem[]> = {
   learner: [
     { to: '/learner', key: 'shell.nav.dashboard', group: 'shell.group.grow', phone: true },
     { to: '/learner/learn', key: 'shell.nav.learn', phone: true },
-    { to: '/learner/challenge', key: 'shell.nav.challenges', phone: true },
     { to: '/learner/project', key: 'shell.nav.proveProject' },
     { to: '/learner/roadmap', key: 'shell.nav.roadmap' },
     { to: '/learner/credential', key: 'shell.nav.credential' },

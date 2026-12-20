@@ -11,7 +11,6 @@ const Verify = lazy(() => import('./pages/verify/Verify'));
 const Dashboard = lazy(() => import('./pages/learner/Dashboard'));
 const Signup = lazy(() => import('./pages/Signup'));
 const Onboarding = lazy(() => import('./pages/learner/Onboarding'));
-const Challenge = lazy(() => import('./pages/learner/Challenge'));
 const Result = lazy(() => import('./pages/learner/Result'));
 const Roadmap = lazy(() => import('./pages/learner/Roadmap'));
 const Project = lazy(() => import('./pages/learner/Project'));
@@ -81,7 +80,7 @@ export default function App() {
         <Route path="/learner/invites" element={page('learner', <Invites />)} />
         <Route path="/learner/learn" element={page('learner', <Learn />)} />
         <Route path="/learner/onboarding" element={page('learner', <Onboarding />)} />
-        <Route path="/learner/challenge" element={page('learner', <Challenge />)} />
+        <Route path="/learner/challenge" element={<Navigate to="/learner" replace />} />
         <Route path="/learner/result" element={page('learner', <Result />)} />
         <Route path="/learner/result/:id" element={page('learner', <Result />)} />
         <Route path="/learner/roadmap" element={page('learner', <Roadmap />)} />
