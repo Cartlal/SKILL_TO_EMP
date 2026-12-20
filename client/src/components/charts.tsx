@@ -19,11 +19,11 @@ export function Radar({ axes, size = 300 }: { axes: RadarAxis[]; size?: number }
     <svg viewBox={`-60 0 ${size + 120} ${size}`} width="100%" style={{ maxWidth: size + 120 }} role="img" aria-label={tr('charts.radarAria')}>
       {[1, 2, 3, 4].map((ring) => <polygon key={ring} points={poly(axes.map(() => ring))} fill="none" stroke="#B9C0D0" strokeWidth={ring === 4 ? 1.2 : 0.8} />)}
       {axes.map((_, i) => { const [x, y] = pt(i, 4); return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="#DDE1EA" />; })}
-      <polygon points={poly(axes.map((a) => a.required))} fill="none" stroke="#5B6478" strokeWidth={1.6} strokeDasharray="5 4" />
-      <polygon points={poly(axes.map((a) => a.proven))} fill="#1D3A8A" stroke="#1D3A8A" strokeWidth={2} fillOpacity={0.28} />
+      <polygon points={poly(axes.map((a) => a.required))} fill="none" stroke="#6B6B6B" strokeWidth={1.6} strokeDasharray="5 4" />
+      <polygon points={poly(axes.map((a) => a.proven))} fill="#111111" stroke="#111111" strokeWidth={2} fillOpacity={0.28} />
       {axes.map((a, i) => {
         const [x, y] = pt(i, 5.1);
-        return <text key={a.label} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontFamily="var(--font-body)" fontSize={11} fontWeight={600} fill="#14213D">{a.label}</text>;
+        return <text key={a.label} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontFamily="var(--font-body)" fontSize={11} fontWeight={600} fill="#111111">{a.label}</text>;
       })}
     </svg>
   );
@@ -42,11 +42,11 @@ export function LineChart({ series, labels, height = 140 }: { series: { name: st
       {[1, 2, 3].map((g) => <line key={g} x1={pad} x2={w - pad} y1={y(g)} y2={y(g)} stroke="#DDE1EA" />)}
       {series.map((s) => (
         <g key={s.name}>
-          <polyline points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} fill="none" stroke={s.dashed ? '#5B6478' : '#1D3A8A'} strokeWidth={2} strokeDasharray={s.dashed ? '6 4' : undefined} />
-          {s.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={3.5} fill="#1D3A8A" />)}
+          <polyline points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} fill="none" stroke={s.dashed ? '#6B6B6B' : '#111111'} strokeWidth={2} strokeDasharray={s.dashed ? '6 4' : undefined} />
+          {s.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={3.5} fill="#111111" />)}
         </g>
       ))}
-      {labels.map((l, i) => <text key={i} x={x(i)} y={height + 10} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#5B6478">{l}</text>)}
+      {labels.map((l, i) => <text key={i} x={x(i)} y={height + 10} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#6B6B6B">{l}</text>)}
     </svg>
   );
 }
@@ -76,7 +76,7 @@ export function Heatmap({ columns, rows }: { columns: string[]; rows: { label: s
                     key={i}
                     style={{
                       background: HEAT[shade],
-                      color: shade >= 3 ? '#F4F6FC' : '#14213D',
+                      color: shade >= 3 ? '#FFFFFF' : '#111111',
                       textAlign: 'center',
                       fontFamily: 'var(--font-mono)',
                       fontSize: 12
@@ -105,9 +105,9 @@ export function Bars({ items, height = 120 }: { items: { label: string; value: n
         const h = (it.value / max) * height;
         return (
           <g key={it.label}>
-            <rect x={i * w + 8} y={height - h + 12} width={w - 16} height={h} rx={4} fill={i === items.length - 1 ? '#1D3A8A' : '#8FA7E6'} />
-            <text x={i * w + w / 2} y={height - h + 8} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#5B6478">{it.value}</text>
-            <text x={i * w + w / 2} y={height + 26} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#5B6478">{it.label}</text>
+            <rect x={i * w + 8} y={height - h + 12} width={w - 16} height={h} rx={4} fill={i === items.length - 1 ? '#111111' : '#8FA7E6'} />
+            <text x={i * w + w / 2} y={height - h + 8} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#6B6B6B">{it.value}</text>
+            <text x={i * w + w / 2} y={height + 26} textAnchor="middle" fontFamily="var(--font-body)" fontSize={11} fill="#6B6B6B">{it.label}</text>
           </g>
         );
       })}

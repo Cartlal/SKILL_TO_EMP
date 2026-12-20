@@ -7,6 +7,42 @@ import { BackButton, BrandMark } from './ui';
 import { useAuth, type Lang } from '../lib/auth';
 import { useOfflineQueue } from '../lib/useOfflineQueue';
 
+/** Line icons for the menu, keyed by the last part of each nav key. Decorative only: the label carries the meaning. */
+const ICONS: Record<string, string> = {
+  dashboard: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  learn: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13',
+  challenges: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  proveProject: 'M9 18l-6-6 6-6M15 6l6 6-6 6',
+  roadmap: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+  credential: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5zM9 12l2 2 4-4',
+  jobsBoard: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+  applications: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+  invites: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  myReviews: 'M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z',
+  candidateSearch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+  jobs: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+  shortlist: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+  cohort: 'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M20 8a3 3 0 0 0-3-3M4 8a3 3 0 0 1 3-3',
+  fairnessAudit: 'M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',
+  recruiters: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  credentials: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z',
+  contentReview: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9',
+  videoQuestions: 'M3 6h13v12H3zM16 10l5-3v10l-5-3z',
+  itemBank: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  reviews: 'M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z',
+  auditLog: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5'
+};
+
+function NavIcon({ navKey }: { navKey: string }) {
+  const d = ICONS[navKey.split('.').pop() ?? ''];
+  if (!d) return null;
+  return (
+    <svg className="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
 type NavItem = { to: string; key: string; group?: string; phone?: boolean };
 
 const NAV_KEYS: Record<UserRole, NavItem[]> = {
@@ -103,7 +139,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="shell">
       <aside className="side">
-        <div className="side-brand"><BrandMark />{tr('common.brand')}</div>
+        <div className="side-brand"><BrandMark /><span className="nav-label">{tr('common.brand')}</span></div>
         <div className="side-role">
           <span className="mono muted">{tr('shell.console')}</span>
           <b>{tr(`shell.roles.${user.role}`)}</b>
@@ -112,7 +148,7 @@ export function Shell({ children }: { children: ReactNode }) {
           {items.map((i) => (
             <span key={i.to} className="side-item">
               {i.group && <span className="side-group">{tr(i.group)}</span>}
-              <NavLink to={i.to} end>{tr(i.key)}</NavLink>
+              <NavLink to={i.to} end><NavIcon navKey={i.key} /><span className="nav-label">{tr(i.key)}</span></NavLink>
             </span>
           ))}
         </nav>

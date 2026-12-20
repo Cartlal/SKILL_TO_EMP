@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Udyog Setu - Prove your skill',
         short_name: 'Udyog Setu',
         description: 'Prove your skill. Cross the bridge to work. Adaptive skill challenges, signed Ed25519 credentials, roadmaps and blind recruiter search.',
-        theme_color: '#0F1F4D',
-        background_color: '#F7F6F2',
+        theme_color: '#111111',
+        background_color: '#FFFFFF',
         display: 'standalone',
         start_url: '/',
         icons: [
