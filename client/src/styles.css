@@ -220,3 +220,7 @@ pre.codeblock { background: var(--code-bg); border: 1px solid var(--line); borde
 .lib-grid { display: grid; gap: 16px; grid-template-columns: minmax(200px, 2fr) minmax(220px, 2.4fr) minmax(0, 5fr); align-items: start; }
 .lib-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 @media (max-width: 1000px) { .lib-grid { grid-template-columns: 1fr; } }
+
+/* Children of a scrolling list must keep their own height; shrinking them made wrapped text overlap. */
+.stack > * { flex-shrink: 0; }
+.btn { line-height: 1.3; }
