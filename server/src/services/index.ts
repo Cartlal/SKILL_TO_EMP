@@ -69,7 +69,7 @@ export function createServices(config: ServiceConfig) {
   });
   const home = createHomeService({
     learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, roadmaps: Roadmap, resources: Resource,
-    challenges: Challenge, credentials: Credential, startAssessment: assessments.start
+    challenges: Challenge, credentials: Credential, attempts: Attempt, startAssessment: assessments.start
   });
   const verification = createVerificationService({ profiles: RecruiterProfile, users: User, jobs: Job, candidacies: Candidacy, audit: AuditLog });
   return {

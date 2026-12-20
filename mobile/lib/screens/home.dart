@@ -22,6 +22,7 @@ class HomeScreen extends StatelessWidget {
           final verified = d['verified'] as Map<String, dynamic>;
           final next = d['nextMilestone'] as Map<String, dynamic>?;
           final cred = d['activeCredential'] as Map<String, dynamic>?;
+          final practice = (d['practice'] as Map<String, dynamic>?) ?? const {'answered': 0, 'correct': 0, 'today': 0};
           final skills = (d['skills'] as List).cast<Map<String, dynamic>>();
           final lang = '${learner['lang'] ?? 'en'}';
           final percent = (readiness['percent'] as num).round();
@@ -73,6 +74,35 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+              ),
+              const Section('Practice'),
+              Row(
+                children: [
+                  for (final t in [('Answered', '${practice['answered']}'), ('Correct', '${practice['correct']}'), ('Today', '${practice['today']}')])
+                    Expanded(
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          child: Column(
+                            children: [
+                              Text(
+                                t.$2,
+                                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: brandBlue),
+                              ),
+                              Text(t.$1, style: const TextStyle(fontSize: 12, color: Colors.black54)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(4, 6, 4, 0),
+                child: Text(
+                  'Practice counts every graded answer. Skills below are proven by the checks.',
+                  style: TextStyle(fontSize: 12, color: Colors.black45),
                 ),
               ),
               if (next != null) ...[

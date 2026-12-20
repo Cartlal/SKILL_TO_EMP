@@ -51,7 +51,9 @@ export const dashboardSchema = z.object({
   skills: z.array(skillRowSchema),
   roadmapNext: z.array(roadmapWeekSummarySchema).max(3),
   growth: z.array(growthPointSchema),
-  offlinePack: z.object({ saved: z.number().int().min(0) })
+  offlinePack: z.object({ saved: z.number().int().min(0) }),
+  /** Every graded challenge answer counts here. This is practice, not proof: only `verified` and `readiness` feed credentials. */
+  practice: z.object({ answered: z.number().int(), correct: z.number().int(), today: z.number().int(), accuracy: z.number().min(0).max(100) })
 });
 export type Dashboard = z.infer<typeof dashboardSchema>;
 

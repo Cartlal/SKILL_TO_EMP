@@ -193,7 +193,13 @@
     "snapshotsCount": "{{count}} snapshots",
     "hashChainNote": "Each retest is hash-chained. History cannot be rewritten.",
     "avgLevel": "Average level",
-    "emptySkills": "No skills recorded yet."
+    "emptySkills": "No skills recorded yet.",
+    "answered": "Questions answered",
+    "practiceSub": "{{today}} today",
+    "correctAnswers": "Correct answers",
+    "accuracy": "{{percent}}% right",
+    "practiceToday": "Answered today",
+    "practiceNote": "Practice counts every graded answer. Skills are proven by the checks above."
   },
   "challenge": {
     "kicker": "Adaptive code and explain tasks",
