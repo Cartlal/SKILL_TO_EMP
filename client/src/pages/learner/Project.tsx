@@ -1,10 +1,14 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import type { Project as ProjectData } from 'shared';
 import { ErrorBox, LevelBadge, PageHead, Panel, pickLang } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import {
+  getProject,
   rescanProjectRepo,
+  startLiveChange,
+  submitLiveChange,
   skipProjectQuestion,
   submitProjectAnswer,
   submitProjectRepo
@@ -16,6 +20,105 @@ const STEP_KEYS = ['submit', 'skills', 'explain', 'live'] as const;
 interface VivaDraft {
   text: string;
   inputMode: 'voice' | 'typed';
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/**
+ * Step 4. Locked until the code questions are done, then: start (the server sets the deadline), write the change
+ * in the editor, submit, and read the result. The clock is computed from the server deadline, so a refresh keeps it.
+ */
+function LiveChange({ p, onChange }: { p: ProjectData; onChange: (next: ProjectData) => void }) {
+  const { t: tr } = useTranslation();
+  const [starter, setStarter] = useState('');
+  const [code, setCode] = useState('');
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const state = p.liveChange.state;
+  const deadline = p.liveChange.deadline;
+
+  // After a refresh the task is still running on the server: ask for it again (starting again keeps the same deadline).
+  useEffect(() => {
+    if (state !== 'running' || starter) return;
+    void startLiveChange(p.id).then((t) => { setStarter(t.starterCode); setCode((c) => c || t.starterCode); }).catch((err) => setError(err as Error));
+  }, [state, starter, p.id]);
+
+  useEffect(() => {
+    if (state !== 'running' || !deadline) { setSecondsLeft(null); return; }
+    const tick = () => setSecondsLeft(Math.max(0, Math.round((new Date(deadline).getTime() - Date.now()) / 1000)));
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [state, deadline]);
+
+  const run = async (fn: () => Promise<void>) => {
+    setBusy(true); setError(null);
+    try { await fn(); onChange(await getProject(p.id)); } catch (err) { setError(err as Error); } finally { setBusy(false); }
+  };
+
+  return (
+    <Panel title={tr('project.liveTitle')} aside={tr('project.stepAside', { num: '04' })}>
+      <div className="panel-body stack">
+        <b>{p.liveChange.task}</b>
+        <p className="small muted">{tr('project.liveHint')}</p>
+        <ErrorBox error={error} />
+        {state === 'locked' && <div className="notice small">{tr('project.liveLocked')}</div>}
+        {state === 'ready' && (
+          <div className="stack">
+            <div className="between">
+              <span className="display h2">{p.liveChange.minutes}:00</span>
+              <button type="button" className="btn primary" disabled={busy} onClick={() => void run(async () => { const t = await startLiveChange(p.id); setStarter(t.starterCode); setCode(t.starterCode); })}>
+                {tr('project.liveStart')}
+              </button>
+            </div>
+            <div className="small muted">{tr('project.liveStartNote', { minutes: p.liveChange.minutes })}</div>
+          </div>
+        )}
+        {state === 'running' && (
+          <div className="stack">
+            <div className="between">
+              <span className="display h2" role="timer" aria-live="off">{secondsLeft === null ? '--:--' : `${pad(Math.floor(secondsLeft / 60))}:${pad(secondsLeft % 60)}`}</span>
+              {secondsLeft === 0 && <span className="badge fill">{tr('project.liveLate')}</span>}
+            </div>
+            <label className="stack">
+              <span className="mono muted">{tr('project.liveEditor')}</span>
+              <textarea className="input code" spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} />
+            </label>
+            <div>
+              <button type="button" className="btn primary" disabled={busy || !code.trim()} onClick={() => void run(async () => { await submitLiveChange(p.id, code); })}>
+                {busy ? tr('project.liveChecking') : tr('project.liveSubmit')}
+              </button>
+            </div>
+          </div>
+        )}
+        {state === 'done' && p.result && (
+          <div className="stack">
+            <div className="row" style={{ gap: 24, flexWrap: 'wrap' }}>
+              <span><span className="mono muted">{tr('project.resultTests')}</span> <b>{p.result.passed} / {p.result.total}</b></span>
+            </div>
+            {p.result.credited.length > 0 ? (
+              <div className="stack">
+                <b>{tr('project.resultCredited')}</b>
+                {p.result.credited.map((c) => (
+                  <div key={c.skillId} className="between"><span>{c.name.en} <span className="mono muted">{c.skillId}</span></span><LevelBadge level={c.level} /></div>
+                ))}
+              </div>
+            ) : (
+              <div className="notice stack">
+                <b>{tr('project.resultNone')}</b>
+                {p.result.reasons.map((r) => <div key={r} className="small">{r}</div>)}
+              </div>
+            )}
+            <div className="row" style={{ flexWrap: 'wrap' }}>
+              <Link className="btn primary" to="/learner">{tr('project.resultDashboard')}</Link>
+              <Link className="btn" to="/learner/credential">{tr('project.resultCredential')}</Link>
+            </div>
+          </div>
+        )}
+      </div>
+    </Panel>
+  );
 }
 
 /** W2 Prove your project: the second route in, for work the learner already built. */
@@ -213,16 +316,25 @@ export default function Project() {
                 </div>
               </Panel>
             )}
-            <Panel title={tr('project.liveTitle')} aside={tr('project.stepAside', { num: '04' })}>
-              <div className="panel-body stack">
-                <b>{p.liveChange.task}</b>
-                <p className="small muted">{tr('project.liveHint')}</p>
-                <div className="between">
-                  <span className="display h2">{p.liveChange.minutes}:00</span>
-                  <span className="badge">{tr(`project.stepStates.${p.liveChange.state}`, { defaultValue: p.liveChange.state })}</span>
+            {p.questions.some((x) => x.state !== 'open') && (
+              <Panel title={tr('project.answersTitle')}>
+                <div className="panel-body stack">
+                  {p.questions.filter((x) => x.state !== 'open').map((x) => (
+                    <div key={x.n} className="notice stack">
+                      <div className="small">{x.prompt}</div>
+                      {x.state === 'skipped' ? (
+                        <span className="badge ghost">{tr('project.skippedLabel')}</span>
+                      ) : (
+                        <div className="row" style={{ flexWrap: 'wrap' }}>
+                          {x.criteria.map((c) => <span key={c.key} className={`badge ${c.met ? 'fill' : 'ghost'}`}>{c.label}</span>)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </Panel>
+              </Panel>
+            )}
+            <LiveChange p={p} onChange={setP} />
             <div className="notice small">{tr('project.notice')}</div>
           </div>
         )}

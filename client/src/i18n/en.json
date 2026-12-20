@@ -346,7 +346,21 @@
     "submitAnswer": "Submit answer",
     "liveTitle": "Live change // 15 minutes",
     "liveHint": "Done in our editor. Someone who only copied a project usually cannot do this.",
-    "notice": "Result: skills are credited as project-verified and shown next to challenge-verified on your credential, so a recruiter sees where each piece of evidence came from."
+    "notice": "Result: skills are credited as project-verified and shown next to challenge-verified on your credential, so a recruiter sees where each piece of evidence came from.",
+    "liveLocked": "Answer or skip the code questions above first. This step opens when they are done.",
+    "liveStart": "Start the live change",
+    "liveStartNote": "The clock starts when you press start and runs for {{minutes}} minutes. Late work earns no credit.",
+    "liveLate": "Time is up",
+    "liveEditor": "Your code",
+    "liveSubmit": "Submit and see my result",
+    "liveChecking": "Checking",
+    "resultTests": "Tests passed",
+    "resultCredited": "Credited to your skills as project-verified",
+    "resultNone": "No skill was credited this time",
+    "resultDashboard": "Go to my dashboard",
+    "resultCredential": "See my credential",
+    "answersTitle": "Your answers",
+    "skippedLabel": "Skipped"
   },
   "credential": {
     "kicker": "Credential // Signed with Ed25519",

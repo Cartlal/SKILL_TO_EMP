@@ -59,6 +59,21 @@ export function creditLevels(
 
 type Doc = InstanceType<ProjectDeps['projects']>;
 
+/** Plain reasons shown with the result, so a learner who earns nothing knows what to do next. */
+export function explainOutcome(
+  questions: { state: string; criteria: { met: boolean | null }[] }[],
+  live: { passed: number; total: number; credited: number }
+): string[] {
+  const answered = questions.filter((q) => q.state === 'answered');
+  const best = Math.max(0, ...answered.map((q) => q.criteria.filter((c) => c.met).length));
+  const out: string[] = [];
+  if (live.total > 0 && live.passed / live.total < PASS_SHARE) out.push(`The live change passed ${live.passed} of ${live.total} tests. At least ${Math.round(PASS_SHARE * 100)} percent is needed.`);
+  if (answered.length === 0) out.push('No code question was answered. Answer at least one to earn credit.');
+  else if (best < 2) out.push('No answer showed two of the three points (how it works, an edge case, why). Explain more of what your code does.');
+  if (live.credited === 0 && out.length === 0) out.push('The live change was submitted after the time limit.');
+  return out;
+}
+
 export function createProjectService(deps: ProjectDeps) {
   const now = deps.now ?? (() => new Date());
 
@@ -103,7 +118,12 @@ export function createProjectService(deps: ProjectDeps) {
       liveChange: {
         task: LIVE_TASK.task, minutes: LIVE_MINUTES, state: liveState,
         deadline: lc?.deadline ? lc.deadline.toISOString() : null, testsPassed: lc?.testsPassed ?? null, testsTotal: lc?.testsTotal ?? null
-      }
+      },
+      result: lc?.done ? {
+        passed: lc.testsPassed ?? 0, total: lc.testsTotal ?? 0,
+        credited: (p.get('credited') as { skillId: string; level: number }[] | undefined ?? []).map((c) => ({ skillId: c.skillId, name: names.get(c.skillId) ?? { en: c.skillId }, level: c.level })),
+        reasons: explainOutcome(p.questions as never, { passed: lc.testsPassed ?? 0, total: lc.testsTotal ?? 0, credited: (p.get('credited') as unknown[] | undefined ?? []).length })
+      } : null
     };
   }
 

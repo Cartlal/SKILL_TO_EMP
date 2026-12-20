@@ -40,7 +40,16 @@ export const projectSchema = z.object({
     deadline: isoDateSchema.nullable(),
     testsPassed: z.number().int().nullable(),
     testsTotal: z.number().int().nullable()
-  })
+  }),
+  /** Present once the live change is done: what was credited and, in plain words, why or why not. */
+  result: z
+    .object({
+      passed: z.number().int(),
+      total: z.number().int(),
+      credited: z.array(z.object({ skillId: skillIdSchema, name: localizedSchema, level: levelSchema })),
+      reasons: z.array(z.string())
+    })
+    .nullable()
 });
 export type Project = z.infer<typeof projectSchema>;
 

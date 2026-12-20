@@ -3744,6 +3744,72 @@
                             "testsTotal"
                           ],
                           "additionalProperties": false
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "passed": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "credited": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "level": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "name",
+                                  "level"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "reasons": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "passed",
+                            "total",
+                            "credited",
+                            "reasons"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -3753,7 +3819,8 @@
                         "stats",
                         "detected",
                         "questions",
-                        "liveChange"
+                        "liveChange",
+                        "result"
                       ],
                       "additionalProperties": false
                     }
@@ -4038,6 +4105,72 @@
                             "testsTotal"
                           ],
                           "additionalProperties": false
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "passed": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "credited": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "level": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "name",
+                                  "level"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "reasons": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "passed",
+                            "total",
+                            "credited",
+                            "reasons"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -4047,7 +4180,8 @@
                         "stats",
                         "detected",
                         "questions",
-                        "liveChange"
+                        "liveChange",
+                        "result"
                       ],
                       "additionalProperties": false
                     }
@@ -4332,6 +4466,72 @@
                             "testsTotal"
                           ],
                           "additionalProperties": false
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "passed": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "credited": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "level": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "name",
+                                  "level"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "reasons": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "passed",
+                            "total",
+                            "credited",
+                            "reasons"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -4341,7 +4541,8 @@
                         "stats",
                         "detected",
                         "questions",
-                        "liveChange"
+                        "liveChange",
+                        "result"
                       ],
                       "additionalProperties": false
                     }
@@ -4680,6 +4881,72 @@
                             "testsTotal"
                           ],
                           "additionalProperties": false
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "passed": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "credited": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "level": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "name",
+                                  "level"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "reasons": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "passed",
+                            "total",
+                            "credited",
+                            "reasons"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -4689,7 +4956,8 @@
                         "stats",
                         "detected",
                         "questions",
-                        "liveChange"
+                        "liveChange",
+                        "result"
                       ],
                       "additionalProperties": false
                     }
