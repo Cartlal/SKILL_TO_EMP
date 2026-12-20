@@ -24,9 +24,9 @@ Location: `desktop/`. A Rust workspace with two crates:
 - `desktop/src-tauri`: the Tauri shell. Loads the built client (`client/dist`) in a webview and exposes a few commands to it.
 
 Exam mode (started by the client when a graded challenge begins, ended on submit or leave):
-1. Scan running processes against a blocklist of categories: screen sharing and recording, remote desktop, AI assistants, chat and messaging, virtual machines, and similar. The student sees the names of the blocked programs found and is asked to close them. The app never kills another program by itself, so no unsaved work is lost.
+1. Scan running processes against a blocklist of categories: screen sharing and recording, remote desktop, AI assistants, local model servers, web browsers, chat and messaging, virtual machines, and similar. The student sees the names of the blocked programs found and is asked to close them. The app never kills another program by itself, so no unsaved work is lost.
 2. Fullscreen window, always on top, no developer tools or context menu in release builds, single instance, exit asks for confirmation.
-3. Rescan every 15 seconds. A new blocked program, or focus loss, is counted and shown as a warning, not an instant failure.
+3. Rescan every 5 seconds. A new blocked program, or focus loss, is counted and shown as a warning, not an instant failure.
 4. At submit, the app builds a report, signs it with the install's Ed25519 key, and the client attaches it to the submission.
 
 Privacy limits (the app must keep to these):

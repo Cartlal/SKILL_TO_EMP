@@ -16,7 +16,11 @@ export const LIMITS = {
   faceMissingCount: 2,
   faceMissingMs: 20_000,
   multiFaceCount: 1,
-  lookAwayCount: 4
+  lookAwayCount: 4,
+  gazeAwayCount: 5,
+  handAnomalyCount: 2,
+  deviceSeenCount: 1,
+  cameraBlockedCount: 1
 } as const;
 
 export interface FlagInput {
@@ -46,6 +50,10 @@ export function computeFlags(input: FlagInput): string[] {
   if ((s.faceMissingCount ?? 0) >= LIMITS.faceMissingCount || (s.faceMissingMs ?? 0) >= LIMITS.faceMissingMs) flags.push('Face was not visible to the camera several times');
   if ((s.multiFaceCount ?? 0) >= LIMITS.multiFaceCount) flags.push('More than one person was seen by the camera');
   if ((s.lookAwayCount ?? 0) >= LIMITS.lookAwayCount) flags.push('Looked away from the screen repeatedly');
+  if ((s.gazeAwayCount ?? 0) >= LIMITS.gazeAwayCount) flags.push('Eyes pointed away from the screen for long stretches');
+  if ((s.handAnomalyCount ?? 0) >= LIMITS.handAnomalyCount) flags.push('Unusual hands in view: more than two, or a hand over the face');
+  if ((s.deviceSeenCount ?? 0) >= LIMITS.deviceSeenCount) flags.push('A phone or book was held in view of the camera');
+  if ((s.cameraBlockedCount ?? 0) >= LIMITS.cameraBlockedCount) flags.push('The camera view was blocked or dark');
   if ((input.similarLearners ?? 0) > 0) flags.push(`Code has the same shape as ${input.similarLearners} other learner${input.similarLearners === 1 ? '' : 's'}' answer${input.similarLearners === 1 ? '' : 's'}`);
   if (input.explanationMentionsCode === false) flags.push('The explanation does not mention anything from the code');
   if (input.report) {

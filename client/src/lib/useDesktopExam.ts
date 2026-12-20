@@ -34,9 +34,8 @@ export function useDesktopExam() {
 
     void Promise.all([
       onExamScan((scan) => {
-        if (!cancelled && scan.blocked.length > 0) {
-          setBlockedWarning([...new Set(scan.blocked.map((b) => b.name))]);
-        }
+        // Every scan replaces the warning, so it disappears once the program is closed.
+        if (!cancelled) setBlockedWarning([...new Set(scan.blocked.map((b) => b.name))]);
       }),
       onExamFocus((focused) => {
         if (!cancelled && !focused) setFocusLost(true);

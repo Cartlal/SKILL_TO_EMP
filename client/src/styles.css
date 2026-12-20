@@ -101,7 +101,7 @@ svg, img { max-width: 100%; height: auto; display: block; }
 .stack > .row, .stack > .between { width: 100%; }
 
 /* Screen-specific layouts */
-.login-hero { padding: 40px; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.panel.login-hero { padding: 40px; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .login-headline { font-size: clamp(38px, 5vw, 64px); margin: 10px 0; }
 .login-form-pane { padding: 40px; display: flex; align-items: center; justify-content: center; }
 .verdict-valid { background: var(--success-soft); border-color: var(--success); }

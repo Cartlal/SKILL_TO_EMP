@@ -1,12 +1,26 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IntegritySignals } from 'shared';
-import { FaceMonitor, emptyFaceCounters, yawFromKeypoints, type FaceCounters, type FaceStatus } from './faceMonitor';
+import { FACE_RULES, FaceMonitor, emptyFaceCounters, yawFromKeypoints, type FaceCounters, type FaceStatus } from './faceMonitor';
+import {
+  VISION_RULES, VisionMonitor, deviceInView, emptyVisionCounters, gazeFromBlendshapes, handIssue, isBlocked, isGazeAway, meanLuma,
+  type Box, type Category, type VisionCounters, type VisionStatus
+} from './visionRules';
 
 /** Minimal slice of the MediaPipe detector we use, so the heavy package is only loaded when an exam starts. */
 interface Detector {
-  detectForVideo(video: HTMLVideoElement, ts: number): { detections: Array<{ keypoints?: Array<{ x: number; y: number }> }> };
+  detectForVideo(
+    video: HTMLVideoElement,
+    ts: number
+  ): { detections: Array<{ keypoints?: Array<{ x: number; y: number }>; boundingBox?: { originX: number; originY: number; width: number; height: number } }> };
   close(): void;
+}
+
+/** Optional extra models. Each one is skipped on its own when its file is missing, and the basic face check still runs. */
+interface VisionModels {
+  face: { detectForVideo(video: HTMLVideoElement, ts: number): { faceBlendshapes?: Array<{ categories: Category[] }> }; close(): void } | null;
+  hands: { detectForVideo(video: HTMLVideoElement, ts: number): { landmarks: Array<Array<{ x: number; y: number }>> }; close(): void } | null;
+  objects: { detectForVideo(video: HTMLVideoElement, ts: number): { detections: Array<{ categories: Category[] }> }; close(): void } | null;
 }
 
 type CameraState = 'idle' | 'starting' | 'loading' | 'on' | 'denied' | 'missing' | 'error';
@@ -15,6 +29,7 @@ interface StoredGuard {
   fullscreenExits: number;
   cameraOn: boolean;
   counters: FaceCounters;
+  vision: VisionCounters;
 }
 
 const TICK_MS = 400;
@@ -28,13 +43,14 @@ function readStored(sessionKey: string): StoredGuard {
       return {
         fullscreenExits: parsed.fullscreenExits ?? 0,
         cameraOn: parsed.cameraOn ?? false,
-        counters: { ...emptyFaceCounters(), ...(parsed.counters ?? {}) }
+        counters: { ...emptyFaceCounters(), ...(parsed.counters ?? {}) },
+        vision: { ...emptyVisionCounters(), ...(parsed.vision ?? {}) }
       };
     }
   } catch {
     // Fall through to a fresh record.
   }
-  return { fullscreenExits: 0, cameraOn: false, counters: emptyFaceCounters() };
+  return { fullscreenExits: 0, cameraOn: false, counters: emptyFaceCounters(), vision: emptyVisionCounters() };
 }
 
 function writeStored(sessionKey: string, value: StoredGuard): void {
@@ -67,6 +83,45 @@ async function loadDetector(): Promise<Detector> {
   })) as unknown as Detector;
 }
 
+async function loadVision(): Promise<VisionModels> {
+  const vision = await import('@mediapipe/tasks-vision');
+  const files = await vision.FilesetResolver.forVisionTasks('/mediapipe');
+  const optional = async <T,>(make: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await make();
+    } catch {
+      return null;
+    }
+  };
+  const [face, hands, objects] = await Promise.all([
+    optional(() =>
+      vision.FaceLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: '/mediapipe/face_landmarker.task', delegate: 'CPU' },
+        runningMode: 'VIDEO',
+        numFaces: 1,
+        outputFaceBlendshapes: true
+      })
+    ),
+    optional(() =>
+      vision.HandLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: '/mediapipe/hand_landmarker.task', delegate: 'CPU' },
+        runningMode: 'VIDEO',
+        numHands: 4
+      })
+    ),
+    optional(() =>
+      vision.ObjectDetector.createFromOptions(files, {
+        baseOptions: { modelAssetPath: '/mediapipe/efficientdet_lite0.tflite', delegate: 'CPU' },
+        runningMode: 'VIDEO',
+        scoreThreshold: 0.4,
+        maxResults: 5,
+        categoryAllowlist: [...VISION_RULES.deviceNames]
+      })
+    )
+  ]);
+  return { face, hands, objects } as unknown as VisionModels;
+}
+
 /**
  * Exam focus mode for the browser: the question stays hidden behind a gate until the page is full screen and, when
  * required, the camera is running. Face checks run on the device; only counters are returned by `snapshot`.
@@ -80,11 +135,17 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
   const [isFullscreen, setIsFullscreen] = useState(() => typeof document !== 'undefined' && !!document.fullscreenElement);
   const [camera, setCamera] = useState<CameraState>('idle');
   const [faceStatus, setFaceStatus] = useState<FaceStatus>('ok');
+  const [visionStatus, setVisionStatus] = useState<VisionStatus>('ok');
   const [skipCamera, setSkipCamera] = useState(false);
 
   const keyRef = useRef<string | null>(null);
-  const storedRef = useRef<StoredGuard>({ fullscreenExits: 0, cameraOn: false, counters: emptyFaceCounters() });
+  const storedRef = useRef<StoredGuard>({ fullscreenExits: 0, cameraOn: false, counters: emptyFaceCounters(), vision: emptyVisionCounters() });
   const monitorRef = useRef<FaceMonitor>(new FaceMonitor());
+  const visionMonitorRef = useRef<VisionMonitor>(new VisionMonitor());
+  const visionRef = useRef<VisionModels | null>(null);
+  const lumaCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const tickRef = useRef(0);
+  const heldRef = useRef({ gaze: false, hands: false, device: false, handsWait: VISION_RULES.handsAfterMs as number });
   const everFullscreenRef = useRef(false);
   const streamRef = useRef<MediaStream | null>(null);
   const detectorRef = useRef<Detector | null>(null);
@@ -101,7 +162,7 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
   const persist = useCallback(() => {
     const k = keyRef.current;
     if (!k) return;
-    storedRef.current = { ...storedRef.current, counters: { ...monitorRef.current.counters } };
+    storedRef.current = { ...storedRef.current, counters: { ...monitorRef.current.counters }, vision: { ...visionMonitorRef.current.counters } };
     writeStored(k, storedRef.current);
   }, []);
 
@@ -116,6 +177,8 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
     stored.cameraOn = stored.cameraOn || cameraRef.current === 'on';
     storedRef.current = stored;
     monitorRef.current = new FaceMonitor(stored.counters);
+    visionMonitorRef.current = new VisionMonitor(stored.vision);
+    heldRef.current = { gaze: false, hands: false, device: false, handsWait: VISION_RULES.handsAfterMs };
     persist();
   }, [active, sessionKey, persist]);
 
@@ -140,9 +203,15 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
     streamRef.current = null;
     detectorRef.current?.close();
     detectorRef.current = null;
+    const extra = visionRef.current;
+    visionRef.current = null;
+    extra?.face?.close();
+    extra?.hands?.close();
+    extra?.objects?.close();
     if (videoRef.current) videoRef.current.srcObject = null;
     setCameraState('idle');
     setFaceStatus('ok');
+    setVisionStatus('ok');
   }, [setCameraState]);
 
   const startCamera = useCallback(async () => {
@@ -169,8 +238,20 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
       if (streamRef.current !== stream) return;
       storedRef.current.cameraOn = true;
       monitorRef.current.reset();
+      visionMonitorRef.current.reset();
       setCameraState('on');
       persist();
+      // The extra checks load after the camera is already on, so a slow or missing model never holds the exam back.
+      void loadVision()
+        .then((models) => {
+          if (streamRef.current === stream) visionRef.current = models;
+          else {
+            models.face?.close();
+            models.hands?.close();
+            models.objects?.close();
+          }
+        })
+        .catch(() => undefined);
     } catch (err) {
       stopCamera();
       const name = (err as { name?: string }).name;
@@ -192,22 +273,74 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
       const detector = detectorRef.current;
       const stream = streamRef.current;
       if (!video || !detector || !stream) return;
-      const live = stream.getVideoTracks().some((track) => track.readyState === 'live');
+      const tracks = stream.getVideoTracks();
+      const live = tracks.some((track) => track.readyState === 'live');
       let faces = 0;
       let yaw: number | null = null;
+      let faceBox: Box | null = null;
       if (live && video.readyState >= 2) {
         try {
           const found = detector.detectForVideo(video, performance.now()).detections;
           faces = found.length;
-          if (faces === 1) yaw = yawFromKeypoints(found[0]?.keypoints ?? []);
+          if (faces === 1) {
+            yaw = yawFromKeypoints(found[0]?.keypoints ?? []);
+            const b = found[0]?.boundingBox;
+            if (b && video.videoWidth > 0 && video.videoHeight > 0) {
+              faceBox = { x: b.originX / video.videoWidth, y: b.originY / video.videoHeight, w: b.width / video.videoWidth, h: b.height / video.videoHeight };
+            }
+          }
         } catch {
           return;
         }
       } else if (live) {
         return;
       }
-      const status = monitorRef.current.update({ faces, yaw }, Date.now());
+      const now = Date.now();
+      const status = monitorRef.current.update({ faces, yaw }, now);
       setFaceStatus(status);
+
+      // Extra checks. Each model runs on its own beat to keep the load low, and its last answer is held in between.
+      tickRef.current += 1;
+      const tick = tickRef.current;
+      const held = heldRef.current;
+      const models = visionRef.current;
+      let blocked = tracks.some((track) => track.muted);
+      if (live && video.readyState >= 2) {
+        try {
+          const canvas = lumaCanvasRef.current ?? document.createElement('canvas');
+          lumaCanvasRef.current = canvas;
+          canvas.width = 16;
+          canvas.height = 12;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (ctx) {
+            ctx.drawImage(video, 0, 0, 16, 12);
+            blocked = blocked || isBlocked(meanLuma(ctx.getImageData(0, 0, 16, 12).data));
+          }
+        } catch {
+          // A frame that cannot be read is not counted as a blocked lens.
+        }
+      }
+      if (models) {
+        try {
+          const facing = faces === 1 && (yaw === null || Math.abs(yaw) <= FACE_RULES.yawLimit);
+          if (tick % 2 === 0 && models.face) {
+            const cats = facing ? models.face.detectForVideo(video, performance.now()).faceBlendshapes?.[0]?.categories : undefined;
+            held.gaze = cats ? isGazeAway(gazeFromBlendshapes(cats)) : false;
+          }
+          if (tick % 2 === 1 && models.hands) {
+            const issue = handIssue(models.hands.detectForVideo(video, performance.now()).landmarks, faceBox);
+            held.hands = issue !== null;
+            held.handsWait = issue === 'many' ? VISION_RULES.handsAfterMs : VISION_RULES.handOnFaceAfterMs;
+          }
+          if (tick % 3 === 0 && models.objects) {
+            held.device = deviceInView(models.objects.detectForVideo(video, performance.now()).detections);
+          }
+        } catch {
+          // A failed frame keeps the last answer for one more beat.
+        }
+      }
+      const extra = visionMonitorRef.current.update({ gaze: held.gaze, hands: held.hands, device: held.device, blocked }, now, { hands: held.handsWait });
+      setVisionStatus(extra);
       persist();
     }, TICK_MS);
     return () => window.clearInterval(timer);
@@ -231,7 +364,11 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
       faceMissingCount: c.faceMissingCount,
       faceMissingMs: c.faceMissingMs,
       multiFaceCount: c.multiFaceCount,
-      lookAwayCount: c.lookAwayCount
+      lookAwayCount: c.lookAwayCount,
+      gazeAwayCount: visionMonitorRef.current.counters.gazeAwayCount,
+      handAnomalyCount: visionMonitorRef.current.counters.handAnomalyCount,
+      deviceSeenCount: visionMonitorRef.current.counters.deviceSeenCount,
+      cameraBlockedCount: visionMonitorRef.current.counters.cameraBlockedCount
     };
   }, []);
 
@@ -253,10 +390,14 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
       faceStatus === 'missing' ? tr('exam.faceMissing')
         : faceStatus === 'multiple' ? tr('exam.faceMultiple')
           : faceStatus === 'away' ? tr('exam.faceAway')
-            : tr('exam.cameraOn');
+            : visionStatus === 'gaze' ? tr('exam.gazeAway')
+              : visionStatus === 'hands' ? tr('exam.handsOdd')
+                : visionStatus === 'device' ? tr('exam.deviceSeen')
+                  : visionStatus === 'blocked' ? tr('exam.lensBlocked')
+                    : tr('exam.cameraOn');
     overlay = (
       <>
-        <div className={`exam-cam ${faceStatus === 'ok' ? '' : 'warn'}`} role="status" aria-live="polite" style={camera === 'on' && !blocked ? undefined : { display: 'none' }}>
+        <div className={`exam-cam ${faceStatus === 'ok' && visionStatus === 'ok' ? '' : 'warn'}`} role="status" aria-live="polite" style={camera === 'on' && !blocked ? undefined : { display: 'none' }}>
           <video
             ref={(el) => {
               videoRef.current = el;

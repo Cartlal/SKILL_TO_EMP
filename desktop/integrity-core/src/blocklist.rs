@@ -11,6 +11,7 @@ pub enum Category {
     Messaging,
     VirtualMachine,
     LocalModel,
+    WebBrowser,
 }
 
 impl Category {
@@ -22,6 +23,7 @@ impl Category {
             Category::Messaging => "messaging",
             Category::VirtualMachine => "virtual-machine",
             Category::LocalModel => "local-model",
+            Category::WebBrowser => "web-browser",
         }
     }
 }
@@ -96,6 +98,27 @@ const RULES: &[(Category, &[&str])] = &[
             "vllm",
         ],
     ),
+    // The exam app draws its own pages with the system web view (`msedgewebview2`), which is deliberately not listed.
+    (
+        Category::WebBrowser,
+        &[
+            "chrome",
+            "msedge",
+            "firefox",
+            "brave",
+            "opera",
+            "opera_gx",
+            "vivaldi",
+            "chromium",
+            "iexplore",
+            "waterfox",
+            "librewolf",
+            "tor",
+            "duckduckgo",
+            "maxthon",
+            "arc",
+        ],
+    ),
     (
         Category::Messaging,
         &["whatsapp", "telegram", "signal", "wechat", "line", "viber"],
@@ -134,6 +157,15 @@ pub fn classify(process_name: &str) -> Option<Category> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn web_browsers_are_listed_but_the_apps_own_web_view_is_not() {
+        for name in ["chrome.exe", "MSEdge.exe", "firefox.exe", "brave.exe", "Opera.exe"] {
+            assert_eq!(classify(name), Some(Category::WebBrowser), "{name}");
+        }
+        assert_eq!(classify("msedgewebview2.exe"), None);
+        assert_eq!(classify("chromedriver.exe"), None);
+    }
 
     #[test]
     fn matches_with_case_path_and_extension() {

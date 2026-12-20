@@ -26,7 +26,15 @@ export const integritySignalsSchema = z
     /** Stretches where more than one face was seen. */
     multiFaceCount: z.number().int().min(0),
     /** Stretches where the head was turned well away from the screen. */
-    lookAwayCount: z.number().int().min(0)
+    lookAwayCount: z.number().int().min(0),
+    /** Stretches where the eyes pointed clearly off to the side or upward while the head faced the screen. */
+    gazeAwayCount: z.number().int().min(0),
+    /** Stretches with more than two hands in view, or a hand covering the face. */
+    handAnomalyCount: z.number().int().min(0),
+    /** Stretches where a phone or a book was held in view. */
+    deviceSeenCount: z.number().int().min(0),
+    /** Stretches where the camera saw nothing, as if the lens was covered. */
+    cameraBlockedCount: z.number().int().min(0)
   })
   .partial();
 export type IntegritySignals = z.infer<typeof integritySignalsSchema>;

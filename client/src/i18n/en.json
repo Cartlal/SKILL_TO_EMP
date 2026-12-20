@@ -583,7 +583,7 @@
     "resolvedReject": "Declined"
   },
   "integrity": {
-    "signalsDisclosure": "During a challenge, time spent, typing pace, tab switches, focus loss, paste size, full-screen exits and camera checks (times your face was missing, more than one face, or looking away) are recorded as counts for context. No video or photo is ever stored.",
+    "signalsDisclosure": "During a challenge, time spent, typing pace, tab switches, focus loss, paste size, full-screen exits and camera checks (times your face was missing, more than one face, eyes pointing away, unusual hands in view, a phone or book held up, or a covered camera) are recorded as counts for context. No video or photo is ever stored.",
     "checklistTitle": "Desktop environment check",
     "checklistIntro": "Blocked programs were found. Close them to earn the Desktop secure mark, or continue at the standard tier.",
     "scanFailed": "Environment scan could not run on this device. You can continue at the standard tier.",
@@ -1113,7 +1113,7 @@
     "enterFocus": "Enter focus mode",
     "tryAgain": "Try again",
     "continueNoCamera": "Continue without camera",
-    "privacy": "Face detection runs on this device. No video or photo is recorded or uploaded. Only counts, such as times you left full screen or your face was not visible, are saved as context for recruiters. You can request a human review of any flag.",
+    "privacy": "Face, eye and hand checks run on this device. No video or photo is recorded or uploaded. Only counts, such as times you left full screen, your face was not visible, your eyes pointed away or a phone was in view, are saved as context for recruiters. They never lower your score or reject you by themselves, and you can request a human review of any flag.",
     "cameraStarting": "Waiting for camera permission...",
     "cameraLoading": "Loading the on-device face check...",
     "cameraDenied": "Camera access was blocked. Allow the camera for this site in the address bar, then try again.",
@@ -1122,7 +1122,11 @@
     "cameraOn": "Camera on",
     "faceMissing": "Face not visible",
     "faceMultiple": "More than one person",
-    "faceAway": "Face the screen"
+    "faceAway": "Face the screen",
+    "gazeAway": "Eyes away from screen",
+    "handsOdd": "Unusual hands in view",
+    "deviceSeen": "Phone or book in view",
+    "lensBlocked": "Camera covered"
   },
   "hiring": {
     "recruiterDecides": "AI recommendation only - the recruiter decides.",

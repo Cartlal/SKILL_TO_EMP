@@ -7,7 +7,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter, Manager, State, Window, WindowEvent};
 
-const RESCAN_EVERY: Duration = Duration::from_secs(15);
+const RESCAN_EVERY: Duration = Duration::from_secs(5);
 
 #[derive(Default)]
 pub struct ExamState {

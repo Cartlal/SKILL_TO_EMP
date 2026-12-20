@@ -70,3 +70,15 @@ test('blocked programs in a desktop report are named by category, not program', 
   const flags = computeFlags({ type: 'code', secondsTaken: 200, report: { ...report, blockedScans: 2, blockedCategories: ['screen-share'] } });
   assert.deepEqual(flags, ['Blocked programs were running: screen-share']);
 });
+
+test('the stronger camera signals are flagged in plain words and below the limit stay quiet', () => {
+  const quiet = computeFlags({ type: 'code', secondsTaken: 200, signals: { gazeAwayCount: LIMITS.gazeAwayCount - 1, handAnomalyCount: LIMITS.handAnomalyCount - 1 } });
+  assert.deepEqual(quiet, []);
+  const flags = computeFlags({
+    type: 'code',
+    secondsTaken: 200,
+    signals: { gazeAwayCount: LIMITS.gazeAwayCount, handAnomalyCount: LIMITS.handAnomalyCount, deviceSeenCount: 1, cameraBlockedCount: 1 }
+  });
+  assert.equal(flags.length, 4);
+  assert.ok(flags.every((f) => !/reject|fail|cheat/i.test(f)));
+});

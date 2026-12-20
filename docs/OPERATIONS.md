@@ -95,7 +95,7 @@ Desktop: see [../desktop/README.md](../desktop/README.md).
 | End to end | `npm run e2e --workspace server` | The integrity and offline flows through the real API | API and database running |
 | Generated code tasks | `npm run e2e:challenges --workspace server` | Model writes tasks, server verifies, admin approves; test task removed after | API, database and model key running |
 | Learning end to end | `npm run e2e:learning --workspace server` | Study gate, timed check, injection resistance, completion, lateness | API and database running |
-| Rust | `cargo test -p integrity-core` in `desktop/` | Blocklist, scan, key, signed report (10 tests) | Rust |
+| Rust | `cargo test -p integrity-core` in `desktop/` | Blocklist, scan, key, signed report (15 tests) | Rust |
 
 Variant tests run each alternative task through the real sandbox with a reference solution (`server/src/seed/referenceSolutions.ts`). Reference solutions are test data and are never served.
 
