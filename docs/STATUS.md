@@ -78,3 +78,4 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 - See `docs/CONTEXT_B5_B10.md` for what B5 to B9 do and what is not verified.
 - [x] Pop-up questions inside lesson videos (student player, admin editor, 5 questions per video from captions). See `docs/VIDEO_QUESTIONS.md`.
 - [ ] Run `npm run videos:generate` to pre-generate for the rest of the library.
+- [x] Recruiter jobs, ranked matches, skill-gap view, hiring pipeline and consent-based invites (`docs/HIRING.md`). Checked against the API; screens not yet viewed in a browser.

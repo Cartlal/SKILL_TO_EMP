@@ -64,6 +64,18 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
 | GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |
 | GET | `/api/.well-known/issuer.json` | public | W6 | live | Issuer public keys |
+| GET | `/api/recruiter/jobs` | recruiter | Jobs | live | The recruiter's jobs with pipeline counts |
+| POST | `/api/recruiter/jobs` | recruiter | Jobs | live | Post a job with its must-have and nice-to-have skills |
+| GET | `/api/recruiter/jobs/:id` | recruiter | Jobs | live | One job |
+| PATCH | `/api/recruiter/jobs/:id` | recruiter | Jobs | live | Edit or close a job |
+| GET | `/api/recruiter/jobs/:id/matches` | recruiter | Jobs | live | Candidates ranked against the job; names stay hidden |
+| GET | `/api/recruiter/jobs/:id/matches/:pseudonym/gap` | recruiter | Jobs | live | What a candidate is missing for this job and when their own plan covers it; audited |
+| GET | `/api/recruiter/jobs/:id/pipeline` | recruiter | Jobs | live | Hiring pipeline; contact details appear only after the candidate accepts |
+| POST | `/api/recruiter/jobs/:id/pipeline` | recruiter | Jobs | live | Shortlist a candidate for this job |
+| POST | `/api/recruiter/jobs/:id/pipeline/:pseudonym/invite` | recruiter | Jobs | live | Invite a candidate; they choose whether to share their name and email |
+| PATCH | `/api/recruiter/jobs/:id/pipeline/:pseudonym` | recruiter | Jobs | live | Move a candidate to a stage or add a note; later stages need the candidate's consent |
+| GET | `/api/invites/me` | learner | Invites | live | Invites from recruiters, with what would be shared |
+| POST | `/api/invites/:id/respond` | learner | Invites | live | Accept (share name and email with that recruiter) or decline |
 | GET | `/api/recruiter/roles` | recruiter | W3 | live | Roles with open posts |
 | POST | `/api/recruiter/search` | recruiter | W3 | live | Filter and rank candidates by fit (blind by default) |
 | GET | `/api/recruiter/candidates/:pseudonym` | recruiter | W4 | live | Evidence view; writes an audit entry |

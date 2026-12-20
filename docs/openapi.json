@@ -6439,6 +6439,10 @@
                               "searchQuery": {
                                 "type": "string"
                               },
+                              "videoCount": {
+                                "type": "integer",
+                                "default": 0
+                              },
                               "status": {
                                 "type": "string",
                                 "enum": [
@@ -6553,6 +6557,10 @@
                         "searchQuery": {
                           "type": "string"
                         },
+                        "videoCount": {
+                          "type": "integer",
+                          "default": 0
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -6659,6 +6667,10 @@
                         },
                         "searchQuery": {
                           "type": "string"
+                        },
+                        "videoCount": {
+                          "type": "integer",
+                          "default": 0
                         },
                         "status": {
                           "type": "string",
@@ -7231,6 +7243,10 @@
                                 "searchQuery": {
                                   "type": "string"
                                 },
+                                "videoCount": {
+                                  "type": "integer",
+                                  "default": 0
+                                },
                                 "status": {
                                   "type": "string",
                                   "enum": [
@@ -7370,6 +7386,9 @@
                               "embedUrl": {
                                 "type": "string"
                               },
+                              "thumbnail": {
+                                "type": "string"
+                              },
                               "questions": {
                                 "type": "array",
                                 "items": {
@@ -7445,6 +7464,7 @@
                               "duration",
                               "durationSeconds",
                               "embedUrl",
+                              "thumbnail",
                               "questions",
                               "questionsOn"
                             ],
@@ -7804,6 +7824,14 @@
                             "admin"
                           ]
                         },
+                        "basis": {
+                          "type": "string",
+                          "enum": [
+                            "transcript",
+                            "title"
+                          ],
+                          "nullable": true
+                        },
                         "answered": {
                           "type": "integer"
                         },
@@ -7822,6 +7850,7 @@
                         "explanation",
                         "active",
                         "source",
+                        "basis",
                         "answered",
                         "correct"
                       ],
@@ -7956,6 +7985,14 @@
                                         "admin"
                                       ]
                                     },
+                                    "basis": {
+                                      "type": "string",
+                                      "enum": [
+                                        "transcript",
+                                        "title"
+                                      ],
+                                      "nullable": true
+                                    },
                                     "answered": {
                                       "type": "integer"
                                     },
@@ -7974,6 +8011,7 @@
                                     "explanation",
                                     "active",
                                     "source",
+                                    "basis",
                                     "answered",
                                     "correct"
                                   ],
@@ -8137,6 +8175,14 @@
                             "admin"
                           ]
                         },
+                        "basis": {
+                          "type": "string",
+                          "enum": [
+                            "transcript",
+                            "title"
+                          ],
+                          "nullable": true
+                        },
                         "answered": {
                           "type": "integer"
                         },
@@ -8155,6 +8201,7 @@
                         "explanation",
                         "active",
                         "source",
+                        "basis",
                         "answered",
                         "correct"
                       ],
@@ -9044,6 +9091,2519 @@
                       "required": [
                         "issuer",
                         "keys"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs": {
+      "get": {
+        "summary": "The recruiter's jobs with pipeline counts",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "roleId": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "skills": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skillId": {
+                                      "type": "string",
+                                      "pattern": "^S\\d{2}$"
+                                    },
+                                    "minLevel": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 4
+                                    },
+                                    "must": {
+                                      "type": "boolean",
+                                      "default": true
+                                    },
+                                    "name": {
+                                      "type": "object",
+                                      "properties": {
+                                        "en": {
+                                          "type": "string"
+                                        },
+                                        "kn": {
+                                          "type": "string"
+                                        },
+                                        "hi": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "en"
+                                      ],
+                                      "additionalProperties": false,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "skillId",
+                                    "minLevel",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "workLanguages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "openings": {
+                                "type": "integer"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "open",
+                                  "closed"
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "counts": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title",
+                              "roleId",
+                              "description",
+                              "skills",
+                              "workLanguages",
+                              "openings",
+                              "status",
+                              "createdAt",
+                              "counts"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Post a job with its must-have and nice-to-have skills",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 120
+                  },
+                  "roleId": {
+                    "type": "string",
+                    "pattern": "^J\\d{2}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "default": ""
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "minLevel": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "must": {
+                          "type": "boolean",
+                          "default": true
+                        }
+                      },
+                      "required": [
+                        "skillId",
+                        "minLevel"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 12
+                  },
+                  "workLanguages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 20
+                    },
+                    "maxItems": 6,
+                    "default": []
+                  },
+                  "openings": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "default": 1
+                  }
+                },
+                "required": [
+                  "title",
+                  "roleId",
+                  "skills"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "roleId": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "skills": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "minLevel": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "must": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "name": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "kn": {
+                                    "type": "string"
+                                  },
+                                  "hi": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "en"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "skillId",
+                              "minLevel",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "workLanguages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "openings": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "closed"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "roleId",
+                        "description",
+                        "skills",
+                        "workLanguages",
+                        "openings",
+                        "status",
+                        "createdAt",
+                        "counts"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}": {
+      "get": {
+        "summary": "One job",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "roleId": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "skills": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "minLevel": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "must": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "name": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "kn": {
+                                    "type": "string"
+                                  },
+                                  "hi": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "en"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "skillId",
+                              "minLevel",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "workLanguages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "openings": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "closed"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "roleId",
+                        "description",
+                        "skills",
+                        "workLanguages",
+                        "openings",
+                        "status",
+                        "createdAt",
+                        "counts"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit or close a job",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 120
+                  },
+                  "roleId": {
+                    "type": "string",
+                    "pattern": "^J\\d{2}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "default": ""
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "skillId": {
+                          "type": "string",
+                          "pattern": "^S\\d{2}$"
+                        },
+                        "minLevel": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "must": {
+                          "type": "boolean",
+                          "default": true
+                        }
+                      },
+                      "required": [
+                        "skillId",
+                        "minLevel"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 12
+                  },
+                  "workLanguages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 20
+                    },
+                    "maxItems": 6,
+                    "default": []
+                  },
+                  "openings": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "default": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "closed"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "roleId": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "skills": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "minLevel": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "must": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "name": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "kn": {
+                                    "type": "string"
+                                  },
+                                  "hi": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "en"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "skillId",
+                              "minLevel",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "workLanguages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "openings": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "closed"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "roleId",
+                        "description",
+                        "skills",
+                        "workLanguages",
+                        "openings",
+                        "status",
+                        "createdAt",
+                        "counts"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/matches": {
+      "get": {
+        "summary": "Candidates ranked against the job; names stay hidden",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "pageSize": {
+                          "type": "integer"
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rank": {
+                                "type": "integer"
+                              },
+                              "pseudonym": {
+                                "type": "string",
+                                "pattern": "^Candidate \\d{4}$"
+                              },
+                              "fit": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "credentialStatus": {
+                                "type": "string",
+                                "enum": [
+                                  "valid",
+                                  "revoked",
+                                  "none"
+                                ]
+                              },
+                              "meetsMust": {
+                                "type": "integer"
+                              },
+                              "mustTotal": {
+                                "type": "integer"
+                              },
+                              "meetsAll": {
+                                "type": "integer"
+                              },
+                              "total": {
+                                "type": "integer"
+                              },
+                              "chips": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skillId": {
+                                      "type": "string",
+                                      "pattern": "^S\\d{2}$"
+                                    },
+                                    "name": {
+                                      "type": "object",
+                                      "properties": {
+                                        "en": {
+                                          "type": "string"
+                                        },
+                                        "kn": {
+                                          "type": "string"
+                                        },
+                                        "hi": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "en"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "level": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 4
+                                    },
+                                    "needed": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 4
+                                    }
+                                  },
+                                  "required": [
+                                    "skillId",
+                                    "name",
+                                    "level",
+                                    "needed"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "stage": {
+                                "type": "string",
+                                "enum": [
+                                  "shortlisted",
+                                  "invited",
+                                  "interviewing",
+                                  "offered",
+                                  "hired",
+                                  "rejected"
+                                ],
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "rank",
+                              "pseudonym",
+                              "fit",
+                              "credentialStatus",
+                              "meetsMust",
+                              "mustTotal",
+                              "meetsAll",
+                              "total",
+                              "chips",
+                              "stage"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "page",
+                        "pageSize",
+                        "cards"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/matches/{pseudonym}/gap": {
+      "get": {
+        "summary": "What a candidate is missing for this job and when their own plan covers it; audited",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "pseudonym": {
+                          "type": "string",
+                          "pattern": "^Candidate \\d{4}$"
+                        },
+                        "fit": {
+                          "type": "integer"
+                        },
+                        "meetsMust": {
+                          "type": "integer"
+                        },
+                        "mustTotal": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skillId": {
+                                "type": "string",
+                                "pattern": "^S\\d{2}$"
+                              },
+                              "name": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "kn": {
+                                    "type": "string"
+                                  },
+                                  "hi": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "en"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "must": {
+                                "type": "boolean"
+                              },
+                              "required": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "level": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "met",
+                                  "above",
+                                  "gap"
+                                ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "plannedWeek": {
+                                "type": "integer",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "skillId",
+                              "name",
+                              "must",
+                              "required",
+                              "level",
+                              "state",
+                              "source",
+                              "plannedWeek"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "readyInWeeks": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pseudonym",
+                        "fit",
+                        "meetsMust",
+                        "mustTotal",
+                        "rows",
+                        "readyInWeeks",
+                        "note"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/pipeline": {
+      "get": {
+        "summary": "Hiring pipeline; contact details appear only after the candidate accepts",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "roleId": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "skills": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "minLevel": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  },
+                                  "must": {
+                                    "type": "boolean",
+                                    "default": true
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "minLevel",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workLanguages": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "openings": {
+                              "type": "integer"
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "open",
+                                "closed"
+                              ]
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "roleId",
+                            "description",
+                            "skills",
+                            "workLanguages",
+                            "openings",
+                            "status",
+                            "createdAt",
+                            "counts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "pseudonym": {
+                                "type": "string",
+                                "pattern": "^Candidate \\d{4}$"
+                              },
+                              "stage": {
+                                "type": "string",
+                                "enum": [
+                                  "shortlisted",
+                                  "invited",
+                                  "interviewing",
+                                  "offered",
+                                  "hired",
+                                  "rejected"
+                                ]
+                              },
+                              "consent": {
+                                "type": "string",
+                                "enum": [
+                                  "none",
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "fit": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "contact": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "email"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "history": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stage": {
+                                      "type": "string",
+                                      "enum": [
+                                        "shortlisted",
+                                        "invited",
+                                        "interviewing",
+                                        "offered",
+                                        "hired",
+                                        "rejected"
+                                      ]
+                                    },
+                                    "at": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  },
+                                  "required": [
+                                    "stage",
+                                    "at"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "pseudonym",
+                              "stage",
+                              "consent",
+                              "fit",
+                              "message",
+                              "note",
+                              "reason",
+                              "updatedAt",
+                              "contact",
+                              "history"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Shortlist a candidate for this job",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pseudonym": {
+                    "type": "string",
+                    "pattern": "^Candidate \\d{4}$"
+                  }
+                },
+                "required": [
+                  "pseudonym"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "roleId": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "skills": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "minLevel": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  },
+                                  "must": {
+                                    "type": "boolean",
+                                    "default": true
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "minLevel",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workLanguages": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "openings": {
+                              "type": "integer"
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "open",
+                                "closed"
+                              ]
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "roleId",
+                            "description",
+                            "skills",
+                            "workLanguages",
+                            "openings",
+                            "status",
+                            "createdAt",
+                            "counts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "pseudonym": {
+                                "type": "string",
+                                "pattern": "^Candidate \\d{4}$"
+                              },
+                              "stage": {
+                                "type": "string",
+                                "enum": [
+                                  "shortlisted",
+                                  "invited",
+                                  "interviewing",
+                                  "offered",
+                                  "hired",
+                                  "rejected"
+                                ]
+                              },
+                              "consent": {
+                                "type": "string",
+                                "enum": [
+                                  "none",
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "fit": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "contact": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "email"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "history": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stage": {
+                                      "type": "string",
+                                      "enum": [
+                                        "shortlisted",
+                                        "invited",
+                                        "interviewing",
+                                        "offered",
+                                        "hired",
+                                        "rejected"
+                                      ]
+                                    },
+                                    "at": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  },
+                                  "required": [
+                                    "stage",
+                                    "at"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "pseudonym",
+                              "stage",
+                              "consent",
+                              "fit",
+                              "message",
+                              "note",
+                              "reason",
+                              "updatedAt",
+                              "contact",
+                              "history"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/pipeline/{pseudonym}/invite": {
+      "post": {
+        "summary": "Invite a candidate; they choose whether to share their name and email",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 600
+                  }
+                },
+                "required": [
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "roleId": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "skills": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "minLevel": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  },
+                                  "must": {
+                                    "type": "boolean",
+                                    "default": true
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "minLevel",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workLanguages": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "openings": {
+                              "type": "integer"
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "open",
+                                "closed"
+                              ]
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "roleId",
+                            "description",
+                            "skills",
+                            "workLanguages",
+                            "openings",
+                            "status",
+                            "createdAt",
+                            "counts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "pseudonym": {
+                                "type": "string",
+                                "pattern": "^Candidate \\d{4}$"
+                              },
+                              "stage": {
+                                "type": "string",
+                                "enum": [
+                                  "shortlisted",
+                                  "invited",
+                                  "interviewing",
+                                  "offered",
+                                  "hired",
+                                  "rejected"
+                                ]
+                              },
+                              "consent": {
+                                "type": "string",
+                                "enum": [
+                                  "none",
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "fit": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "contact": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "email"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "history": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stage": {
+                                      "type": "string",
+                                      "enum": [
+                                        "shortlisted",
+                                        "invited",
+                                        "interviewing",
+                                        "offered",
+                                        "hired",
+                                        "rejected"
+                                      ]
+                                    },
+                                    "at": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  },
+                                  "required": [
+                                    "stage",
+                                    "at"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "pseudonym",
+                              "stage",
+                              "consent",
+                              "fit",
+                              "message",
+                              "note",
+                              "reason",
+                              "updatedAt",
+                              "contact",
+                              "history"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/recruiter/jobs/{id}/pipeline/{pseudonym}": {
+      "patch": {
+        "summary": "Move a candidate to a stage or add a note; later stages need the candidate's consent",
+        "description": "Screen: Jobs. Access: recruiter. Status: live.",
+        "tags": [
+          "recruiter"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "shortlisted",
+                      "interviewing",
+                      "offered",
+                      "hired",
+                      "rejected"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "roleId": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "skills": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "skillId": {
+                                    "type": "string",
+                                    "pattern": "^S\\d{2}$"
+                                  },
+                                  "minLevel": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4
+                                  },
+                                  "must": {
+                                    "type": "boolean",
+                                    "default": true
+                                  },
+                                  "name": {
+                                    "type": "object",
+                                    "properties": {
+                                      "en": {
+                                        "type": "string"
+                                      },
+                                      "kn": {
+                                        "type": "string"
+                                      },
+                                      "hi": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "en"
+                                    ],
+                                    "additionalProperties": false,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "skillId",
+                                  "minLevel",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workLanguages": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "openings": {
+                              "type": "integer"
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "open",
+                                "closed"
+                              ]
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "roleId",
+                            "description",
+                            "skills",
+                            "workLanguages",
+                            "openings",
+                            "status",
+                            "createdAt",
+                            "counts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "pseudonym": {
+                                "type": "string",
+                                "pattern": "^Candidate \\d{4}$"
+                              },
+                              "stage": {
+                                "type": "string",
+                                "enum": [
+                                  "shortlisted",
+                                  "invited",
+                                  "interviewing",
+                                  "offered",
+                                  "hired",
+                                  "rejected"
+                                ]
+                              },
+                              "consent": {
+                                "type": "string",
+                                "enum": [
+                                  "none",
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "fit": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "contact": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "email"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "history": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stage": {
+                                      "type": "string",
+                                      "enum": [
+                                        "shortlisted",
+                                        "invited",
+                                        "interviewing",
+                                        "offered",
+                                        "hired",
+                                        "rejected"
+                                      ]
+                                    },
+                                    "at": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    }
+                                  },
+                                  "required": [
+                                    "stage",
+                                    "at"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "pseudonym",
+                              "stage",
+                              "consent",
+                              "fit",
+                              "message",
+                              "note",
+                              "reason",
+                              "updatedAt",
+                              "contact",
+                              "history"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/invites/me": {
+      "get": {
+        "summary": "Invites from recruiters, with what would be shared",
+        "description": "Screen: Invites. Access: learner. Status: live.",
+        "tags": [
+          "invites"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "jobTitle": {
+                                "type": "string"
+                              },
+                              "from": {
+                                "type": "string"
+                              },
+                              "roleTitle": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "skills": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "object",
+                                      "properties": {
+                                        "en": {
+                                          "type": "string"
+                                        },
+                                        "kn": {
+                                          "type": "string"
+                                        },
+                                        "hi": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "en"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "minLevel": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 4
+                                    },
+                                    "must": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "minLevel",
+                                    "must"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "openings": {
+                                "type": "integer"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "willShare": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "name",
+                                    "email"
+                                  ]
+                                }
+                              },
+                              "sentAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "respondedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jobTitle",
+                              "from",
+                              "roleTitle",
+                              "message",
+                              "skills",
+                              "openings",
+                              "status",
+                              "willShare",
+                              "sentAt",
+                              "respondedAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pending": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "pending"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/invites/{id}/respond": {
+      "post": {
+        "summary": "Accept (share name and email with that recruiter) or decline",
+        "description": "Screen: Invites. Access: learner. Status: live.",
+        "tags": [
+          "invites"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accept": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "accept"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "jobTitle": {
+                                "type": "string"
+                              },
+                              "from": {
+                                "type": "string"
+                              },
+                              "roleTitle": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "skills": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "object",
+                                      "properties": {
+                                        "en": {
+                                          "type": "string"
+                                        },
+                                        "kn": {
+                                          "type": "string"
+                                        },
+                                        "hi": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "en"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "minLevel": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 4
+                                    },
+                                    "must": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "minLevel",
+                                    "must"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "openings": {
+                                "type": "integer"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "pending",
+                                  "accepted",
+                                  "declined"
+                                ]
+                              },
+                              "willShare": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "name",
+                                    "email"
+                                  ]
+                                }
+                              },
+                              "sentAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "respondedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jobTitle",
+                              "from",
+                              "roleTitle",
+                              "message",
+                              "skills",
+                              "openings",
+                              "status",
+                              "willShare",
+                              "sentAt",
+                              "respondedAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pending": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "pending"
                       ],
                       "additionalProperties": false
                     }

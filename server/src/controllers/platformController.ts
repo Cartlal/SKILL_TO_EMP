@@ -43,6 +43,22 @@ export function createPlatformController(s: Services) {
     learnStart: asyncHandler(async (req, res) => ok(res, await s.learning.startCheck(await learner(req), p(req, 'slug')), 201)),
     learnCheck: asyncHandler(async (req, res) => ok(res, await s.learning.get(await learner(req), p(req, 'id')))),
     learnAnswer: asyncHandler(async (req, res) => ok(res, await s.learning.answer(await learner(req), p(req, 'id'), req.body as { stage: 1 | 2; text: string }))),
+    // Jobs, matches, pipeline and invites
+    jobList: asyncHandler(async (req, res) => ok(res, await s.jobs.list(await actorOf(req, s)))),
+    jobCreate: asyncHandler(async (req, res) => ok(res, await s.jobs.create(await actorOf(req, s), req.body), 201)),
+    jobGet: asyncHandler(async (req, res) => ok(res, await s.jobs.get(await actorOf(req, s), p(req, 'id')))),
+    jobUpdate: asyncHandler(async (req, res) => ok(res, await s.jobs.update(await actorOf(req, s), p(req, 'id'), req.body))),
+    jobMatches: asyncHandler(async (req, res) => {
+      const q = req.query as unknown as { verifiedOnly: string; page: number; pageSize: number };
+      ok(res, await s.jobs.matches(await actorOf(req, s), p(req, 'id'), { verifiedOnly: q.verifiedOnly !== 'false', page: Number(q.page) || 1, pageSize: Number(q.pageSize) || 20 }));
+    }),
+    jobGap: asyncHandler(async (req, res) => ok(res, await s.jobs.gap(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym')))),
+    jobPipeline: asyncHandler(async (req, res) => ok(res, await s.jobs.pipeline(await actorOf(req, s), p(req, 'id')))),
+    jobAdd: asyncHandler(async (req, res) => ok(res, await s.jobs.addToPipeline(await actorOf(req, s), p(req, 'id'), (req.body as { pseudonym: string }).pseudonym), 201)),
+    jobInvite: asyncHandler(async (req, res) => ok(res, await s.jobs.invite(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym'), (req.body as { message: string }).message), 201)),
+    jobMove: asyncHandler(async (req, res) => ok(res, await s.jobs.move(await actorOf(req, s), p(req, 'id'), p(req, 'pseudonym'), req.body))),
+    invitesMine: asyncHandler(async (req, res) => ok(res, await s.jobs.invitesFor(await learner(req)))),
+    inviteRespond: asyncHandler(async (req, res) => ok(res, await s.jobs.respond(await learner(req), p(req, 'id'), (req.body as { accept: boolean }).accept))),
     videoQuestionsFor: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.forTopic(await learner(req), p(req, 'slug')))),
     videoAnswer: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.answer(await learner(req), p(req, 'id'), (req.body as { chosenIndex: number }).chosenIndex))),
     vqTopics: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.topicsList(req.query as { q?: string; category?: string }))),
