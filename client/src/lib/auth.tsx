@@ -5,13 +5,14 @@ import { ApiError, get, post } from './api';
 import { registerDesktopDeviceOnce } from './desktop';
 
 export type Lang = SupportedLang;
+export type ActiveRole = Exclude<UserRole, 'institution'>;
 
 interface AuthState {
   user: SessionUser | null;
   ready: boolean;
   lang: Lang;
   setLang: (l: Lang) => void;
-  login: (email: string, password: string, role: UserRole, keepSignedIn: boolean) => Promise<void>;
+  login: (email: string, password: string, role: ActiveRole, keepSignedIn: boolean) => Promise<void>;
   register: (input: RegisterRequest) => Promise<void>;
   /** Reloads the signed-in user, for example after the profile steps are finished. */
   refresh: () => Promise<void>;
@@ -28,6 +29,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     get<{ user: SessionUser }>('/auth/me')
       .then((d) => {
+        if (d.user.role === 'institution') {
+          void post('/auth/logout').catch(() => undefined);
+          setUser(null);
+          return;
+        }
         setUser(d.user);
         if (d.user.role === 'learner') void registerDesktopDeviceOnce(d.user.id);
       })
@@ -42,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUiLanguage(l);
   }, []);
 
-  const login = useCallback(async (email: string, password: string, role: UserRole, keepSignedIn: boolean) => {
+  const login = useCallback(async (email: string, password: string, role: ActiveRole, keepSignedIn: boolean) => {
     const d = await post<{ user: SessionUser }>('/auth/login', { email, password, role, keepSignedIn });
     setUser(d.user);
     if (d.user.role === 'learner') void registerDesktopDeviceOnce(d.user.id);
@@ -55,6 +61,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     const d = await get<{ user: SessionUser }>('/auth/me');
+    if (d.user.role === 'institution') {
+      await post('/auth/logout').catch(() => undefined);
+      setUser(null);
+      return;
+    }
     setUser(d.user);
   }, []);
 
@@ -76,6 +87,6 @@ export function useAuth(): AuthState {
 export const HOME: Record<UserRole, string> = {
   learner: '/learner',
   recruiter: '/recruiter',
-  institution: '/institution',
+  institution: '/login',
   admin: '/admin'
 };

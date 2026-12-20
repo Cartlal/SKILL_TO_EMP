@@ -103,7 +103,7 @@ function VerifyCard({
 }: {
   d: VerifyRecord;
   check: SignatureCheckResult;
-  lang: 'en' | 'kn' | 'hi';
+  lang: 'en' | 'kn' | 'hi' | 'mr';
 }) {
   const { t: tr } = useTranslation();
   const v = check.verdict;

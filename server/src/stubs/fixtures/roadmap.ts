@@ -1,13 +1,14 @@
 import { DEMO, LABEL, SKILL_NAMES, type StubSkillId } from './common.js';
 
 const step = (skillId: StubSkillId, from: number, to: number) => ({
-  skillId, name: SKILL_NAMES[skillId], from, fromLabel: LABEL[from], to, toLabel: LABEL[to]
+  skillId, name: SKILL_NAMES[skillId], from, fromLabel: LABEL[from], to, toLabel: LABEL[to], reference: null
 });
 
 /** Real kit resources (R010, R043 for S03). S02 has none in the kit, so its week lists none. */
 export const roadmap = {
   roleId: DEMO.roleId,
   roleTitle: DEMO.roleTitle,
+  reference: { title: 'Frontend roadmap', url: 'https://roadmap.sh/frontend' },
   hoursPerWeek: 3,
   lang: 'kn',
   totalWeeks: 4,

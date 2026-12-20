@@ -29,7 +29,7 @@ interface Profile {
   access: { untimed: boolean; voice: boolean; largeText: boolean };
 }
 
-const LANGS: readonly Lang[] = ['en', 'kn', 'hi'];
+const LANGS: readonly Lang[] = ['en', 'kn', 'hi', 'mr'];
 const DEVICES = ['basic-phone', 'mid-phone', 'shared-laptop', 'own-laptop'] as const;
 const LINKS = ['patchy', 'daily-limit', 'stable'] as const;
 const ACCESS_KEYS = ['untimed', 'voice', 'largeText'] as const;

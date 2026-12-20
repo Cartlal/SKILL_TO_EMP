@@ -154,7 +154,7 @@ export default function Project() {
 
   // Focus mode and camera check cover the whole project proof, from reading the repo to the end of the live change.
   const guardKey = p && p.steps.live !== 'done' ? `project:${p.id}` : null;
-  const guard = useExamGuard(guardKey, { enabled: !isDesktop(), cameraRequired: true });
+  const guard = useExamGuard(guardKey, { enabled: true, cameraRequired: true, fullscreen: !isDesktop() });
   useEffect(() => {
     if (p?.steps.live === 'done') clearStoredGuard(`project:${p.id}`);
   }, [p?.id, p?.steps.live]);

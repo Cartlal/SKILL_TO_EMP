@@ -213,7 +213,8 @@
                     "enum": [
                       "en",
                       "kn",
-                      "hi"
+                      "hi",
+                      "mr"
                     ],
                     "default": "en"
                   },
@@ -713,7 +714,8 @@
                     "enum": [
                       "en",
                       "kn",
-                      "hi"
+                      "hi",
+                      "mr"
                     ]
                   },
                   "targetRoleId": {
@@ -737,7 +739,8 @@
                       "enum": [
                         "en",
                         "kn",
-                        "hi"
+                        "hi",
+                        "mr"
                       ]
                     },
                     "minItems": 1,
@@ -1328,7 +1331,8 @@
                               "enum": [
                                 "en",
                                 "kn",
-                                "hi"
+                                "hi",
+                                "mr"
                               ]
                             },
                             "day": {
@@ -1489,6 +1493,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -1535,6 +1542,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -1780,6 +1790,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -2311,6 +2324,9 @@
                                 },
                                 "hi": {
                                   "type": "string"
+                                },
+                                "mr": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -2328,6 +2344,9 @@
                                   "type": "string"
                                 },
                                 "hi": {
+                                  "type": "string"
+                                },
+                                "mr": {
                                   "type": "string"
                                 }
                               },
@@ -2483,6 +2502,9 @@
                                 },
                                 "hi": {
                                   "type": "string"
+                                },
+                                "mr": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -2500,6 +2522,9 @@
                                   "type": "string"
                                 },
                                 "hi": {
+                                  "type": "string"
+                                },
+                                "mr": {
                                   "type": "string"
                                 }
                               },
@@ -2692,7 +2717,8 @@
                         "enum": [
                           "en",
                           "kn",
-                          "hi"
+                          "hi",
+                          "mr"
                         ]
                       },
                       "inputMode": {
@@ -3184,6 +3210,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -3201,6 +3230,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -3333,7 +3365,8 @@
                               "enum": [
                                 "en",
                                 "kn",
-                                "hi"
+                                "hi",
+                                "mr"
                               ]
                             },
                             "inputMode": {
@@ -3504,6 +3537,24 @@
                         "roleTitle": {
                           "type": "string"
                         },
+                        "reference": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "title",
+                            "url"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
                         "hoursPerWeek": {
                           "type": "integer"
                         },
@@ -3512,7 +3563,8 @@
                           "enum": [
                             "en",
                             "kn",
-                            "hi"
+                            "hi",
+                            "mr"
                           ]
                         },
                         "totalWeeks": {
@@ -3575,6 +3627,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -3611,6 +3666,24 @@
                                         "Strong",
                                         "Advanced"
                                       ]
+                                    },
+                                    "reference": {
+                                      "type": "object",
+                                      "properties": {
+                                        "title": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "title",
+                                        "url"
+                                      ],
+                                      "additionalProperties": false,
+                                      "nullable": true
                                     }
                                   },
                                   "required": [
@@ -3619,7 +3692,8 @@
                                     "from",
                                     "fromLabel",
                                     "to",
-                                    "toLabel"
+                                    "toLabel",
+                                    "reference"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -3736,6 +3810,7 @@
                       "required": [
                         "roleId",
                         "roleTitle",
+                        "reference",
                         "hoursPerWeek",
                         "lang",
                         "totalWeeks",
@@ -3797,6 +3872,24 @@
                         "roleTitle": {
                           "type": "string"
                         },
+                        "reference": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "title",
+                            "url"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
                         "hoursPerWeek": {
                           "type": "integer"
                         },
@@ -3805,7 +3898,8 @@
                           "enum": [
                             "en",
                             "kn",
-                            "hi"
+                            "hi",
+                            "mr"
                           ]
                         },
                         "totalWeeks": {
@@ -3868,6 +3962,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -3904,6 +4001,24 @@
                                         "Strong",
                                         "Advanced"
                                       ]
+                                    },
+                                    "reference": {
+                                      "type": "object",
+                                      "properties": {
+                                        "title": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "title",
+                                        "url"
+                                      ],
+                                      "additionalProperties": false,
+                                      "nullable": true
                                     }
                                   },
                                   "required": [
@@ -3912,7 +4027,8 @@
                                     "from",
                                     "fromLabel",
                                     "to",
-                                    "toLabel"
+                                    "toLabel",
+                                    "reference"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -4029,6 +4145,7 @@
                       "required": [
                         "roleId",
                         "roleTitle",
+                        "reference",
                         "hoursPerWeek",
                         "lang",
                         "totalWeeks",
@@ -4141,6 +4258,9 @@
                                 },
                                 "hi": {
                                   "type": "string"
+                                },
+                                "mr": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -4158,6 +4278,9 @@
                                   "type": "string"
                                 },
                                 "hi": {
+                                  "type": "string"
+                                },
+                                "mr": {
                                   "type": "string"
                                 }
                               },
@@ -4369,6 +4492,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -4542,6 +4668,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -4730,6 +4859,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -4903,6 +5035,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -5091,6 +5226,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -5265,6 +5403,9 @@
                                       },
                                       "hi": {
                                         "type": "string"
+                                      },
+                                      "mr": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -5367,7 +5508,8 @@
                         "enum": [
                           "en",
                           "kn",
-                          "hi"
+                          "hi",
+                          "mr"
                         ]
                       },
                       "inputMode": {
@@ -5506,6 +5648,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -5679,6 +5824,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -6113,6 +6261,9 @@
                                           },
                                           "hi": {
                                             "type": "string"
+                                          },
+                                          "mr": {
+                                            "type": "string"
                                           }
                                         },
                                         "required": [
@@ -6423,6 +6574,9 @@
                                             "type": "string"
                                           },
                                           "hi": {
+                                            "type": "string"
+                                          },
+                                          "mr": {
                                             "type": "string"
                                           }
                                         },
@@ -6863,7 +7017,8 @@
                         "enum": [
                           "en",
                           "kn",
-                          "hi"
+                          "hi",
+                          "mr"
                         ]
                       },
                       "inputMode": {
@@ -9736,6 +9891,9 @@
                                       },
                                       "hi": {
                                         "type": "string"
+                                      },
+                                      "mr": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -9977,6 +10135,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -10922,6 +11083,9 @@
                                       },
                                       "hi": {
                                         "type": "string"
+                                      },
+                                      "mr": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -11331,6 +11495,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -11647,6 +11814,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -11796,6 +11966,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -12100,6 +12273,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -12316,6 +12492,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -12461,6 +12640,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -12619,6 +12801,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -12919,6 +13104,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -13222,6 +13410,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -13539,6 +13730,9 @@
                                       },
                                       "hi": {
                                         "type": "string"
+                                      },
+                                      "mr": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -13819,6 +14013,9 @@
                                           "type": "string"
                                         },
                                         "hi": {
+                                          "type": "string"
+                                        },
+                                        "mr": {
                                           "type": "string"
                                         }
                                       },
@@ -14524,6 +14721,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -14704,6 +14904,9 @@
                                           "type": "string"
                                         },
                                         "hi": {
+                                          "type": "string"
+                                        },
+                                        "mr": {
                                           "type": "string"
                                         }
                                       },
@@ -15044,6 +15247,9 @@
                                         },
                                         "hi": {
                                           "type": "string"
+                                        },
+                                        "mr": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -15271,6 +15477,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -15383,6 +15592,9 @@
                                         "type": "string"
                                       },
                                       "hi": {
+                                        "type": "string"
+                                      },
+                                      "mr": {
                                         "type": "string"
                                       }
                                     },
@@ -15861,6 +16073,9 @@
                                 },
                                 "hi": {
                                   "type": "string"
+                                },
+                                "mr": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -15961,6 +16176,9 @@
                                   },
                                   "hi": {
                                     "type": "string"
+                                  },
+                                  "mr": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -16059,6 +16277,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },
@@ -16758,6 +16979,9 @@
                                     "type": "string"
                                   },
                                   "hi": {
+                                    "type": "string"
+                                  },
+                                  "mr": {
                                     "type": "string"
                                   }
                                 },

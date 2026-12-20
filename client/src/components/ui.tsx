@@ -86,7 +86,7 @@ export function ErrorBox({ error, onRetry }: { error: ApiError | Error | null; o
 }
 
 /** Picks the active language from an API localized field (`{ en, kn?, hi? }`), falling back to English. */
-export function pickLang(text: { en: string; kn?: string; hi?: string } | null | undefined, lang: Lang): string {
+export function pickLang(text: { en: string; kn?: string; hi?: string; mr?: string } | null | undefined, lang: Lang): string {
   if (!text) return '';
   const candidate = text[lang];
   return candidate && candidate.trim().length > 0 ? candidate : text.en;
@@ -98,6 +98,7 @@ export function dateLocale(lang?: string): string {
   const active = lang ?? i18n.language;
   if (active === 'kn') return 'kn-IN';
   if (active === 'hi') return 'hi-IN';
+  if (active === 'mr') return 'mr-IN';
   return 'en-GB';
 }
 

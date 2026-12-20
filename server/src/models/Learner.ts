@@ -2,7 +2,7 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
 
 export const DEVICE_CLASSES = ['basic-phone', 'mid-phone', 'shared-laptop', 'own-laptop'] as const;
 export const CONNECTIVITY = ['patchy', 'daily-limit', 'stable'] as const;
-export const UI_LANGUAGES = ['en', 'kn', 'hi'] as const;
+export const UI_LANGUAGES = ['en', 'kn', 'hi', 'mr'] as const;
 
 /**
  * A learner. Fields under `auditOnly` (gender, college tier, marks) exist only so the

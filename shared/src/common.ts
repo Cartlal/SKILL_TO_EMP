@@ -24,8 +24,8 @@ export const credentialIdSchema = z.string().regex(/^cred_[a-f0-9]{6,}$/, 'Looks
 export const objectIdSchema = z.string().regex(/^[a-f0-9]{24}$/, 'Not a valid id');
 export const isoDateSchema = z.string().datetime();
 
-export const uiLangSchema = z.enum(['en', 'kn', 'hi']);
-export const localizedSchema = z.object({ en: z.string(), kn: z.string().optional(), hi: z.string().optional() });
+export const uiLangSchema = z.enum(['en', 'kn', 'hi', 'mr']);
+export const localizedSchema = z.object({ en: z.string(), kn: z.string().optional(), hi: z.string().optional(), mr: z.string().optional() });
 export type Localized = z.infer<typeof localizedSchema>;
 
 /** A skill as most screens show it: id, names, and (optionally) the Figma topic label. */

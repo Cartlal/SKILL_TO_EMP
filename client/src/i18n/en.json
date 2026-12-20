@@ -24,7 +24,8 @@
       "label": "Language",
       "en": "English",
       "kn": "Kannada",
-      "hi": "Hindi"
+      "hi": "Hindi",
+      "mr": "Marathi"
     },
     "offline": {
       "banner": "Offline mode",
@@ -47,7 +48,6 @@
     "roles": {
       "learner": "Learner view",
       "recruiter": "Recruiter view",
-      "institution": "Institution view",
       "admin": "Admin view"
     },
     "nav": {
@@ -58,7 +58,6 @@
       "credential": "My credential",
       "candidateSearch": "Candidate search",
       "shortlist": "Shortlist",
-      "cohort": "Cohort",
       "fairnessAudit": "Fairness audit",
       "itemBank": "Item bank",
       "reviews": "Reviews",
@@ -92,7 +91,7 @@
   "login": {
     "heroKicker": "Verified skills, real jobs",
     "heroTitle": "Prove your skill. Cross the bridge to work.",
-    "heroBody": "Adaptive challenges in English, Kannada and Hindi. A signed credential that opens without login. A weekly plan to the job you want.",
+    "heroBody": "Adaptive challenges in English, Kannada, Hindi and Marathi. A signed credential that opens without login. A weekly plan to the job you want.",
     "statLanguages": "Languages",
     "statVerifyValue": "10 s",
     "statVerifyLabel": "To verify",
@@ -102,7 +101,6 @@
     "tabs": {
       "learner": "Learner",
       "recruiter": "Recruiter",
-      "institution": "College",
       "admin": "Admin"
     },
     "email": "Email",
@@ -238,7 +236,7 @@
     "grading": "Grading...",
     "submitAttempt": "Submit attempt",
     "queueOffline": "Save to offline queue",
-    "languageFairnessNote": "Explain in English, Kannada or Hindi. Only the logic is scored.",
+    "languageFairnessNote": "Explain in English, Kannada, Hindi or Marathi. Only the logic is scored.",
     "offlinePackTitle": "Offline practice pack",
     "offlinePackAside": "{{count}} items saved",
     "offlinePackHint": "Download up to 3 challenges before losing signal. Solve offline and sync later.",
@@ -298,7 +296,24 @@
     "milestoneReady": "Milestone ready",
     "locked": "Locked",
     "startMilestone": "Start milestone",
-    "emptyWeeks": "No roadmap weeks generated yet."
+    "emptyWeeks": "No roadmap weeks generated yet.",
+    "reference": {
+      "title": "Go deeper on roadmap.sh",
+      "note": "A free, community-made guide that opens in your browser. Your plan below still follows the skills you have proven here.",
+      "open": "Open {{title}}",
+      "skill": "Guide on roadmap.sh"
+    },
+    "path": {
+      "aria": "Learning path for {{role}}",
+      "today": "Today",
+      "todaySub": "{{proven}} of {{required}} required skills proven",
+      "here": "You are here",
+      "levelAria": "Level from {{from}} to {{to}}",
+      "goal": "Goal: {{role}}",
+      "goalSub": "Job-ready when every required skill is proven.",
+      "viewPath": "Path",
+      "viewList": "List"
+    }
   },
   "project": {
     "kicker": "Second route in · Work you already built",
@@ -466,25 +481,6 @@
     "hashChain": "Hash-chain",
     "intact": "Intact",
     "broken": "Broken"
-  },
-  "institution": {
-    "namesHidden": "Names hidden",
-    "namesShown": "Names shown",
-    "title": "Cohort readiness",
-    "downloadReport": "Download report",
-    "students": "Students",
-    "credentialsIssued": "Credentials issued",
-    "avgReadiness": "Average readiness",
-    "topGap": "Top gap",
-    "none": "None",
-    "heatmapTitle": "Skill heat map",
-    "heatmapAside": "% at Working or above",
-    "topGapsTitle": "Top gaps to teach next",
-    "belowWorking": "{{pct}}% below Working",
-    "emptyGaps": "No cohort skill gaps reported.",
-    "timelineTitle": "Credentials issued",
-    "timelineAside": "Cumulative per week",
-    "privacyNote": "Only group numbers are shown. Groups under 5 students are merged so no one can be singled out."
   },
   "admin": {
     "kicker": "Last run {{date}} · {{count}} learners",

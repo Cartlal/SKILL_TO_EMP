@@ -22,7 +22,7 @@ export const registerRequestSchema = z.object({
     .min(10, 'Use at least 10 characters')
     .max(128)
     .refine((p) => /[A-Za-z]/.test(p) && /\d/.test(p), 'Use letters and at least one number'),
-  lang: z.enum(['en', 'kn', 'hi']).default('en'),
+  lang: z.enum(['en', 'kn', 'hi', 'mr']).default('en'),
   /** Must be true: the learner has read how scores, credentials and data are used. */
   acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Please accept to continue' }) })
 });

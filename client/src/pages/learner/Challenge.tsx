@@ -84,8 +84,8 @@ export default function Challenge() {
   const activePackToken = offline.pack?.packToken ?? initialDraft.current?.packToken ?? null;
   const sessionKey = buildSessionKey(item, activeOfflineItem, activePackToken);
   const signals = useAttemptSignals(sessionKey);
-  // Focus mode and camera check: browser only. The desktop app has its own exam mode. Offline packs may skip the camera.
-  const guard = useExamGuard(sessionKey, { enabled: !isDesktop(), cameraRequired: activeOfflineItem === null });
+  // Focus mode and camera check. The desktop app has its own full-screen exam mode, so only the camera check applies there. Offline packs may skip the camera.
+  const guard = useExamGuard(sessionKey, { enabled: true, cameraRequired: activeOfflineItem === null, fullscreen: !isDesktop() });
   const collectSignals = () => ({ ...signals.snapshot(), ...guard.snapshot() });
 
   useEffect(() => () => exitExamFullscreen(), []);

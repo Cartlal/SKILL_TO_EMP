@@ -11,6 +11,7 @@ import type { Skill } from '../../models/Skill.js';
 import type { SkillProfile } from '../../models/SkillProfile.js';
 import { gapRows, readiness, type ProvenSkill } from '../gap/gap.js';
 import { orderGaps, planWeeks } from '../gap/roadmap.js';
+import { roleReference, skillReference } from '../gap/referenceRoadmaps.js';
 
 export interface HomeDeps {
   learners: typeof Learner;
@@ -106,7 +107,8 @@ export function createHomeService(deps: HomeDeps) {
         n: w.n, status,
         skills: w.skills.map((s) => ({
           skillId: s.skillId ?? '', name: c.names.get(s.skillId ?? '') ?? { en: s.skillId ?? '' },
-          from: s.from ?? 0, fromLabel: label(s.from ?? 0), to: s.to ?? 1, toLabel: label(s.to ?? 1)
+          from: s.from ?? 0, fromLabel: label(s.from ?? 0), to: s.to ?? 1, toLabel: label(s.to ?? 1),
+          reference: skillReference(s.skillId ?? '')
         })),
         resources: w.resourceIds.flatMap((id) => {
           const r = resById.get(id);
@@ -124,7 +126,7 @@ export function createHomeService(deps: HomeDeps) {
       return reasons;
     }));
     return {
-      roleId: c.role._id, roleTitle: c.role.title, hoursPerWeek: c.learner.hoursPerWeek, lang: (c.learner.lang ?? 'en') as 'en',
+      roleId: c.role._id, roleTitle: c.role.title, reference: roleReference(c.role._id), hoursPerWeek: c.learner.hoursPerWeek, lang: (c.learner.lang ?? 'en') as 'en',
       totalWeeks: out.length,
       counts: { required: rows.length, proven: rows.filter((r) => r.state !== 'gap').length, gap: rows.filter((r) => r.state === 'gap').length },
       weeks: out, gaps

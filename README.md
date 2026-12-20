@@ -10,7 +10,7 @@ Stack: TypeScript everywhere. React 18 and Vite (PWA), Node 20 and Express, Mong
 
 | For | What they get |
 |---|---|
-| Learners | A 381-topic learning library where a topic counts as completed only after a timed, written, two-stage check (no multiple choice), adaptive challenges in English, Kannada and Hindi, a "why this level" explanation, a roadmap, a signed credential, offline answers that sync later, optional voice input |
+| Learners | A 381-topic learning library where a topic counts as completed only after a timed, written, two-stage check (no multiple choice), adaptive challenges in English, Kannada, Hindi and Marathi, a "why this level" explanation, a roadmap, a signed credential, offline answers that sync later, optional voice input |
 | Recruiters | Blind search by skill, level and language or by free text, evidence with a hash-chain check, shortlist, integrity context that never changes rank |
 | Institutions | Cohort numbers over groups of 5 or more, never a student row |
 | Admins | Fairness audit (four-fifths rule and probe checks), item statistics, human review requests, audit log |

@@ -35,7 +35,6 @@ const ICONS: Record<string, string> = {
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   jobs: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
   shortlist: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
-  cohort: 'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M20 8a3 3 0 0 0-3-3M4 8a3 3 0 0 1 3-3',
   fairnessAudit: 'M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',
   recruiters: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   credentials: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z',
@@ -81,7 +80,7 @@ const NAV_KEYS: Record<UserRole, NavItem[]> = {
     { to: '/recruiter/offers', key: 'hiring.nav.offers', perm: 'offers.read' },
     { to: '/recruiter/search', key: 'hiring.nav.search' }
   ],
-  institution: [{ to: '/institution', key: 'shell.nav.cohort' }],
+  institution: [],
   admin: [
     { to: '/admin', key: 'shell.nav.fairnessAudit' },
     { to: '/admin/recruiters', key: 'shell.nav.recruiters' },
@@ -103,7 +102,7 @@ export function LangSwitch({ inverse = false }: { inverse?: boolean }) {
   };
   return (
     <div className={`seg ${inverse ? 'seg-inverse' : ''}`.trim()} role="group" aria-label={tr('common.languages.label')}>
-      {(['en', 'kn', 'hi'] as Lang[]).map((l) => (
+      {(['en', 'kn', 'hi', 'mr'] as Lang[]).map((l) => (
         <button
           type="button"
           key={l}
@@ -169,7 +168,7 @@ export function Shell({ children }: { children: ReactNode }) {
           {items.map((i) => (
             <span key={i.to} className="side-item">
               {i.group && <span className="side-group">{tr(i.group)}</span>}
-              <NavLink to={i.to} end={i.to === '/recruiter' || i.to === '/learner' || i.to === '/admin' || i.to === '/institution'}>
+              <NavLink to={i.to} end={i.to === '/recruiter' || i.to === '/learner' || i.to === '/admin'}>
                 <NavIcon navKey={i.key} />
                 <span className="nav-label">{tr(i.key)}</span>
               </NavLink>

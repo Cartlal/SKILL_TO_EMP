@@ -5,6 +5,7 @@ import type { Roadmap as RoadmapData } from 'shared';
 import { Async, ErrorBox, PageHead, Panel, pickLang, Stat } from '../../components/ui';
 import { post, useApi } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
+import RoadmapPath from './RoadmapPath';
 
 /** M4 Roadmap: weeks in prerequisite order, free resources, milestones. */
 export default function Roadmap() {
@@ -13,6 +14,7 @@ export default function Roadmap() {
   const { lang } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState<Error | null>(null);
+  const [view, setView] = useState<'path' | 'list'>('path');
 
   const startMilestone = async (n: number) => {
     try {
@@ -48,12 +50,29 @@ export default function Roadmap() {
             <Stat inverse label={tr('roadmap.gap')} value={r.counts.gap} />
           </div>
           <p className="small muted">{tr('roadmap.summary', { hours: r.hoursPerWeek })}</p>
+          {r.reference && (
+            <div className="notice stack" style={{ gap: 6 }}>
+              <b>{tr('roadmap.reference.title')}</b>
+              <span className="small muted">{tr('roadmap.reference.note')}</span>
+              <a className="btn" href={r.reference.url} target="_blank" rel="noopener noreferrer">
+                {tr('roadmap.reference.open', { title: r.reference.title })}
+              </a>
+            </div>
+          )}
           {r.gaps.map((g) => (
             <div key={g.skillId} className="notice small" style={{ marginBottom: 8 }}>
               <b>{g.skillId}:</b> {g.reason}
             </div>
           ))}
           {r.weeks.length === 0 && <div className="notice small">{tr('roadmap.emptyWeeks')}</div>}
+          {r.weeks.length > 0 && (
+            <div className="view-toggle" role="group" aria-label={tr('roadmap.path.viewPath') + ' / ' + tr('roadmap.path.viewList')}>
+              <button type="button" className={`btn ${view === 'path' ? 'primary' : ''}`} aria-pressed={view === 'path'} onClick={() => setView('path')}>{tr('roadmap.path.viewPath')}</button>
+              <button type="button" className={`btn ${view === 'list' ? 'primary' : ''}`} aria-pressed={view === 'list'} onClick={() => setView('list')}>{tr('roadmap.path.viewList')}</button>
+            </div>
+          )}
+          {view === 'path' && r.weeks.length > 0 && <RoadmapPath roadmap={r} lang={lang} onStartMilestone={(n) => void startMilestone(n)} />}
+          {(view === 'list' || r.weeks.length === 0) && (
           <div className="stack">
             {r.weeks.map((w) => (
               <Panel
@@ -67,6 +86,11 @@ export default function Roadmap() {
                     <div key={s.skillId} className="between" style={{ flexWrap: 'wrap' }}>
                       <b>{pickLang(s.name, lang)}</b>
                       <span className="mono">{s.fromLabel} &gt; {s.toLabel}</span>
+                      {s.reference && (
+                        <a className="small" href={s.reference.url} target="_blank" rel="noopener noreferrer">
+                          {tr('roadmap.reference.skill')}
+                        </a>
+                      )}
                     </div>
                   ))}
                   {w.resources.map((res) => (
@@ -97,6 +121,7 @@ export default function Roadmap() {
               </Panel>
             ))}
           </div>
+          )}
         </>
       )}</Async>
     </div>

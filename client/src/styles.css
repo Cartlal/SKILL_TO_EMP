@@ -434,3 +434,29 @@ a { color: inherit; }
   body.print-isolated .page > *:not(.print-area) { display: none !important; }
   .print-only-sheet { border: 1px solid #111111 !important; padding: 24px !important; }
 }
+
+/* Roadmap path: today, each week in order, then the job. Single column so it reads the same on a phone. */
+.rp { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 20px; }
+.rp::before { content: ''; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 3px; background: var(--line-strong); border-radius: 2px; }
+.rp-item { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; }
+.rp-node { z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--bg); border: 3px solid var(--line-strong); color: var(--text-muted); }
+.rp-node.done { background: var(--success); border-color: var(--success); color: #ffffff; }
+.rp-node.in-progress { background: var(--accent); border-color: var(--accent); color: #111111; box-shadow: 0 0 0 5px var(--warning-soft); }
+.rp-node.locked { border-style: dashed; }
+.rp-node.start { background: var(--primary); border-color: var(--primary); }
+.rp-node.goal { background: var(--inverse-bg); border-color: var(--accent); }
+.rp-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rp-card.flat { gap: 2px; padding: 10px 16px; }
+.rp-card.goal { background: var(--inverse-bg); color: var(--inverse-text); border-color: var(--inverse-bg); gap: 4px; }
+.rp-card.goal a { color: var(--accent); }
+.rp-item.locked .rp-card { opacity: 0.7; border-style: dashed; }
+.rp-item.in-progress .rp-card { border-color: var(--accent); border-width: 2px; }
+.rp-levelrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rp-levels { display: inline-flex; gap: 4px; }
+.rp-seg { width: 26px; height: 8px; border-radius: 4px; border: 1.5px solid var(--line-strong); background: transparent; }
+.rp-seg.held { background: var(--primary); border-color: var(--primary); }
+.rp-seg.planned { border-color: var(--accent); background: var(--warning-soft); }
+.rp-branches { display: flex; flex-direction: column; gap: 6px; border-left: 3px dotted var(--line-strong); padding-left: 12px; margin-left: 4px; }
+.rp-leaf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.view-toggle { display: inline-flex; gap: 8px; margin: 16px 0 20px; }
+.rp { margin-bottom: 8px; }

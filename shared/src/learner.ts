@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { profileSchema } from './profile.js';
 
-export const UI_LANGUAGES = ['en', 'kn', 'hi'] as const;
+export const UI_LANGUAGES = ['en', 'kn', 'hi', 'mr'] as const;
 
 /** Body of PATCH /learners/me (M1 onboarding). Every field is optional; at least one is required. */
 export const learnerPatchSchema = z

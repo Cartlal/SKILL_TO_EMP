@@ -47,7 +47,7 @@ export function orderGaps(gaps: GapInput[], skills: RoadmapSkill[], proven: Map<
   return out;
 }
 
-const LANG_CODE: Record<string, string> = { en: 'English', kn: 'Kannada', hi: 'Hindi' };
+const LANG_CODE: Record<string, string> = { en: 'English', kn: 'Kannada', hi: 'Hindi', mr: 'Marathi' };
 
 /** 1 or 2 resources that reach the target level: learner language first, then low data if needed, then shortest. */
 export function pickResources(skillId: string, to: number, resources: RoadmapResource[], lang: string, lowDataFirst: boolean): RoadmapResource[] {

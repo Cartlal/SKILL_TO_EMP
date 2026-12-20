@@ -60,7 +60,7 @@ export function createAuthService(deps: AuthDeps) {
     }
     const firstRole = await deps.roles.findOne().sort({ _id: 1 }).lean();
     if (!firstRole) throw new HttpError(503, 'NOT_READY', 'The role catalogue is empty');
-    const language = { en: 'English', kn: 'Kannada', hi: 'Hindi' }[input.lang];
+    const language = { en: 'English', kn: 'Kannada', hi: 'Hindi', mr: 'Marathi' }[input.lang];
     const learner = await deps.learners.create({
       kitId: `SELF-${randomBytes(5).toString('hex')}`,
       pseudonym: await freshPseudonym(),

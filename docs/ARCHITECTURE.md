@@ -6,7 +6,7 @@ How the system is put together, how a request moves through it, and where each r
 
 SKILL_TO_EMP turns what a learner can do into proof an employer can trust, without showing the employer who the learner is.
 
-1. A learner picks a target job and takes short adaptive challenges in English, Kannada or Hindi (the interface languages) and explains the answer in their own words.
+1. A learner picks a target job and takes short adaptive challenges in English, Kannada, Hindi or Marathi (the interface languages) and explains the answer in their own words.
 2. The server grades the code against hidden tests, scores the explanation against a visible rubric, and gives a level from 0 to 4 with a plain-language reason.
 3. Proven levels build a skill profile. The gap to the target job becomes a week-by-week roadmap of free resources.
 4. A learner who is ready can issue a signed credential. Anyone can verify it on a public page without signing in.

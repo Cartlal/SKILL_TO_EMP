@@ -1,5 +1,5 @@
-export type UiLangCode = 'en' | 'kn' | 'hi';
-export type VoiceLangCode = UiLangCode | 'mr' | 'ta' | 'te';
+export type UiLangCode = 'en' | 'kn' | 'hi' | 'mr';
+export type VoiceLangCode = UiLangCode | 'ta' | 'te';
 
 export interface LanguageOption {
   code: VoiceLangCode;
@@ -10,14 +10,14 @@ export interface LanguageOption {
 }
 
 /**
- * Decided UI languages are English, Kannada and Hindi.
+ * Decided UI languages are English, Kannada, Hindi and Marathi.
  * Additional Indian locales remain available as Web Speech recognition locales only.
  */
 export const SUPPORTED_LANGUAGES: readonly LanguageOption[] = [
   { code: 'en', nativeLabel: 'English', englishLabel: 'English', speechLocale: 'en-IN', uiSupported: true },
   { code: 'kn', nativeLabel: 'ಕನ್ನಡ', englishLabel: 'Kannada', speechLocale: 'kn-IN', uiSupported: true },
   { code: 'hi', nativeLabel: 'हिन्दी', englishLabel: 'Hindi', speechLocale: 'hi-IN', uiSupported: true },
-  { code: 'mr', nativeLabel: 'मराठी', englishLabel: 'Marathi', speechLocale: 'mr-IN', uiSupported: false },
+  { code: 'mr', nativeLabel: 'मराठी', englishLabel: 'Marathi', speechLocale: 'mr-IN', uiSupported: true },
   { code: 'ta', nativeLabel: 'தமிழ்', englishLabel: 'Tamil', speechLocale: 'ta-IN', uiSupported: false },
   { code: 'te', nativeLabel: 'తెలుగు', englishLabel: 'Telugu', speechLocale: 'te-IN', uiSupported: false }
 ];
@@ -30,5 +30,5 @@ export function getSpeechLocale(code: string): string {
 }
 
 export function isUiLang(code: string): code is UiLangCode {
-  return code === 'en' || code === 'kn' || code === 'hi';
+  return code === 'en' || code === 'kn' || code === 'hi' || code === 'mr';
 }

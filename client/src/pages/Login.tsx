@@ -1,16 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import type { UserRole } from 'shared';
 import { LangSwitch } from '../components/Shell';
 import { BrandMark, ErrorBox } from '../components/ui';
 import { ApiError } from '../lib/api';
-import { HOME, useAuth } from '../lib/auth';
+import { HOME, useAuth, type ActiveRole } from '../lib/auth';
 
-const TABS: { role: UserRole; hint: string }[] = [
+const TABS: { role: ActiveRole; hint: string }[] = [
   { role: 'learner', hint: 'l004@demo.test' },
   { role: 'recruiter', hint: 'recruiter@demo.test' },
-  { role: 'institution', hint: 'institution@demo.test' },
   { role: 'admin', hint: 'admin@demo.test' }
 ];
 
@@ -19,7 +17,7 @@ export default function Login() {
   const { t: tr } = useTranslation();
   const { user, login } = useAuth();
   const navigate = useNavigate();
-  const [role, setRole] = useState<UserRole>('learner');
+  const [role, setRole] = useState<ActiveRole>('learner');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [keep, setKeep] = useState(false);

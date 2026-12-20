@@ -28,7 +28,6 @@ const Offers = lazy(() => import('./pages/recruiter/Offers'));
 const Search = lazy(() => import('./pages/recruiter/Search'));
 const Shortlist = lazy(() => import('./pages/recruiter/Shortlist'));
 const Candidate = lazy(() => import('./pages/recruiter/Candidate'));
-const Institution = lazy(() => import('./pages/institution/Institution'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 const ItemBank = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.ItemBank })));
 const Reviews = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.Reviews })));
@@ -122,8 +121,6 @@ export default function App() {
           <Route path="/recruiter/jobs/:id" element={page('recruiter', <JobPage />)} />
           <Route path="/recruiter/shortlist" element={page('recruiter', <Shortlist />)} />
           <Route path="/recruiter/candidates/:pseudonym" element={page('recruiter', <Candidate />)} />
-
-          <Route path="/institution" element={page('institution', <Institution />)} />
 
           <Route path="/admin" element={page('admin', <Admin />)} />
           <Route path="/admin/video-questions" element={page('admin', <VideoQuestions />)} />

@@ -150,7 +150,7 @@ export interface FullJobDetail {
   title: string;
   roleId: string;
   description: string;
-  skills: (JobSkillInput & { name: { en: string; kn?: string; hi?: string } | null })[];
+  skills: (JobSkillInput & { name: { en: string; kn?: string; hi?: string; mr?: string } | null })[];
   workLanguages: string[];
   openings: number;
   status: 'draft' | 'open' | 'paused' | 'closed';
@@ -177,7 +177,7 @@ export interface ApplicationRow {
   appliedAt: string;
   updatedAt: string;
   reason: string;
-  skills: { skillId: string; name: { en: string; kn?: string; hi?: string }; level: number; needed: number }[];
+  skills: { skillId: string; name: { en: string; kn?: string; hi?: string; mr?: string }; level: number; needed: number }[];
   contact: { name: string; email: string } | null;
 }
 
@@ -210,7 +210,7 @@ export interface ApplicationDetail extends ApplicationRow {
     text: string;
     rows: {
       skillId: string;
-      name: { en: string; kn?: string; hi?: string };
+      name: { en: string; kn?: string; hi?: string; mr?: string };
       must: boolean;
       required: number;
       level: number;

@@ -3,10 +3,11 @@ import { initReactI18next } from 'react-i18next';
 import en from './en.json';
 import hi from './hi.json';
 import kn from './kn.json';
+import mr from './mr.json';
 
-export type SupportedLang = 'en' | 'kn' | 'hi';
+export type SupportedLang = 'en' | 'kn' | 'hi' | 'mr';
 
-const SUPPORTED: readonly SupportedLang[] = ['en', 'kn', 'hi'];
+const SUPPORTED: readonly SupportedLang[] = ['en', 'kn', 'hi', 'mr'];
 
 /** Reads the persisted UI language from localStorage, defaulting to English. */
 export function readStoredLang(): SupportedLang {
@@ -28,7 +29,8 @@ void i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
     kn: { translation: kn },
-    hi: { translation: hi }
+    hi: { translation: hi },
+    mr: { translation: mr }
   },
   lng: initialLang,
   fallbackLng: 'en',

@@ -70,10 +70,11 @@ async function loadDetector(): Promise<Detector> {
 /**
  * Exam focus mode for the browser: the question stays hidden behind a gate until the page is full screen and, when
  * required, the camera is running. Face checks run on the device; only counters are returned by `snapshot`.
+ * The desktop app passes `fullscreen: false` because its own exam mode locks the window; the camera check still applies.
  */
-export function useExamGuard(sessionKey: string | null, options: { enabled: boolean; cameraRequired: boolean }) {
+export function useExamGuard(sessionKey: string | null, options: { enabled: boolean; cameraRequired: boolean; fullscreen?: boolean }) {
   const { t: tr } = useTranslation();
-  const { enabled, cameraRequired } = options;
+  const { enabled, cameraRequired, fullscreen = true } = options;
   const active = enabled && sessionKey !== null;
 
   const [isFullscreen, setIsFullscreen] = useState(() => typeof document !== 'undefined' && !!document.fullscreenElement);
@@ -152,7 +153,13 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
     }
     setCameraState('starting');
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+      // Some laptop camera drivers refuse a fixed small size; retry once with the camera's own default.
+      const stream = await navigator.mediaDevices
+        .getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false })
+        .catch((err: { name?: string }) => {
+          if (err?.name !== 'NotReadableError' && err?.name !== 'OverconstrainedError') throw err;
+          return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        });
       streamRef.current = stream;
       stream.getVideoTracks()[0]?.addEventListener('ended', () => {
         if (streamRef.current === stream) setCameraState('error');
@@ -212,9 +219,9 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
   }, []);
 
   const begin = useCallback(() => {
-    enterFullscreen();
+    if (fullscreen) enterFullscreen();
     void startCamera();
-  }, [enterFullscreen, startCamera]);
+  }, [enterFullscreen, fullscreen, startCamera]);
 
   const snapshot = useCallback((): Partial<IntegritySignals> => {
     const c = monitorRef.current.counters;
@@ -228,7 +235,7 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
     };
   }, []);
 
-  const fullscreenOk = !fullscreenSupported() || isFullscreen;
+  const fullscreenOk = !fullscreen || !fullscreenSupported() || isFullscreen;
   const cameraOk = camera === 'on' || (!cameraRequired && skipCamera);
   const blocked = active && (!fullscreenOk || !cameraOk);
 
@@ -271,10 +278,12 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
               <h2 style={{ margin: 0 }}>{tr('exam.gateTitle')}</h2>
               <p className="small muted">{tr('exam.gateIntro')}</p>
               <div className="stack" style={{ gap: 8 }}>
-                <div className="notice between">
-                  <span>{tr('exam.rowFullscreen')}</span>
-                  <span className={`badge ${fullscreenOk ? 'ok' : 'warn'}`}>{fullscreenOk ? tr('exam.ready') : tr('exam.needed')}</span>
-                </div>
+                {fullscreen && (
+                  <div className="notice between">
+                    <span>{tr('exam.rowFullscreen')}</span>
+                    <span className={`badge ${fullscreenOk ? 'ok' : 'warn'}`}>{fullscreenOk ? tr('exam.ready') : tr('exam.needed')}</span>
+                  </div>
+                )}
                 <div className="notice between">
                   <span>{tr(cameraRequired ? 'exam.rowCamera' : 'exam.rowCameraOptional')}</span>
                   <span className={`badge ${cameraOk ? 'ok' : 'warn'}`}>{cameraOk ? tr('exam.ready') : tr('exam.needed')}</span>
@@ -287,7 +296,7 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
                   {camera === 'denied' || camera === 'missing' || camera === 'error' ? tr('exam.tryAgain') : tr('exam.enterFocus')}
                 </button>
                 {!cameraRequired && camera !== 'on' && !skipCamera && (
-                  <button type="button" className="btn" onClick={() => { enterFullscreen(); setSkipCamera(true); }} disabled={busy}>
+                  <button type="button" className="btn" onClick={() => { if (fullscreen) enterFullscreen(); setSkipCamera(true); }} disabled={busy}>
                     {tr('exam.continueNoCamera')}
                   </button>
                 )}

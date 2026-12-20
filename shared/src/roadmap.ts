@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { levelLabelSchema, levelSchema, localizedSchema, roleIdSchema, skillIdSchema, uiLangSchema } from './common.js';
 
+/** A pointer to a public roadmap on roadmap.sh; only the title and address, never its content. */
+export const referenceLinkSchema = z.object({ title: z.string(), url: z.string().url() });
+
 export const resourceSchema = z.object({
   id: z.string(),
   skillId: skillIdSchema,
@@ -23,7 +26,8 @@ export const roadmapWeekSchema = z.object({
       from: levelSchema,
       fromLabel: levelLabelSchema,
       to: levelSchema,
-      toLabel: levelLabelSchema
+      toLabel: levelLabelSchema,
+      reference: referenceLinkSchema.nullable()
     })
   ),
   resources: z.array(resourceSchema),
@@ -35,6 +39,7 @@ export const roadmapWeekSchema = z.object({
 export const roadmapSchema = z.object({
   roleId: roleIdSchema,
   roleTitle: z.string(),
+  reference: referenceLinkSchema.nullable(),
   hoursPerWeek: z.number().int(),
   lang: uiLangSchema,
   totalWeeks: z.number().int(),
