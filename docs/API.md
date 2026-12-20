@@ -54,6 +54,15 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | POST | `/api/learning/topics/:slug/check` | learner | Learn | live | Start the timed, written check for a studied topic |
 | GET | `/api/learning/checks/:id` | learner | Learn | live | An open check with its deadline |
 | POST | `/api/learning/checks/:id/answer` | learner | Learn | live | Answer stage 1 or stage 2; stage 2 completes the topic when passed |
+| GET | `/api/learning/topics/:slug/videos` | learner | Learn | live | Lesson videos of a topic with the questions that pop up at set times |
+| POST | `/api/learning/video-questions/:id/answer` | learner | Learn | live | Answer a pop-up question; the first answer counts and the right answer is shown |
+| GET | `/api/admin/video-questions` | admin | Admin | live | Topics with how many videos and pop-up questions each has |
+| GET | `/api/admin/video-questions/topics/:slug` | admin | Admin | live | One topic: its videos, questions, switches and answer stats |
+| POST | `/api/admin/video-questions` | admin | Admin | live | Add a pop-up question at a time in a video |
+| PATCH | `/api/admin/video-questions/:id` | admin | Admin | live | Edit the wording, options, answer, time or on/off of a question |
+| DELETE | `/api/admin/video-questions/:id` | admin | Admin | live | Delete a question and its answers |
+| POST | `/api/admin/video-questions/generate` | admin | Admin | live | Ask the model for 3 spaced questions for a video, or a fresh one for a slot |
+| POST | `/api/admin/video-questions/switch` | admin | Admin | live | Turn pop-up questions on or off for everything or for one video |
 | GET | `/api/learning/progress/me` | learner | Learn, M6 | live | Topics completed and studying, with the latest completions |
 | POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
 | GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |

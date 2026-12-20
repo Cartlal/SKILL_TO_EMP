@@ -20,7 +20,9 @@ import { loadIssuerKey } from './credential/keys.js';
 import { createGeminiClient, type LlmClient } from './evaluator/gemini.js';
 import { createHomeService } from './home/homeService.js';
 import { SpotCheck } from '../models/SpotCheck.js';
-import { LearningCheck, LearningProgress, LearningTopic } from '../models/Learning.js';
+import { LearningCheck, LearningProgress, LearningTopic, VideoAnswer, VideoQuestion, VideoSwitch } from '../models/Learning.js';
+import { fetchTranscript } from './videoQuestions/transcript.js';
+import { createVideoQuestionService } from './videoQuestions/videoQuestionService.js';
 import { createLearningService } from './learning/learningService.js';
 import { GeneratedQuestion } from '../models/GeneratedQuestion.js';
 import { GeneratedChallenge } from '../models/GeneratedChallenge.js';
@@ -67,6 +69,7 @@ export function createServices(config: ServiceConfig) {
     integrity,
     spotChecks,
     learning: createLearningService({ topics: LearningTopic, progress: LearningProgress, checks: LearningCheck, evaluate: scoring.evaluateCached, generate: generator.learningCheck }),
+    videoQuestions: createVideoQuestionService({ topics: LearningTopic, questions: VideoQuestion, answers: VideoAnswer, switches: VideoSwitch, llm, transcripts: fetchTranscript }),
     assessments,
     codeChallenges: createCodeChallengeService({ llm, enabled: config.generateQuestions ?? true, skills: Skill, challenges: Challenge, drafts: GeneratedChallenge, audit: AuditLog, runCode }),
     credentials,

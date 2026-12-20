@@ -1,0 +1,133 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Business and Organisational Knowledge
+
+1. TOPIC: How organisations create value
+   topicSlug: how-organisations-create-value
+   - videoId: mm6p6Gr-1Ig | 3:08 | How Companies Create Value and Select Target Markets Explained! |Marketing Basics 2024
+   - videoId: pJwtrQUzguU | 8:01 | Value Chain Analysis: How Companies Make More Profit
+   - videoId: hoRbgGSYXQE | 16:41 | Lean Thinking Explained | Eliminate Waste & Create Value in Your Organization
+
+2. TOPIC: Business models and revenue models
+   topicSlug: business-models-and-revenue-models
+   - videoId: oWZbWzAyHAE | 32:44 | Startup Business Models and Pricing | Startup School
+   - videoId: YhiO4GnRR4c | 4:33 | Revenue Models Explained With Examples
+   - videoId: pESd5dDvbeA | 15:57 | Simply Explaining Every Business Model
+
+3. TOPIC: Basic accounting: income, expenses, assets and liabilities
+   topicSlug: basic-accounting-income-expenses-assets-and-liabilities
+   - videoId: 5K5ehYKm_rI | 1:58 | Basic Accounting & Bookkeeping  I Assets, Liabilities, Equity, Income, Expenses (for Beginners)
+   - videoId: gBo3ydaaops | 8:37 | Asset vs Liability vs Equity vs Revenue vs Expense | Accounting Basics Explained Simply
+   - videoId: xWKfKCnQqAE | 33:04 | Basic Concept of Accounting By Saheb Academy - Class 11 / B.COM / CA Foundation
+
+4. TOPIC: Profit and loss, balance sheets and cash flow
+   topicSlug: profit-and-loss-balance-sheets-and-cash-flow
+   - videoId: OGJBapKV1oE | 12:19 | Connecting the Income Statement, Balance Sheet, and Cash Flow Statement
+   - videoId: Fi1wkUczuyk | 9:06 | FINANCIAL STATEMENTS: all the basics in 8 MINS!
+   - videoId: LhX_9EB3Uew | 1:04:19 | 3 Financial Statements Explained | P&L, Balance Sheet and Cash Flow | Complete Guide by Kuldeep Sir
+
+5. TOPIC: Budgeting, costing, pricing and unit economics
+   topicSlug: budgeting-costing-pricing-and-unit-economics
+   - videoId: JOa2hvc3yMM | 5:50 | Unit Economics: CAC, Payback & Lifetime Value | Lesson 9.4 Pt 3
+   - videoId: xcN0OlQV7hI | 15:51 | Materials, Labour and Overhead Budgets Explained
+   - videoId: f640XIT7ZgA | 1:29 | Fixed/Variable/Total Costs and the Marginal Cost of Production Defined & Explained in One Minute
+
+6. TOPIC: Marketing principles and customer research
+   topicSlug: marketing-principles-and-customer-research
+   - videoId: HQgOVOflydw | 5:17 | 📚 Principles of Marketing — Explained in 5 Minutes | Kotler & Armstrong
+   - videoId: Mo2JbBVc4qk | 9:09 | Understanding the Core Principles of Marketing (9 Minutes)
+   - videoId: FxAlzbMQ_Mk | 38:06 | B.Com 1st Sem 2026 | Principles of Marketing | Market Behaviour & Business Decisions | Part 1
+
+7. TOPIC: Sales process, lead generation and customer relationship management
+   topicSlug: sales-process-lead-generation-and-customer-relationship-management
+   - videoId: sQD7kaZ5h0s | 6:43 | What Is CRM? | Introduction To CRM Software| CRM Projects For Beginners | CRM 2022 | Simplilearn
+   - videoId: HkStTuVWmdk | 11:22 | What is Lead Management & How Does It Work? | Salesforce Explained
+   - videoId: T0HPaBGERLA | 4:11 | What Is CRM & How Does it Work? (Hindi) | Customer Relationship Management | telecrm
+
+8. TOPIC: Operations, supply chains, inventory and logistics
+   topicSlug: operations-supply-chains-inventory-and-logistics
+   - videoId: Lpp9bHtPAN0 | 6:36 | Supply Chain Management In 6 Minutes | What Is Supply Chain Management? | Simplilearn
+   - videoId: 1X_js5zbTiA | 8:14 | Supply Chain Masterclass: SCM Fundamentals Explained for Beginners
+   - videoId: qYac28pJ_hc | 18:18 | Supply Chain Management (SCM) Explained in 18 min
+
+9. TOPIC: Procurement, vendors and contract basics
+   topicSlug: procurement-vendors-and-contract-basics
+   - videoId: UT0Nhm68Q3I | 9:54 | Procurement Documents & Contract Basics
+   - videoId: ZCIJQJRw6xw | 12:44 | What is Procurement? Procurement Process Explained in 12 minutes
+   - videoId: Hsq-oqlLP0A | 2:49 | Explained Procurement vs Purchasing in 2 min! | Difference between Procurement and Purchasing
+
+10. TOPIC: Human resources and people operations
+   topicSlug: human-resources-and-people-operations
+   - videoId: bI9RZjF-538 | 10:57 | Human Resource Management (HRM) Explained in 10 minutes
+   - videoId: jIGEIlVgapE | 10:10 | What is People Operations?
+   - videoId: FfUGsFA-_0w | 7:48 | HR operations Roles & Responsibilities|Duties of HR Operations#labourlawadvisor
+
+11. TOPIC: Project management: scope, time, cost, risk and quality
+   topicSlug: project-management-scope-time-cost-risk-and-quality
+   - videoId: JHSHOAfV-uw | 3:57 | What is the Iron Triangle? Time, Cost, Quality, Scope?
+   - videoId: Yl1TptybUOc | 3:44 | What Is the Triple Constraint in Project Management? | Time, Cost and Scope Explained
+   - videoId: H8eITsaPJ-8 | 8:10 | What is triple constraints in project management|Project Management Triangle(Scope, time & Cost)
+
+12. TOPIC: Agile, Scrum, Kanban and traditional project methods
+   topicSlug: agile-scrum-kanban-and-traditional-project-methods
+   - videoId: WjwEh15M5Rw | 35:31 | What is Agile? | Agile Methodology | Agile Frameworks - Scrum, Kanban, Lean, XP, Crystal | Edureka
+   - videoId: Eq0306zMUXs | 9:39 | Kanban Methodology In Agile | Kanban Tutorial | Agile Training For Beginners | Simplilearn
+   - videoId: U28U5QXs4jk | 5:33 | Agile vs Waterfall: Which Project Management Methodology Is Right for You?
+
+13. TOPIC: Business analysis and process mapping
+   topicSlug: business-analysis-and-process-mapping
+   - videoId: zGB9SScvoQU | 13:16 | Business Process Mapping 101 (Step By Step Guide)
+   - videoId: 3oBMG8jL4eE | 2:46 | Process Mapping For Business Analysts
+   - videoId: sUdhXn1w75Y | 6:37 | What is Business Process Modeling?
+
+14. TOPIC: Strategy, competition and market research
+   topicSlug: strategy-competition-and-market-research
+   - videoId: Abc36K50ZcM | 11:01 | Competitor analysis, Competition analysis, competitive, business policy and strategic management,
+   - videoId: vA_Fo4o6-8A | 13:17 | Brand Strategy: Market Research Playbook
+   - videoId: CqaFYgRGDmo | 5:14 | Market Research | The Secret Ingredient for Business Success
+
+15. TOPIC: Entrepreneurship, startup validation and business planning
+   topicSlug: entrepreneurship-startup-validation-and-business-planning
+   - videoId: NCw2Up8sZuQ | 7:10 | What is Feasibility Analysis? | Entrepreneurship | From A Business Professor
+   - videoId: oQOKxaApmu4 | 11:21 | The Adaptive Business Plan System Explained (Step-by-Step Guide for Startups & Ent.) by Boomy Tokan
+   - videoId: RKhcqYh4T0c | 18:33 | Business Plan, Purpose and Contents of a business plan, Introduction to Entrepreneurship in hindi
+
+16. TOPIC: Customer service and customer success
+   topicSlug: customer-service-and-customer-success
+   - videoId: lkcmFBuj9JE | 4:50 | Customer Success Manager career path, skills, and responsibilities
+   - videoId: u3tdd_rTxbA | 4:26 | What is CUSTOMER SUCCESS?
+   - videoId: c6_UgcQ9A5M | 5:55 | CS Ops: What is customer success operations? And do you really need it?
+
+17. TOPIC: Business continuity and risk management
+   topicSlug: business-continuity-and-risk-management
+   - videoId: 1_KuRuPcPJ8 | 9:39 | What is Business Continuity Management (BCM)? | Complete Guide for Auditors & Risk Professionals
+   - videoId: jfaABy0E6r4 | 13:24 | Risk Management | Process and Approaches | Real-Time Examples | in 14 min
+   - videoId: qKFPa1Ce9U4 | 11:31 | BCP Process Step by Step: Everything You Need To Know
+
+18. TOPIC: Corporate governance, ethics and compliance
+   topicSlug: corporate-governance-ethics-and-compliance
+   - videoId: U6qPQ7NcqXY | 8:03 | Corporate Governance : Meaning, Principles of Corporate Governance, Strategic Management, aktu mba
+   - videoId: u84HjCXac5I | 11:04 | CORPORATE GOVERNANCE IN HINDI | Concept, Objective, Importance, Impact, Practices in India | ppt
+   - videoId: GiYBSHgPEgE | 14:19 | 22. "Complete Concept of Corporate Governance" - Company Law Subject
+
+19. TOPIC: Business writing, proposals and presentations
+   topicSlug: business-writing-proposals-and-presentations
+   - videoId: 2j3cKR28r5Q | 8:14 | How to Write a Business Proposal Step-by-Step with FREE Template
+   - videoId: MesVZNLoSQ0 | 16:53 | How To Present A Business Proposal To A Client
+   - videoId: lFmirsrQc0o | 17:23 | How to Write Consulting Proposals - What You Need to Include
+
+20. TOPIC: Product management and product lifecycle
+   topicSlug: product-management-and-product-lifecycle
+   - videoId: MOLJsQaYnYs | 13:16 | Product Management Lifecycle | Four Stages Of Product Life Cycle | PLM Explained | Simplilearn
+   - videoId: Vp_Ndyq_p2g | 4:46 | Product Life cycle, 4 stages of product life Cycle
+   - videoId: 5nAeyqNuZYU | 39:25 | Product Management 101: Everything You Need to Know (Full Course)

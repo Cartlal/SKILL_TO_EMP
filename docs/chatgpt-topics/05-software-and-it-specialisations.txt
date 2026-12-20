@@ -1,0 +1,163 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Software and IT Specialisations
+
+1. TOPIC: Front-end development: React, Angular, Vue or similar
+   topicSlug: front-end-development-react-angular-vue-or-similar
+   - videoId: W7kSd1nSrJI | 19:08 | Single Page Applications: Why & When to use React/Angular/Vue.js?
+   - videoId: pEbIhUySqbk | 7:39 | React vs Angular vs Vue: What to Learn to Get a Front-end Job
+   - videoId: qwDp5pZA_TA | 16:18 | The Front-end Frameworks Guide 2026: React vs Angular vs Vue vs Svelt vs Solid vs Astro
+
+2. TOPIC: Back-end development: Node.js, Java, Python, .NET, Go or similar
+   topicSlug: back-end-development-node-js-java-python-net-go-or-similar
+   - videoId: XBu54nfzxAQ | 12:58 | Backend web development - a complete overview
+   - videoId: OeEHJgzqS1k | 8:24 | The Complete Backend Developer Roadmap
+   - videoId: P-fDVxjSXEw | 8:10 | What is Node.js? JavaScript Back-End Tutorial
+
+3. TOPIC: Full-stack application development
+   topicSlug: full-stack-application-development
+   - videoId: LzMnsfqjzkA | 47:29:21 | Become a Fullstack Developer from Scratch – Full Beginner’s Tutorial
+   - videoId: vUXKot0bpWQ | 5:45 | How to Approach a Fullstack Project? | Web Development
+   - videoId: 8vIDZO_w7lY | 11:32:23 | Build 3 Complete Full-Stack Web Apps and Launch Your Developer Career
+
+4. TOPIC: Mobile development: Android, iOS, Flutter or React Native
+   topicSlug: mobile-development-android-ios-flutter-or-react-native
+   - videoId: oaYIiJvtJ0g | 15:15 | React Native Tutorial for Beginners: Build App with AI (2026)
+   - videoId: 5-V0-y1iP3Q | 9:20 | React Native vs Flutter | Which one should you Learn in 2022 ?
+   - videoId: VpWflY63-b8 | 15:14 | Flutter Tutorial for Beginners: Build App with AI (2026)
+
+5. TOPIC: Desktop application development
+   topicSlug: desktop-application-development
+   - videoId: xjG5Kt7BB5s | 6:08 | How to Make a Desktop Application: A Complete Guide
+   - videoId: m3OjWNFREJo | 1:49 | Electron JS in 100 Seconds
+   - videoId: fP-371MN0Ck | 3:33:20 | Electron Course - Code Desktop Applications (inc. React and Typescript)
+
+6. TOPIC: UI engineering and accessibility
+   topicSlug: ui-engineering-and-accessibility
+   - videoId: ODpB9-MCa5s | 8:18 | UI/UX Explained In 8 Minutes | UI/UX Design For Beginners | UI/UX Design Basics | Simplilearn
+   - videoId: e2nkq3h1P68 | 1:33:06 | Learn Accessibility - Full a11y Tutorial
+   - videoId: G0wrn6MJitQ | 24:44 | Lecture 7: Accessibility in Design | Full Course: UI/UX Designing Using Figma
+
+7. TOPIC: UX research and interaction design
+   topicSlug: ux-research-and-interaction-design
+   - videoId: rYH7AErVd7w | 6:53 | The UX Design Process explained step by step with a mobile app project
+   - videoId: cUf6Wwz1-q4 | 15:34 | How to Become a UI/UX designer in 2026 | With any Degree | Zero Coding | Complete Guide |
+   - videoId: ODpB9-MCa5s | 8:18 | UI/UX Explained In 8 Minutes | UI/UX Design For Beginners | UI/UX Design Basics | Simplilearn
+
+8. TOPIC: Cloud computing: AWS, Azure, Google Cloud
+   topicSlug: cloud-computing-aws-azure-google-cloud
+   - videoId: 2Fq6LjpJsRM | 50:58 | CC 3: Cloud Platforms & Services ONE SHOT🔥 | AWS, Azure & Google Cloud | Complete Revision
+   - videoId: UH6qCty0nF4 | 8:55:33 | Cloud Computing From Basics to Advanced with AWS, Azure, GCP
+   - videoId: 70oYrSnRgoI | 9:43 | Cloud Computing RoadMap : How to become Cloud Engineer in 2024 ?
+
+9. TOPIC: DevOps, CI/CD, containers and orchestration
+   topicSlug: devops-ci-cd-containers-and-orchestration
+   - videoId: 553O7ehoxFA | 46:36 | OCI DevOps: your complete CI/CD platform
+   - videoId: R8_veQiYBjI | 32:31 | GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker
+   - videoId: WUra9ugnVhs | 27:16 | CI/CD Workflow from Dev to Stage to Prod Environments| Complete CI/CD Process |#abhishekveeramalla
+
+10. TOPIC: Site reliability engineering and observability
+   topicSlug: site-reliability-engineering-and-observability
+   - videoId: nHlL_v4wCrM | 42:26 | Site Reliability Engineer (SRE) Interview Questions 2026 | SRE Interview Questions and Answers
+   - videoId: OnK4IKgLl24 | 24:25 | What is SRE | Tasks and Responsibilities of an SRE | SRE vs DevOps
+   - videoId: Kj5ik3UPBbA | 6:42:40 | Site Reliability Engineer (SRE) Course 2026 | SRE Training | SRE Full Course Free | MindMajix
+
+11. TOPIC: Cybersecurity: networking, defensive security, risk and incident response
+   topicSlug: cybersecurity-networking-defensive-security-risk-and-incident-response
+   - videoId: GyRHXrBHnTg | 1:24:42 | Cybersecurity Fundamentals   From Zero to Practical Understanding
+   - videoId: 9HOpanT0GRs | 7:44:27 | Harvard CS50’s Intro to Cybersecurity – Full University Course
+   - videoId: fgbS3t8x25Q | 37:19 | Cybersecurity Roadmap 2026: From Beginner to Your First Cybersecurity Job (FREE)
+
+12. TOPIC: Ethical hacking and penetration testing within legal authorization
+   topicSlug: ethical-hacking-and-penetration-testing-within-legal-authorization
+   - videoId: xNp6UDNQCs8 | 8:42:12 | Become an Ethical Hacker! | Complete Kali Linux Cybersecurity Masterclass Part-1
+   - videoId: uPbQNFuDGUs | 24:40 | How To Learn Hacking - A Practical Demo
+   - videoId: 2eLJNBroFrg | 8:19:12 | Ultimate Ethical Hacking Full Course 2026 in Hindi | Kali Linux
+
+13. TOPIC: Data analytics, business intelligence and dashboards
+   topicSlug: data-analytics-business-intelligence-and-dashboards
+   - videoId: aLV4Qe60VK4 | 19:52 | Learn Power BI | Go from Data to Dashboard in 15 Minutes (full tutorial + project files included)
+   - videoId: wZATWjV4scg | 12:55 | Create a POWER BI Dashboard in 7 Minutes with This One Trick | @PavanLalwani
+   - videoId: QcTeeBrL6EY | 25:43 | HR Analytics Dashboard in Power BI | Power BI Tutorial For Beginners
+
+14. TOPIC: Data engineering, pipelines and data warehouses
+   topicSlug: data-engineering-pipelines-and-data-warehouses
+   - videoId: VtzvF17ysbc | 10:34 | What is Data Pipeline | How to design Data Pipeline ? - ETL vs Data pipeline (2025)
+   - videoId: Hyz0LZN1b2Y | 1:49:36 | Last Minute Data Modeling and Warehousing Interview Prep Kit : Complete Revision in 2 Hours
+   - videoId: vCFjyiyU0SE | 12:06 | 20 Data Pipeline & ETL Terms You MUST Know Before Your Interview
+
+15. TOPIC: Artificial intelligence and machine learning
+   topicSlug: artificial-intelligence-and-machine-learning
+   - videoId: D1eL1EnxXXQ | 1:06:25 | AI Complete OneShot Course for Beginners | Learn AI & ML Fundamentals from Scratch
+   - videoId: bZxAKA69xqg | 1:23:35 | AI Complete OneShot Course | Learn AI & Deep Learning from Scratch
+   - videoId: hhGPiDrUe1c | 11:52:59 | AI & ML Full Course 2026 | Complete Artificial Intelligence and Machine Learning Tutorial |  Edureka
+
+16. TOPIC: Generative AI, language models, prompting and evaluation
+   topicSlug: generative-ai-language-models-prompting-and-evaluation
+   - videoId: NRmAXDWJVnU | 5:02 | Generative AI Explained In 5 Minutes | What Is GenAI? | Introduction To Generative AI | Simplilearn
+   - videoId: _ZvnD73m40o | 41:36 | Prompt Engineering Tutorial – Master ChatGPT and LLM Responses
+   - videoId: 8ib4Qnh2HFE | 2:28:47 | Full AI Prompting Course with Andrew Ng
+
+17. TOPIC: MLOps and responsible AI
+   topicSlug: mlops-and-responsible-ai
+   - videoId: XZSVr0Bydes | 8:23 | MLOps Roles and Responsibilities in 2026
+   - videoId: biqYkVf-a7Y | 26:23 | MLOps Explained - What It Is, Why You Need It and How It Works
+   - videoId: 2V6uZdR9hFU | 50:48 | CAST 2025: MLOps for Responsible AI: Tips for Building and Testing AI Systems
+
+18. TOPIC: Internet of Things and embedded systems
+   topicSlug: internet-of-things-and-embedded-systems
+   - videoId: brve9zRlPqc | 12:05 | IoT Technologies | Embedded Systems | Basic Concepts | Internet Of Things
+   - videoId: 6mBO2vqLv38 | 5:52 | IoT | Internet of Things | What is IoT ? | How IoT Works? | IoT Explained in 6 Minutes | Simplilearn
+   - videoId: MR3sW6vTm5Y | 13:47 | IoT Developer Roadmap - 2026 | How to Become IoT Software Developer (Beginner Step-by-Step Guide)
+
+19. TOPIC: Robotics, automation and control systems
+   topicSlug: robotics-automation-and-control-systems
+   - videoId: V7EPvBVam5E | 5:19:35 | Intro to Controls and Automation Engineering Full Course!
+   - videoId: XMfH2P2Fc6Q | 10:44 | Introduction to Control System
+   - videoId: 954sX9HUAQA | 9:03 | Become an Industrial Automation & Robotics Engineer 2026 | FREE Courses + Roadmap
+
+20. TOPIC: Game development and computer graphics
+   topicSlug: game-development-and-computer-graphics
+   - videoId: C8YtdC8mxTU | 21:00 | How do Video Game Graphics Work?
+   - videoId: qPxvmrtTQ_4 | 9:48 | 🎮 How to Become a Game Developer | Complete Roadmap for Game Development 🎮
+   - videoId: fBQvL5YR3eg | 22:02 | The Beginners Guide to Creating Realistic Graphics (In Unity)
+
+21. TOPIC: Blockchain and distributed systems
+   topicSlug: blockchain-and-distributed-systems
+   - videoId: yubzJw0uiE4 | 7:03 | Blockchain In 7 Minutes | What Is Blockchain | Blockchain Explained|How Blockchain Works|Simplilearn
+   - videoId: bWlAOp1Gs-I | 9:13 | Distributed Systems for Blockchain
+   - videoId: EpNCBY6ezaE | 4:30 | 6. Types of Networks  - Centralized, Decentralized & Distributed | Blockchain
+
+22. TOPIC: Enterprise software, ERP, CRM and business process systems
+   topicSlug: enterprise-software-erp-crm-and-business-process-systems
+   - videoId: 10JeksrGVjI | 2:24 | What is ERP? - A Simple Explanation
+   - videoId: gBXJ_PhlADQ | 14:52 | Enterprise Resource Planning (ERP) in 15 minutes
+   - videoId: Bb4jVGiQKKA | 7:53 | ERP Systems Explained in Under 8 Minutes
+
+23. TOPIC: Quality assurance, manual testing and test automation
+   topicSlug: quality-assurance-manual-testing-and-test-automation
+   - videoId: NcbJ3djeJNg | 5:23 | Software Testing in 5 Minutes | From Zero to QA Ready
+   - videoId: Hjt0SCeGrBY | 23:33 | Roadmap to QA/Automation Tester | How To Become an Automation Tester | Where & How To start?
+   - videoId: QJqNYhiHysM | 4:41:40 | QA Manual Testing Full Course for Beginners Part-1
+
+24. TOPIC: Technical support, systems administration and IT operations
+   topicSlug: technical-support-systems-administration-and-it-operations
+   - videoId: sI9pbhasVSA | 25:58 | 🔥 Active Directory Training for Beginners | Help Desk and Technical Support
+   - videoId: ua0yHFjeSUA | 1:57:08 | Office 365 & Microsoft 365 Administration Crash Course - Preparation for IT Support Jobs
+   - videoId: EPx2snVCec4 | 11:54:59 | System Administrator Full Course 2026 | 100% Practical Training | Icnt Gyan
+
+25. TOPIC: GIS, geospatial technology and remote sensing
+   topicSlug: gis-geospatial-technology-and-remote-sensing
+   - videoId: P17IRpCXTzs | 5:11 | What is GIS?
+   - videoId: Hau_ZCmN8eU | 8:03 | What Is GIS? A Guide to Geographic Information Systems
+   - videoId: SovdBaus7pM | 1:12:46 | Learn GIS - QGIS Full Course for Beginners

@@ -1,0 +1,103 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Civic, Legal and Social Awareness
+
+1. TOPIC: Rights and responsibilities as a citizen
+   topicSlug: rights-and-responsibilities-as-a-citizen
+   - videoId: Hs15bTd62_k | 5:51 | What Are Your Rights and Responsibilities as a Citizen?
+   - videoId: w53dF4rWQgc | 1:00:24 | Citizenship: Rights and Duties in One Shot 🔥 | Class 8 SST | Term 2 Exam Preparation
+   - videoId: 6l-7-f5XXsc | 4:30 | Fundamental Rights | Class 7 - Civics | Learn With BYJU'S
+
+2. TOPIC: How local, state and national government works
+   topicSlug: how-local-state-and-national-government-works
+   - videoId: Nz1cStYSoGs | 10:46 | How the U.S. Government Works Explained in 10 Minutes: Easy Breakdown!
+   - videoId: vCnhmvUsec4 | 6:56 | How the Indian Government Works
+   - videoId: ztP_Ah6k3pE | 6:48 | Structure Of Indian Government | Central And State | How Indian Government Works | Hindi
+
+3. TOPIC: Basic constitutional and democratic principles
+   topicSlug: basic-constitutional-and-democratic-principles
+   - videoId: rhtEuH2G6bg | 2:51 | Democratic Principles
+   - videoId: yVp5QZQzYH0 | 14:15 | Basic Structure Doctrine Indian Constitution - Part 1 | Indian Polity
+   - videoId: 9aKvbCb0dag | 19:52 | Basic Principles of U.S. Constitutional Democracy explained in 20 minutes
+
+4. TOPIC: Voting, public services and civic participation
+   topicSlug: voting-public-services-and-civic-participation
+   - videoId: 24BPdm-Ah_M | 6:23 | Citizenship and Civic Engagement :Week 2 Lesson 3 |Responsible Voting
+   - videoId: 80OLiocWeYI | 6:12 | Citizenship and Civic Engagement :Week 3 Lesson 1 | The Democratic Voice
+   - videoId: 2FT4cyVqOks | 7:52 | Citizenship and Civic Engagement :Week 2 Lesson 1 | What Is Suffrage
+
+5. TOPIC: Consumer protection and complaint mechanisms
+   topicSlug: consumer-protection-and-complaint-mechanisms
+   - videoId: e5vmBmyZbqY | 3:53 | Consumer Protection Law Explained | How Buyers Are Protected
+   - videoId: KAGWjGzo-28 | 4:46 | Consumer Rights and Protection
+   - videoId: Kd0SKouTtQY | 15:58 | Consumer Protection Act 2019 : Definitions, Aim, Consumer Right in consumer protection act, mba bba
+
+6. TOPIC: Basic contract and agreement awareness
+   topicSlug: basic-contract-and-agreement-awareness
+   - videoId: VTQn0ogo4ms | 2:39 | Contract Law in 2 Minutes
+   - videoId: Rtw42fhDA_Y | 8:08 | What is a Contract? | How a Contract is formed? | What is an Agreement? | Indian Contract Act 1872
+   - videoId: i5rRe46CvIk | 17:55 | Difference between Agreement and Contract | Indian Contract Act 1872 | Judiciary
+
+7. TOPIC: Employment rights and workplace protections
+   topicSlug: employment-rights-and-workplace-protections
+   - videoId: GK1ktHWVxqw | 3:18 | Labor & Employment Law Explained | How Work Is Regulated
+   - videoId: QcVPILsV84Q | 14:53 | Top 10 labour laws in India for Employees Ft.@LabourLawAdvisor
+   - videoId: mKflvO_dktE | 12:02 | HR Basics: Employee Rights
+
+8. TOPIC: Data privacy and cybercrime awareness
+   topicSlug: data-privacy-and-cybercrime-awareness
+   - videoId: 1Gh7IsYsNkM | 10:17 | Lec-25 : New Rules in Digital Personal Data Protection Act-2023
+   - videoId: 76fcelayw00 | 2:07:30 | Data Privacy Fundamentals  Master Class
+   - videoId: Sgs4K2eAZhg | 1:31 | Cyber Crime Awareness
+
+9. TOPIC: Intellectual property: copyright, patents and trademarks
+   topicSlug: intellectual-property-copyright-patents-and-trademarks
+   - videoId: XQ8tRdcr0xQ | 15:35 | Patent Trademarks and Copyrights, Copyright Patent and Trademarks, IPR, Intellectual Property rights
+   - videoId: nqYZsJMMMqg | 1:54 | What is the Difference between Copyright, Trade Secrets, Patent, and Trademark? by Bhunesh Sir
+   - videoId: BhYI8H0iPPU | 1:40 | What is the difference between Trademark, Copyright, or Patent🔒?
+
+10. TOPIC: Plagiarism, citations and academic integrity
+   topicSlug: plagiarism-citations-and-academic-integrity
+   - videoId: bH2MLTMVbxg | 1:34 | Academic Integrity - What is plagiarism?
+   - videoId: 8_SxY2jpRFc | 3:56 | Academic Integrity | Plagiarism: One Form of Academic Dishonesty
+   - videoId: 5--ssYqyWoE | 9:29 | What is Plagiarism? Types of Plagiarism-What is Not Plagiarism?
+
+11. TOPIC: Anti-harassment, anti-discrimination and safe workplaces
+   topicSlug: anti-harassment-anti-discrimination-and-safe-workplaces
+   - videoId: z31XAmYNkjQ | 3:21 | Zero Tolerance for Workplace Harassment
+   - videoId: _uhhZRP-caE | 3:33 | Anti-Harassment Training Guide | Types, Reporting & Prevention
+   - videoId: haKD4Y8B8DY | 9:17 | Workplace Harassment Prevention & Anti-Discrimination Training | Official Compliance Video + Quiz
+
+12. TOPIC: Environmental responsibility and sustainability
+   topicSlug: environmental-responsibility-and-sustainability
+   - videoId: zx04Kl8y4dE | 3:06 | What is Sustainability
+   - videoId: jfsWI8XgQyo | 3:50 | BIC: Two minutes to understand sustainable development
+   - videoId: E2NKQR-rYvc | 2:49 | What is Environmental sustainability? #cleangreen: social sustainability
+
+13. TOPIC: Media literacy and responsible online participation
+   topicSlug: media-literacy-and-responsible-online-participation
+   - videoId: sX7EMTjMf6k | 12:27 | Media Literacy - The Power (and Responsibility) of Information | Lisa Cutter | TEDxCherryCreekWomen
+   - videoId: 6PgQNc0ro9Q | 2:17 | How to be a Responsible Digital Citizen?
+   - videoId: JkkTN0pQ_Ug | 11:46 | Responsible Use of Technology for Kids - First Mobile - Cyberbullying - Fake News - Online Privacy
+
+14. TOPIC: Respect for cultural and social differences
+   topicSlug: respect-for-cultural-and-social-differences
+   - videoId: hHzsc6384Vk | 2:29 | Cultural Diversity and Tolerance in Society | Importance of Respecting All Cultures
+   - videoId: l-Yy6poJ2zs | 12:08 | How Culture Drives Behaviours | Julien S. Bourrelle | TEDxTrondheim
+   - videoId: QF2NRTMJY0c | 1:21 | Cultural diversity – The importance of respecting cultural differences | Youths' RESPECT
+
+15. TOPIC: Volunteering and community engagement
+   topicSlug: volunteering-and-community-engagement
+   - videoId: Eqwxife716M | 2:47 | What is Community Engagement?
+   - videoId: G5OrbhHdqdc | 4:35 | The Benefits of Volunteering: How Helping Others Helps You
+   - videoId: x6bNwmrBPXI | 1:53 | What is Civic Engagement?

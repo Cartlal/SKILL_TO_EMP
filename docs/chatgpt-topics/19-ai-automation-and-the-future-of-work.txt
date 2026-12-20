@@ -1,0 +1,79 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: AI, Automation and the Future of Work
+
+1. TOPIC: What AI can and cannot do
+   topicSlug: what-ai-can-and-cannot-do
+   - videoId: m8o2GrbR3d8 | 26:19 | SIMPLEST Explanation of How Artificial Intelligence Works? No Jargon | What is AI? How AI works?
+   - videoId: k2_msT94WrI | 14:15 | What ChatGPT Can & Can't Do | AI Capabilities and Limitations Explained
+   - videoId: C9nuTfm18KY | 3:22 | AI and Sustainability | Explained in 3 Minutes
+
+2. TOPIC: Prompting with clear context, constraints and examples
+   topicSlug: prompting-with-clear-context-constraints-and-examples
+   - videoId: jLuwLJBQkIs | 12:49 | Context Engineering Clearly Explained
+   - videoId: -uW5-TaVXu4 | 9:33 | Most devs don’t understand how context windows work
+   - videoId: 7wg6FQpoM2o | 4:55 | Instruction-Based Prompting Explained – ChatGPT Prompt Engineering
+
+3. TOPIC: Checking AI outputs and verifying sources
+   topicSlug: checking-ai-outputs-and-verifying-sources
+   - videoId: Fm0MpfKIs5w | 10:14 | Evaluating Sources & Fact Checking: Crash Course Scientific Thinking #6
+   - videoId: 9YhRX2Nv4VA | 2:51 | TAMIL VERIFY THE AI'S OUTPUT USING TRUSTED SOURCES, AI BEST PRACTICE| InterviewDOT
+   - videoId: mQZB0l-rhxE | 3:08 | Building verification loops in Claude Code
+
+4. TOPIC: Hallucinations, bias, privacy and security risks
+   topicSlug: hallucinations-bias-privacy-and-security-risks
+   - videoId: XJRwgcAn26M | 17:27 | Generative AI Limitations | AI Hallucinations, Bias, Privacy & Copyright Explained
+   - videoId: G2HqommJDfA | 7:42 | The Dark Side of AI Nobody Talks About — Hallucinations, Privacy & Ethics | AI for Everyone (Day 16)
+   - videoId: mkbKUJRmnK4 | 4:07 | CIVIX Explains AI: Hallucinations and Deepfakes
+
+5. TOPIC: Using AI for research, coding, writing and analysis responsibly
+   topicSlug: using-ai-for-research-coding-writing-and-analysis-responsibly
+   - videoId: 5fhcklZe-qE | 13:15 | Everything You Need to Know About Coding with AI // NOT vibe coding
+   - videoId: ZK4_W4UD0qQ | 14:38 | How to write research paper using ANY AI for College or Journal | No AI, No plagiarism
+   - videoId: PoFYWH1LB3Q | 13:28 | The Right Way To Use AI In Academic Research (and not feel anxious)
+
+6. TOPIC: Workflow automation and no-code/low-code tools
+   topicSlug: workflow-automation-and-no-code-low-code-tools
+   - videoId: orTONwA-PuI | 2:32:22 | No - Code AI Automation Full Course
+   - videoId: PbbIKcjmGpY | 11:57 | The Secrets to a Successful No Code Low Code Automation Career in 2026
+   - videoId: rZRPElFzrqc | 39:21 | AI Workflow Automation Tutorial | How to Build No Code AI Workflows | AI Automation | Simplilearn
+
+7. TOPIC: APIs and connecting systems
+   topicSlug: apis-and-connecting-systems
+   - videoId: bxuYDT-BWaI | 3:57 | APIs Explained (in 4 Minutes)
+   - videoId: hltLrjabkiY | 6:41 | APIs Explained in 6 Minutes!
+   - videoId: WXsD0ZgxjRw | 3:07:07 | APIs for Beginners - How to use an API (Full Course / Tutorial)
+
+8. TOPIC: Human review and quality control
+   topicSlug: human-review-and-quality-control
+   - videoId: e4diec0c0iI | 17:43 | Deviation Management Full Lecture | GMP, Root Cause Analysis & CAPA Explained
+   - videoId: OSz7MvkPhFI | 8:01 | Total Quality Management Principles: A Comprehensive Overview
+   - videoId: 3Sx96vWfF8w | 7:34 | TQM, Total Quality Management, tqm in hindi, Operations Management, tqm meaning, mba, bba, bcom
+
+9. TOPIC: Data governance and responsible AI
+   topicSlug: data-governance-and-responsible-ai
+   - videoId: uPsUjKLHLAg | 5:22 | Data Governance Explained in 5 Minutes
+   - videoId: yh-3WU1FKrk | 6:06 | What is Responsible AI? A Guide to AI Governance
+   - videoId: V1bcfWpwf1Q | 7:24 | AI Governance Explained | The Complete Framework for Responsible AI
+
+10. TOPIC: Job-task changes and human skills that remain valuable
+   topicSlug: job-task-changes-and-human-skills-that-remain-valuable
+   - videoId: WgR6mUSsEig | 5:29 | How to Succeed in Your New Job | The Way We Work, a TED series
+   - videoId: 6zAgTga9kZw | 26:12 | Are humans useless in the AI workspace? | BBC News
+   - videoId: n8aA3DfiVuE | 5:57 | A Harvard career coach’s “unspoken rules” for getting promoted | Gorick Ng for Big Think+
+
+11. TOPIC: Building domain expertise alongside AI tool skills
+   topicSlug: building-domain-expertise-alongside-ai-tool-skills
+   - videoId: UNzCG3lw6O0 | 20:43 | Building Great Agent Skills: The Missing Manual
+   - videoId: spNAUEgq_A8 | 30:38 | The Future Is Domain-Specific Agents - Justin Schroeder, StandardAgents
+   - videoId: SVqJ-JPsqkc | 16:10 | How to Build an AI Analytics Department for Any Business - Step by Step

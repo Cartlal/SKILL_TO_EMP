@@ -76,3 +76,5 @@ Legend: [x] done and checked, [~] stub or partial, [ ] not started.
 - [ ] Run `npm run seed` before a demo (smoke issues a new credential for L004).
 - [ ] Client Verify page: check the Ed25519 signature with issuer.json; decode the fragment as UTF-8.
 - See `docs/CONTEXT_B5_B10.md` for what B5 to B9 do and what is not verified.
+- [x] Pop-up questions inside lesson videos (student player, admin editor, 5 questions per video from captions). See `docs/VIDEO_QUESTIONS.md`.
+- [ ] Run `npm run videos:generate` to pre-generate for the rest of the library.

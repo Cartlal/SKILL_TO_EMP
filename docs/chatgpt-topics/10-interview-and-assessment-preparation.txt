@@ -1,0 +1,85 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Interview and Assessment Preparation
+
+1. TOPIC: Tell-me-about-yourself answer
+   topicSlug: tell-me-about-yourself-answer
+   - videoId: XNAIDss2Slc | 8:57 | Ex-Google Recruiter Explains: How to Answer “Tell Me About Yourself” (Step-by-Step)
+   - videoId: VUzlCG_eoFs | 7:13 | HOW TO ANSWER: Tell Me About Yourself! INTERVIEW QUESTION (How to INTRODUCE YOURSELF in INTERVIEWS!)
+   - videoId: EzGH3hZuJVk | 7:49 | Interview Question: Tell Me About Yourself | Best Answer for Freshers & Experienced People ✓
+
+2. TOPIC: Explaining education, projects and responsibilities
+   topicSlug: explaining-education-projects-and-responsibilities
+   - videoId: HndV87XpkWg | 3:44 | What's Education For?
+   - videoId: hJP5GqnTrNo | 15:37 | How AI Could Save (Not Destroy) Education | Sal Khan | TED
+   - videoId: ZoKihFLCY0s | 2:55 | What Is Corporate Social Responsibility (CSR)? | Business: Explained
+
+3. TOPIC: Explaining decisions, trade-offs and failures
+   topicSlug: explaining-decisions-trade-offs-and-failures
+   - videoId: gg_qfPRd-mo | 6:47 | Scarcity, Trade-offs, and Cost/Benefit Analysis
+   - videoId: tzq-gUSlklo | 4:48 | What Are Trade-Off Decisions in Operations Management?
+   - videoId: LF5E71bQbss | 5:26 | Applied Cybersecurity Fundamentals — Lesson 24: Trade-Offs and Defensible Decisions
+
+4. TOPIC: Demonstrating problem-solving step by step
+   topicSlug: demonstrating-problem-solving-step-by-step
+   - videoId: aPQY__2H3tE | 21:27 | 5 Simple Steps for Solving Dynamic Programming Problems
+   - videoId: AKciJ4nwFwQ | 10:41 | Think Deeply & Clearly | Problem Solving Session By Sandeep Maheshwari in Hindi
+   - videoId: Sd9MZdB1ItU | 3:09 | Solving Problems - Building Resilience with Hunter and Eve
+
+5. TOPIC: Role-specific technical fundamentals
+   topicSlug: role-specific-technical-fundamentals
+   - videoId: rvZ35YW4t5k | 7:39 | Role-based access control (RBAC) vs. Attribute-based access control (ABAC)
+   - videoId: K4ilFsm2GvA | 29:16 | Firewall Fundamentals Explained | Network Security for Beginners
+   - videoId: c8lY_qmXxpI | 5:23:59 | OS + CN + OOPS + DBMS : Core CS Fundamentals in 1 Video | Concepts, Notes, Questions, Interview Prep
+
+6. TOPIC: Case interviews and business scenarios
+   topicSlug: case-interviews-and-business-scenarios
+   - videoId: l2d8RNpaR00 | 7:08 | Accenture Case Study and Scenario Interview Questions for Freshers With Sample Answers
+   - videoId: cwuXymdelXY | 18:27 | Consulting Case Interview Preparation: Structure, Tips, Frameworks, Examples | Insider Gyaan (Hindi)
+   - videoId: SxlYieimmJ0 | 14:50 | KYC Interview new scenario/KYC Interview Masterclass | Day-to-Day + Real Cases
+
+7. TOPIC: Situational judgement questions
+   topicSlug: situational-judgement-questions
+   - videoId: ieiAa57TW70 | 23:07 | SITUATIONAL JUDGMENT TEST Questions & Answers! (How to PASS a Situational Judgement Test!)
+   - videoId: QY7KGkN6phs | 15:21 | The Only UCAT Situational Judgement Guide You’ll Ever Need
+   - videoId: WJ1c0PWzyeU | 24:22 | SITUATIONAL JUDGEMENT TEST QUESTIONS! Practice Questions, Tips, Answers & Explanations!
+
+8. TOPIC: Communication and presentation exercises
+   topicSlug: communication-and-presentation-exercises
+   - videoId: 62ces6HjYdA | 1:16 | Communication Skills PPT Presentation Seminar Download: Meaning Types, Tips
+   - videoId: x_NRRxWpygM | 2:06 | Effective Communication PPT Presentation Seminar Download: Meaning, Tips, Benefits
+   - videoId: g0kzHjmvuYQ | 53:17 | 13 Years of Communication Skills Knowledge in 53 minutes
+
+9. TOPIC: Group discussion etiquette
+   topicSlug: group-discussion-etiquette
+   - videoId: 3w32jIsRlsw | 8:04 | 8 Tips To Master Group Discussion | Group Discussion Techniques - Tips, Tricks & Ideas | Simplilearn
+   - videoId: _f9_6ZM-Qug | 5:40 | How to start Group Discussion | How to start GD | GD Tips | Best way to start GD in English
+   - videoId: 8SyZWgzLQSo | 14:58 | Group Discussion Tips - English Phrases To Sound Professional! Master Group Discussion Techniques
+
+10. TOPIC: Asking thoughtful questions to the interviewer
+   topicSlug: asking-thoughtful-questions-to-the-interviewer
+   - videoId: E_U5MfTs_0w | 7:55 | Top 5 UNCOMMON Interview Questions to Ask On Your Podcast or Video Interviews
+   - videoId: xCO5WoMJb-U | 5:26 | How to Ask Great Interview Questions
+   - videoId: jMH0lePzFQ0 | 5:21 | Mock Interview: 16 Interview Q&A | Interview Questions Asked by Top Companies (MUST WATCH)
+
+11. TOPIC: Avoiding fabricated experience; describing real contributions accurately
+   topicSlug: avoiding-fabricated-experience-describing-real-contributions-accurately
+   - videoId: 2GBbjKa9v_o | 7:25 | THE TRUTH ABOUT LYING ON YOUR RESUME (JOB GAPS? DO IT)
+   - videoId: qkkj78Gdmhc | 7:25 | A Quick Way to Break Karmic Cycles | Sadhguru
+   - videoId: ZK4_W4UD0qQ | 14:38 | How to write research paper using ANY AI for College or Journal | No AI, No plagiarism
+
+12. TOPIC: Practising mock interviews and reviewing performance
+   topicSlug: practising-mock-interviews-and-reviewing-performance
+   - videoId: srw4r3htm4U | 14:20 | Job Interview Simulation and Training - Mock Interview
+   - videoId: ZU9x1vFx5lI | 10:06 | Stand Out in a Job Interview | The Harvard Business Review Guide
+   - videoId: TOUGOuAG2Jw | 20:18 | .NET Mock Interview - Scenario Based - 7+ Years Experienced Candidate

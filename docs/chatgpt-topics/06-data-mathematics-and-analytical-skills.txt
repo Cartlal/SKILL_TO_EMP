@@ -1,0 +1,97 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Data, Mathematics and Analytical Skills
+
+1. TOPIC: Algebra, functions and basic calculus concepts
+   topicSlug: algebra-functions-and-basic-calculus-concepts
+   - videoId: N2J-E36it2E | 15:39 | Every Calculus Concept Explained in 15 Minutes
+   - videoId: WsQQvHm4lSw | 36:22 | Understand Calculus in 35 Minutes
+   - videoId: ueUr7xGOCNc | 51:32 | All of ALGEBRA in under 1 hour (ultimate study guide)
+
+2. TOPIC: Probability, statistics and distributions
+   topicSlug: probability-statistics-and-distributions
+   - videoId: p_KApjpyBHE | 5:21 | Normal Distribution: Calculating Probabilities/Areas (z-table)
+   - videoId: 7aQnI6mrWOo | 6:48 | PMF | PDF | Probability Distributions | Probability Mass Function | Probability Density Function
+   - videoId: _Hjp6aFJO40 | 37:38 | PROBABILITY DISTRIBUTION|ONE SHOT|NORMAL|POISSON|BINOMIAL DISTRIBUTION|ENGINEERING|DIPLOMA
+
+3. TOPIC: Sampling, correlation and causation
+   topicSlug: sampling-correlation-and-causation
+   - videoId: 0gqyw0XFxOU | 5:51 | Correlation vs Causation Explained: Simpson's Paradox, Samples and Bias
+   - videoId: Tg6e2Y3IEUk | 2:11 | Correlation vs Causation (Statistics)
+   - videoId: ofweqU0Lz4I | 4:51 | Correlation vs Causation Explained: Why Patterns Can Mislead Us
+
+4. TOPIC: Hypothesis testing and uncertainty
+   topicSlug: hypothesis-testing-and-uncertainty
+   - videoId: DlwOTOydeyk | 4:00 | Hypothesis Testing - Introduction
+   - videoId: LSIgQH06j74 | 19:52 | Hypothesis Testing Full concept in Hindi | statistics | Engineering Maths 4 Lectures
+   - videoId: 0oc49DyA3hU | 14:41 | Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!
+
+5. TOPIC: Linear algebra foundations for computing and AI
+   topicSlug: linear-algebra-foundations-for-computing-and-ai
+   - videoId: N1Pvj4CZT1M | 36:37 | Basics of Linear Algebra for AI and ML [with code]: Part 1
+   - videoId: zUSue2TJuiQ | 16:19 | Linear Algebra Tutorial for AI [ Part 1: Dimensions ]
+   - videoId: 4j4boKE0kVM | 5:17 | Introduction to Linear Algebra & its Applications | Artificial Intelligence 🤖& Machine Learning 
+
+6. TOPIC: Discrete mathematics and logic
+   topicSlug: discrete-mathematics-and-logic
+   - videoId: yGC1weQ1n2o | 8:39 | Introduction to Logic - Logic - Discrete Mathematics
+   - videoId: r8G6dxvBDmg | 24:04 | DISCRETE MATHEMATICS | Proposition | LOGIC |Logic connective and compound statement| LECTURE 01
+   - videoId: wRMC-ttjhwM | 7:51 | Truth Table Tutorial - Discrete Mathematics Logic
+
+7. TOPIC: Data cleaning and validation
+   topicSlug: data-cleaning-and-validation
+   - videoId: jxq4-KSB_OA | 10:16 | Master Data Cleaning Essentials on Excel in Just 10 Minutes
+   - videoId: J1vlhH5LFY8 | 49:52 | PAN Card Validation in SQL | Real World Data Cleaning & Validation Project
+   - videoId: qunPhRSNwxQ | 1:49:42 | Excel Data Cleaning & Transformation Full Course 2027 | Excel for Data Analysis #excel
+
+8. TOPIC: Data visualisation and storytelling with data
+   topicSlug: data-visualisation-and-storytelling-with-data
+   - videoId: Hfx1X9WSGYQ | 50:43 | How to turn data into stories
+   - videoId: r5_34YnCmMY | 4:47 | Telling Stories with Data in 3 Steps (Quick Study)
+   - videoId: 1EICHmatnRQ | 30:39 | Complete Data Storytelling Crash Course for Data Analysts (Think Like a Data Analyst)
+
+9. TOPIC: SQL and spreadsheet analysis
+   topicSlug: sql-and-spreadsheet-analysis
+   - videoId: 5KYtAN2XAaw | 7:31 | You Can Now Use SQL in Excel! (This Changes Everything)
+   - videoId: l8DCPaHc5TQ | 58:22 | Learn SQL for Data Analysis in one hour (with sample dataset + 50 queries)
+   - videoId: 7QNgqq154gE | 3:56:43 | Complete Excel Tutorial for Data Analysis in 4 Hours (with FREE Files)
+
+10. TOPIC: Python or R for analysis
+   topicSlug: python-or-r-for-analysis
+   - videoId: yyFTdI-Wl4g | 21:34 | Python for R Users (Get Started Fast)
+   - videoId: pYBZIZdWWKE | 8:52 | Python and R Programming: Which One Should You Learn For Data Analysis?
+   - videoId: 4lcwTGA7MZw | 7:07 | R vs Python
+
+11. TOPIC: Metrics, KPIs and performance measurement
+   topicSlug: metrics-kpis-and-performance-measurement
+   - videoId: ItZlTixh6Bs | 5:46 | What are KPIs and Metrics? | Data Fundamental for Beginners
+   - videoId: lLKyuUqtwuA | 7:21 | The difference between Metrics, KPIs & Key Results
+   - videoId: iN_jeOAzoso | 33:20 | Product Manager KPIs And Metrics | Introduction To KPI | Product Management Tutorial |Simplilearn
+
+12. TOPIC: Forecasting and basic optimisation
+   topicSlug: forecasting-and-basic-optimisation
+   - videoId: ZAcdjEjrkNI | 14:58 | Forecasting in Excel - Must Skill for Data Analyst | Excel Tutorial
+   - videoId: fxx_E0ojKrc | 1:33:01 | Time Series Forecasting in Python – Tutorial for Beginners
+   - videoId: aIMYUPatV6g | 10:45 | Forecasting Techniques : Moving Average, MAD, MSE,MAPE
+
+13. TOPIC: Experiment design and A/B testing
+   topicSlug: experiment-design-and-a-b-testing
+   - videoId: eiIhTbFP0ls | 5:49 | Simple explanation of A/B Testing
+   - videoId: DUNk4GPZ9bw | 20:14 | A/B Testing in Data Science Interviews by a Google Data Scientist | DataInterview
+   - videoId: VuKIN9S8Ivs | 13:39 | A/B Testing Made Easy: Real-Life Example and Step-by-Step Walkthrough for Data Scientists!
+
+14. TOPIC: Interpreting charts without misleading conclusions
+   topicSlug: interpreting-charts-without-misleading-conclusions
+   - videoId: E91bGT9BjYk | 4:10 | How to spot a misleading graph - Lea Gaslowitz
+   - videoId: 85WSKsK4Skg | 0:44 | Presenting Statistical Findings in 1 Minute | Tables & Charts | Statistics Ep. 17 | Taglish
+   - videoId: 4lxA7lo9GLU | 3:43 | How to talk about charts and graphs in English (advanced English lessons)

@@ -1,0 +1,109 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Personal Management and Independent Living
+
+1. TOPIC: Planning a week and managing competing priorities
+   topicSlug: planning-a-week-and-managing-competing-priorities
+   - videoId: MG-nt6SASFk | 13:45 | How To Prioritize What To Do (When EVERYTHING Is Important)
+   - videoId: sh9YvS5FysA | 3:14 | Jen Thornton 304 Coaching: Managing Competing Priorities
+   - videoId: czh4rmk75jc | 3:05 | How to Prioritize Tasks Effectively: GET THINGS DONE ✔
+
+2. TOPIC: Building routines and consistent habits
+   topicSlug: building-routines-and-consistent-habits
+   - videoId: nhtQs2M-7rs | 12:14 | How to Stick to Habits and Routines Without Falling Off!
+   - videoId: ObA4ne4TVsE | 10:11 | How to Build Habits That Actually Last: A Neuroscience Approach
+   - videoId: Ycol6yessik | 5:08 | 3 Mental Blocks Killing Your Discipline (And How to Fix Them)
+
+3. TOPIC: Setting measurable goals
+   topicSlug: setting-measurable-goals
+   - videoId: 7VKwAkdp1C0 | 13:26 | S.M.A.R.T. GOAL SETTING IN HINDI | Concept, Examples, Importance, Applications & Steps | ppt
+   - videoId: hj7Kw3fDNaw | 4:03 | SMART Goals (Explained) - Specific, Measurable, Attainable, Realistic, Time-Bound
+   - videoId: d6o5PyJM3bY | 7:14 | Explaining How To Set SMART Goals
+
+4. TOPIC: Personal organisation and task management
+   topicSlug: personal-organisation-and-task-management
+   - videoId: xviyxdApFaI | 16:03 | Top Tips To Stay Organized At Work!
+   - videoId: 2G15qE2tx8o | 16:27 | Minimalist Task Management in Obsidian
+   - videoId: Ff_f5E-Bk8E | 7:58 | 6 Incredible Task Management Features In Microsoft 365!
+
+5. TOPIC: Maintaining important documents and records
+   topicSlug: maintaining-important-documents-and-records
+   - videoId: g0Qg6-iX9To | 2:49 | Day 27 Document Record Maintenance
+   - videoId: krj20PJUAHw | 7:03 | Introduction to Laboratory Documentation and Record Keeping | GLP Explained Simply
+   - videoId: vwOidq7QQ-k | 26:28 | Home Document Organization | Simplify Your Paper and Digital Documentation
+
+6. TOPIC: Cooking basic nutritious meals
+   topicSlug: cooking-basic-nutritious-meals
+   - videoId: UEw6xC9L_zI | 3:08 | Beginners Guide to Healthy Cooking Explained in Malayalam | Balanced Plating Method
+   - videoId: Gh_GR0YGyio | 9:28 | The Science of Flavor: Salt, Fat, Acid, Heat Explained (Home Cook Basics E11)
+   - videoId: WCIKmyMSXgs | 5:52 | Every Cooking Method Explained in 6 Minutes
+
+7. TOPIC: Food hygiene and household cleanliness
+   topicSlug: food-hygiene-and-household-cleanliness
+   - videoId: MugMszWG6DY | 7:08 | Food Hygiene Basics | Introduction to Food Hygiene Level 1
+   - videoId: lAcoUszRGxc | 8:30 | Basic Food Safety: Chapter 2 "Health and Hygiene" (English)
+   - videoId: TFKqtB9gFWo | 14:38 | Full details of HACCP || Food Hygiene and Food safety in the kitchen || in hindi
+
+8. TOPIC: Laundry, clothing care and basic repairs
+   topicSlug: laundry-clothing-care-and-basic-repairs
+   - videoId: tKK5KMrT-VQ | 4:51 | How to Wash Your Clothes Like a Scientist | Consumer Reports
+   - videoId: Ij3U3ZvtqSs | 6:56 | How Does A Front-Load Washer Work? — Appliance Repair Tips
+   - videoId: 4vCUStWGp1I | 1:08 | 5 Things I Would Never Do as a Laundry Expert | Consumer Reports
+
+9. TOPIC: Shopping, comparing prices and avoiding waste
+   topicSlug: shopping-comparing-prices-and-avoiding-waste
+   - videoId: tk7Dyslc4OA | 3:21 | Online Shopping Traps: Don't Waste Money on These Hidden Costs!
+   - videoId: SS-8BM9iumA | 9:30 | I Exposed the Reality of Big Billion Days 2026 🚨
+   - videoId: 60MqS6nPCZo | 24:42 | The Hidden Cost of Staying Trendy | Earth Focus | S6 E2
+
+10. TOPIC: Using public transport and planning journeys
+   topicSlug: using-public-transport-and-planning-journeys
+   - videoId: kjIh4ZMT3iw | 31:08 | ITALY TRAIN TRAVEL FOR 1ST TIMERS | How to Take Trains in Italy (Step by Step!)
+   - videoId: pc_LB7--548 | 11:57 | How to Get Around Bangkok in 2026 – Complete BTS, MRT, and Airport Train Guide
+   - videoId: QfZFcQoDbpg | 4:05 | D.C. Public Transportation Guide | How to Get Around Washington D.C.
+
+11. TOPIC: Basic vehicle and road-safety awareness
+   topicSlug: basic-vehicle-and-road-safety-awareness
+   - videoId: _NeEF1fwT4k | 3:29 | Road Safety video || Traffic Rules And Signs For Kids || Kids Educational Video
+   - videoId: zOF4I2I0mH4 | 12:05 | Road Safety Video Tutorial For Learner Licence: PARIVAHAN SARATHI: Mandatory Video: LL Test
+   - videoId: aT61nwd5U-s | 6:02 | ROAD SAFETY & TRAFFIC RULES | Tia & Tofu Lessons | English Stories | Learning Stories for Kids
+
+12. TOPIC: Understanding rent, deposits, utilities and household bills
+   topicSlug: understanding-rent-deposits-utilities-and-household-bills
+   - videoId: aONAVtuWsWU | 13:05 | Your First Apartment: What It Really Costs (Rent, Deposit, Bills)
+   - videoId: p807GbyBg4g | 0:50 | Tenancy deposit protection and utilities
+   - videoId: QVtiDYDVynY | 8:06 | Karnataka New Rent Rules Explained | Deposit Limit, Notice Period & Heavy Fines
+
+13. TOPIC: Communicating with landlords and service providers
+   topicSlug: communicating-with-landlords-and-service-providers
+   - videoId: ocvlclpc6bs | 1:00 | Yves for Real Estate | Understanding Tenant Feedback, Property Management & Customer Experience
+   - videoId: U8joqbzQMnQ | 8:47 | Internet in an Apartment Building: Options When You Can't Choose the Provider
+   - videoId: ZbyXqp44Kb4 | 2:12 | Why We're Building Tenovio: 1 Platform, 3 Sides of Renting
+
+14. TOPIC: Home safety and basic maintenance
+   topicSlug: home-safety-and-basic-maintenance
+   - videoId: B_Sm8NIB2os | 21:12 | Home Safety Hotline STORY EXPLAINED (ALL ENDING + SECRETS)
+   - videoId: UmsmmNvTPmY | 6:22 | Annual Furnace Maintenance Explained: Is your home safe?
+   - videoId: MorNgbRtqQU | 5:38 | Home Safety Explained
+
+15. TOPIC: Planning travel and managing bookings
+   topicSlug: planning-travel-and-managing-bookings
+   - videoId: opPOzw6hKT4 | 4:22 | TravelMate – Online Travel Booking & Reservation Management System | Project Explanation
+   - videoId: I6gPs_We874 | 13:48 | How Modern Travel Agencies Manage Bookings in One Place | TripDesq Workflow
+   - videoId: pmZ0RFTdlG0 | 11:45 | Tourism Marketing: 12 Tourism Marketing Strategies
+
+16. TOPIC: Emergency contacts and essential information
+   topicSlug: emergency-contacts-and-essential-information
+   - videoId: LAl1-DD07wk | 3:35 | How Does iPhone Emergency Contact Work (explained)
+   - videoId: _Fh54POTH9Y | 11:15 | 🚨 HOSPITAL ATTENDANT EXAM 2026 | MOST IMPORTANT EMERGENCY CONTACT NUMBERS 🔥 | MUST WATCH!
+   - videoId: rUxb7AT1bns | 4:12 | Add Emergency Contact on Your Phone (Android & iPhone Guide 2026)

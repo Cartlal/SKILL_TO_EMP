@@ -16,6 +16,10 @@
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "e2e": "tsx src/contract/e2e.ts",
     "seed:learning": "tsx src/seed/learning/run.ts",
+    "import:videos": "tsx src/scripts/importVideos.ts",
+    "export:topics": "tsx src/scripts/exportVideoTopics.ts",
+    "import:questions": "tsx src/scripts/importVideoQuestions.ts",
+    "videos:generate": "tsx src/scripts/generateVideoQuestions.ts",
     "e2e:reviews": "tsx src/contract/e2eReviews.ts",
     "e2e:challenges": "tsx src/contract/e2eChallengeGen.ts",
     "e2e:learning": "tsx src/contract/e2eLearning.ts"
@@ -35,6 +39,7 @@
     "pdfkit": "^0.21.0",
     "qrcode": "^1.5.4",
     "shared": "^0.1.0",
+    "youtube-transcript": "^1.3.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {

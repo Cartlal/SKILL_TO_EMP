@@ -17,7 +17,7 @@ export interface LearningDeps {
   now?: () => Date;
 }
 
-type TopicDoc = { slug: string; title: string; category: string; categorySlug: string; categoryOrder: number; categoryNote?: string | null; searchQuery: string };
+type TopicDoc = { slug: string; title: string; category: string; categorySlug: string; categoryOrder: number; categoryNote?: string | null; searchQuery: string; videos?: unknown[] };
 type ProgressDoc = { status: 'studying' | 'completed'; openedAt: Date; readyAt: Date; completedAt?: Date | null; bestScore?: number | null; attempts: number; failedChecks: number; lastFailedAt?: Date | null };
 type CheckDoc = {
   _id: Types.ObjectId; learnerId: Types.ObjectId; topicSlug: string; checkKey: string; def?: PressureCheck | null; source?: 'ai' | 'bank'; state: 'stage1' | 'stage2' | 'passed' | 'failed';
@@ -43,7 +43,7 @@ export function createLearningService(deps: LearningDeps) {
 
   function topicView(t: TopicDoc, p?: ProgressDoc): TopicView {
     return {
-      slug: t.slug, title: t.title, categorySlug: t.categorySlug, category: t.category, searchQuery: t.searchQuery,
+      slug: t.slug, title: t.title, categorySlug: t.categorySlug, category: t.category, searchQuery: t.searchQuery, videoCount: t.videos?.length ?? 0,
       status: statusOf(p), openedAt: iso(p?.openedAt), readyAt: iso(p?.readyAt), completedAt: iso(p?.completedAt),
       bestScore: p?.bestScore ?? null, attempts: p?.attempts ?? 0
     };

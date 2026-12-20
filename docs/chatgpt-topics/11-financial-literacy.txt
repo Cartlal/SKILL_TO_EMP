@@ -1,0 +1,115 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Financial Literacy
+
+1. TOPIC: Income, expenses, savings and budgeting
+   topicSlug: income-expenses-savings-and-budgeting
+   - videoId: RKJmV5zGMTk | 4:24 | What are Income and Expenses? A Beginner's Guide to Understanding Money Management
+   - videoId: cYGiipJOiLg | 5:27 | Financial Literacy—Making a Budget | Learn how to create a budget
+   - videoId: T7JHfLGm_GY | 19:40 | Practical GUIDE for BUDGETING - The Most Important Financial Habit! | Ankur Warikoo Hindi
+
+2. TOPIC: Needs versus wants
+   topicSlug: needs-versus-wants
+   - videoId: FgQ7OBdqNeE | 6:08 | Needs vs Wants Explained | AQA GCSE Economics Revision with Mr  G
+   - videoId: TP1gPF6e3UM | 5:15 | Needs and Wants Explained  - Facts for kids
+   - videoId: wH51Nyj2vpc | 2:01 | What Is Spending? Needs vs Wants Explained in Hindi | Personal Finance for Beginners #05
+
+3. TOPIC: Emergency funds and financial goals
+   topicSlug: emergency-funds-and-financial-goals
+   - videoId: vO2KGm8NM8E | 7:51 | What is an Emergency Fund? | How to build it? | Personal Finance for Beginners Ep - 1
+   - videoId: g-hir-4WzfU | 19:22 | Building an Emergency Fund | Ankur Warikoo Hindi Video | Financial Planning for Beginners
+   - videoId: vaxRsYGdIus | 6:15 | How much Emergency Fund do you need? | Is 6x of your expenses Enough? | Basic Finance - Class 3
+
+4. TOPIC: Banking, accounts, UPI and digital payments
+   topicSlug: banking-accounts-upi-and-digital-payments
+   - videoId: iI2NaN_QVTI | 9:38 | How UPI Works: Real-Time Payments in India | Paypal | Zelle
+   - videoId: Xvlvm_n1670 | 4:03:16 | Bank Exams 2024-25 | Digital Banking | UPI, IMPS, NFS, NUUP & Other Digital Banking | By Vivek Singh
+   - videoId: fqySz1Me2pI | 25:25 | System Design of UPI Payments
+
+5. TOPIC: Interest: simple and compound
+   topicSlug: interest-simple-and-compound
+   - videoId: jTW777ENc3c | 1:28 | Compound Interest Explained in One Minute
+   - videoId: z2HFclpQHWc | 12:45 | CI And SI Short Tricks In Hindi | Compound Interest Problems | General Aptitude For GATE 2024
+   - videoId: 5wpsLW5JEms | 2:36 | Difference between Simple Interest and Compound Interest
+
+6. TOPIC: Inflation and purchasing power
+   topicSlug: inflation-and-purchasing-power
+   - videoId: zIbNJCSCEjk | 8:44 | INFLATION, Explained in 6 Minutes
+   - videoId: np_M42Yi8jY | 22:01 | Why Prices Won't Stop Rising? Inflation Explained
+   - videoId: HQ-Kg_xgdhE | 1:52 | What is inflation? Economics explained
+
+7. TOPIC: Credit scores, loans, EMIs and debt management
+   topicSlug: credit-scores-loans-emis-and-debt-management
+   - videoId: siEfAc5TxcQ | 26:58 | Cant Pay Loan EMI? Loan clearing tricks
+   - videoId: QmU8PVnjfgo | 29:42 | Struggling With Multiple Loans And EMIs? Here Is How You Can You Take Control Of Your Money! |TFD |
+   - videoId: 0YSakCW9_JM | 0:28 | Too Many EMIs? Combine Up to 10 Loans & Credit Card Bills | LoansJagat
+
+8. TOPIC: Credit cards and responsible usage
+   topicSlug: credit-cards-and-responsible-usage
+   - videoId: 9qrcD1F-NwI | 4:23 | How Credit Cards Work | Should you own a credit card? | ZET
+   - videoId: vb40abxV_KU | 11:49 | Credit Cards EXPLAINED: The Traps, Rewards, and Hidden Truths
+   - videoId: iSmNwXbNhgQ | 5:10 | Financial Literacy—Debit and Credit | Learn the difference and when to use which
+
+9. TOPIC: Taxes and payslips; country-specific tax basics
+   topicSlug: taxes-and-payslips-country-specific-tax-basics
+   - videoId: PmK065gA1_g | 1:19:51 | Complete Indian Economy | TAXATION | ONE SHOT 🔥 | for UPSC 2026
+   - videoId: 3p06b48RTec | 7:37 | UK TAX SYSTEM EXPLAINED IN SIMPLE WORDS | Income Tax in UK | National Insurance , Pension
+   - videoId: DAunodcZsw0 | 11:09 | How Does UK Tax Work? | Income Tax Explained and PAYE (by a Real Accountant)
+
+10. TOPIC: Insurance: health, life, vehicle and property concepts
+   topicSlug: insurance-health-life-vehicle-and-property-concepts
+   - videoId: 5nsiAcm9GZo | 8:21 | Property & Casualty Insurance Basics
+   - videoId: qjXgpJpSlCc | 6:58 | Insurance Explained - How Do Insurance Companies Make Money and How Do They Work
+   - videoId: Tall8VpQfkE | 25:12 | 100 Insurance Terms You NEED to Know to Pass Your Exam!
+
+11. TOPIC: Investing basics: risk, return, diversification and time horizon
+   topicSlug: investing-basics-risk-return-diversification-and-time-horizon
+   - videoId: wG2XNHJPu74 | 3:33 | Risk and Return Explained: Why Higher Returns Come With Higher Risk (Explained)
+   - videoId: l9C13GlTO8g | 4:17 | Risk & Diversification Explained in 5 Minutes or Less | Invest in 5
+   - videoId: KcZaEk4zFfA | 6:17 | Investing for Beginners: How It Actually Works in 7 Minutes
+
+12. TOPIC: Mutual funds, index funds, shares, bonds and deposits
+   topicSlug: mutual-funds-index-funds-shares-bonds-and-deposits
+   - videoId: qbaZHZkadfg | 11:51 | Index Funds vs Mutual Funds vs Hedge Funds vs ETFs Explained!
+   - videoId: JMV4XuuodPE | 20:43 | What are Mutual Funds? Ultimate Investing Guide EP01
+   - videoId: PbldLCsspgE | 19:31 | What is a Mutual Fund and How Does It Work? How to find Best Mutual Funds to Invest in 2019
+
+13. TOPIC: Retirement and long-term planning
+   topicSlug: retirement-and-long-term-planning
+   - videoId: x2jtF2jF6Fs | 3:35 | Planning Retirement? Master the Three-Bucket Strategy for a Secure Retirement | Personal Finance
+   - videoId: xAPowOyA0LU | 13:33 | Retirement Planning Masterclass in Hindi
+   - videoId: JxdUWsudi6g | 14:37 | Do you have enough saved for retirement? | Amyr Rocha Lima | TEDxKingstonUponThames
+
+14. TOPIC: Fraud, scams, phishing and financial safety
+   topicSlug: fraud-scams-phishing-and-financial-safety
+   - videoId: 2OjaJC-QlWs | 5:37 | #cpdcourse ||Scams, Fraud & Digital Financial Safety course ka final assessment |Diksha online quiz 
+   - videoId: XBkzBrXlle0 | 6:48 | Phishing Explained In 6 Minutes | What Is A Phishing Attack? | Phishing Attack | Simplilearn
+   - videoId: XIe27xh_N0A | 5:22 | What Is Phishing | The 5 Types of Phishing Scams To Avoid
+
+15. TOPIC: Reading financial statements and fee disclosures
+   topicSlug: reading-financial-statements-and-fee-disclosures
+   - videoId: fb7YCVR5fIU | 9:29 | How To Read Financial Statements In 9 Minutes!! Easier Than You Think!
+   - videoId: pwF84tPRQu4 | 6:02 | 3. How to read the annual report of a company
+   - videoId: Fi1wkUczuyk | 9:06 | FINANCIAL STATEMENTS: all the basics in 8 MINS!
+
+16. TOPIC: Consumer rights and safe borrowing
+   topicSlug: consumer-rights-and-safe-borrowing
+   - videoId: KAGWjGzo-28 | 4:46 | Consumer Rights and Protection
+   - videoId: e5vmBmyZbqY | 3:53 | Consumer Protection Law Explained | How Buyers Are Protected
+   - videoId: 3ZKxL33G8K8 | 15:46 | Consumer Protection | ICSE Class 10 | ICSE Commercial Studies | @sirtarunrupani | STaR ICSE
+
+17. TOPIC: Basic entrepreneurship finance and cash flow
+   topicSlug: basic-entrepreneurship-finance-and-cash-flow
+   - videoId: 9kKlZQGEOto | 12:05 | How businesses manage money | Cashflow explained
+   - videoId: mXarL8HB_1w | 8:11 | Cash Flow Explained for Beginners (With Practical Examples)
+   - videoId: 5lgjnd9d8AY | 3:34 | Cash Flow Statement Explained for Beginners!

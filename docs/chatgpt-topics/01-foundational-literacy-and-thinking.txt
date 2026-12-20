@@ -1,0 +1,103 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Foundational Literacy and Thinking
+
+1. TOPIC: Reading comprehension: articles, reports, manuals, contracts and instructions
+   topicSlug: reading-comprehension-articles-reports-manuals-contracts-and-instructions
+   - videoId: BSQwPOpCw3Q | 24:26 | 5 CRITICAL Reading Comprehension Mistakes to Avoid in CBSE Board Exam 2025 | English Preparation
+   - videoId: qwgkK7IxD0g | 28:52 | READING COMPREHENSION | UNSEEN PASSAGE | CUET ENGLISH 2026 | FULL EXPLANATION WITH EXAMPLES/PRACTICE
+   - videoId: q8tIgb_BtiI | 13:22 | Reading Comprehension | How to solve a Reading Comprehension | Format | Example | Writing Skills
+
+2. TOPIC: Writing clearly: grammar, spelling, punctuation, structure and editing
+   topicSlug: writing-clearly-grammar-spelling-punctuation-structure-and-editing
+   - videoId: izENvJJY6Hg | 3:22 | Editing Your Writing For Kids - Grammar, Punctuation, Capitalization, Spelling
+   - videoId: 6VCaM1F5xcI | 8:04 | Use Editing Tools: Check readability and grammar with tools like Grammarly
+   - videoId: zVu-XvULZNg | 17:59 | 13 Basic Punctuation Rules in English | Essential Writing Essential Series & Punctuation Guide
+
+3. TOPIC: Vocabulary, summarising, note-taking and active listening
+   topicSlug: vocabulary-summarising-note-taking-and-active-listening
+   - videoId: 3kxF1-jkz-U | 4:15 | How to listen and make notes in English: Study Skills
+   - videoId: PNZnbMklSA4 | 8:47 | Listening, Effective listening, listening process, listening types, business communication, mba, bba
+   - videoId: awIXN5LgWKY | 4:51 | The Best Way to Improve Your English Vocabulary
+
+4. TOPIC: Numeracy: arithmetic, percentages, ratios, averages and estimation
+   topicSlug: numeracy-arithmetic-percentages-ratios-averages-and-estimation
+   - videoId: _TdyTKpNY8g | 14:52 | Aptitude Made Easy – Problems on Percentages full series, Learn maths #StayHome
+   - videoId: kDFLcCOS7aw | 4:24 | Percentages for Kids % - What is percentages in Math? - Math for Kids
+   - videoId: dPmQS4eSsBw | 3:01 | How to Find the Average | Math with Mr. J
+
+5. TOPIC: Units, measurements, conversions and interpreting quantities
+   topicSlug: units-measurements-conversions-and-interpreting-quantities
+   - videoId: xfGkP-oFJGY | 13:32 | SI Units and Unit Conversion With Dimensional Analysis | Physics - Basics
+   - videoId: ZNX-a-5jGeM | 10:51 | Math Antics - Intro to the Metric System
+   - videoId: hQpQ0hxVNTg | 11:24 | Unit Conversion & Significant Figures: Crash Course Chemistry #2
+
+6. TOPIC: Critical thinking: claims, evidence, assumptions and conclusions
+   topicSlug: critical-thinking-claims-evidence-assumptions-and-conclusions
+   - videoId: 07mehbgE5jc | 5:35 | Identifying Premises and Conclusions
+   - videoId: pP8dWURrEF0 | 5:32 | Analyzing the argument - Part 1 of 2
+   - videoId: gk9nxOkAxUM | 2:21 | Making Assumptions | Critical Thinking
+
+7. TOPIC: Logical reasoning, pattern recognition and analytical thinking
+   topicSlug: logical-reasoning-pattern-recognition-and-analytical-thinking
+   - videoId: Cm5ukdquISE | 8:19 | SHARPEN YOUR ANALYTICAL AND PROBLEM SOLVING SKILLS
+   - videoId: isE-bMuVx4A | 5:04 | Pattern Recognition in Analytical Thinking
+   - videoId: DgpCzh7cSKg | 9:16 | Series Tricks | Logical & Reasoning Questions | Reasoning Tricks | Maths Tricks | imran sir maths
+
+8. TOPIC: Problem-solving frameworks and root-cause analysis
+   topicSlug: problem-solving-frameworks-and-root-cause-analysis
+   - videoId: 7t3lTYEd_PM | 8:32 | What is Root Cause Analysis (RCA)?
+   - videoId: 5QkDT-aCwVk | 8:02 | Introduction to root cause analysis
+   - videoId: SrlYkx41wEE | 3:20 | Clarifying the '5 Whys' Problem-Solving Method
+
+9. TOPIC: Decision-making under uncertainty
+   topicSlug: decision-making-under-uncertainty
+   - videoId: EyVYAngxkPA | 19:12 | [#1] Decision theory | Decision under uncertainty | in Operations research | By Kauserwise
+   - videoId: NQ-mYn9fPag | 4:44 | Decision Analysis 1: Maximax, Maximin, Minimax Regret
+   - videoId: a9Uz7tXETq4 | 48:30 | 20. Uncertainty
+
+10. TOPIC: Systems thinking: understanding how parts affect a whole
+   topicSlug: systems-thinking-understanding-how-parts-affect-a-whole
+   - videoId: InDvrG-8qOc | 6:14 | Systems Thinking Explained: How to See the Bigger Picture
+   - videoId: bNASybOzruM | 14:20 | Systems Thinking 101 | Anna Justice | TEDxFurmanU
+   - videoId: pVZ5S07q2Uo | 11:20 | Systems Thinking Explained in Under 10 Min
+
+11. TOPIC: Creativity, ideation and design thinking
+   topicSlug: creativity-ideation-and-design-thinking
+   - videoId: _r0VX-aU_T8 | 3:57 | The Design Thinking Process
+   - videoId: gHGN6hs2gZY | 10:20 | What Is Design Thinking? An Overview
+   - videoId: UZ_peeloxAA | 2:01 | How to generate the most Creative Ideas(even if you are not creative)
+
+12. TOPIC: Research skills: search strategies, source evaluation and fact-checking
+   topicSlug: research-skills-search-strategies-source-evaluation-and-fact-checking
+   - videoId: 6gjzCrOFETE | 17:21 | How to Research Any Topic - Deep-Dive like a PhD Student
+   - videoId: sigJwoeU6OI | 7:19 | How to Do Research
+   - videoId: mV0bUQpz468 | 3:56 | What is research?
+
+13. TOPIC: Information literacy and identifying misinformation
+   topicSlug: information-literacy-and-identifying-misinformation
+   - videoId: HD5MmuLDeFE | 2:53 | How to understand Misinformation, Disinformation and Malinformation
+   - videoId: vQYZLFPwlS0 | 39:05 | Lesson 3 - Information Literacy
+   - videoId: hz6GULbowAk | 5:16 | Why people fall for misinformation - Joseph Isaac
+
+14. TOPIC: Learning how to learn: deliberate practice, feedback and reflection
+   topicSlug: learning-how-to-learn-deliberate-practice-feedback-and-reflection
+   - videoId: 8r9pZW5s4jQ | 4:39 | The Fastest Way to Improve Isn’t Practice — It’s Reflection
+   - videoId: ellbU5nI0jI | 27:48 | Deliberate Practice, Reflection and Response - On Teaching E5
+   - videoId: FvYUGpslzNc | 7:41 | Deliberate Practice: How Experts Actually Improve
+
+15. TOPIC: Memory techniques, revision and knowledge organisation
+   topicSlug: memory-techniques-revision-and-knowledge-organisation
+   - videoId: JbLAGpQ9RXg | 15:23 | Techniques to Enhance Learning and Memory | Nancy D. Chiaravalloti | TEDxHerndon
+   - videoId: IyvlgRf7u3Y | 3:54 | How to do ACTIVE RECALL Effectively? (4 Techniques worked for me)
+   - videoId: hydCdGLAh00 | 3:33 | Chunking: Learning Technique for Better Memory
