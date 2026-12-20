@@ -36,6 +36,9 @@ export interface AssessmentDeps {
 const MAX_PRACTICE_RUNS = 20;
 const GRADED_TYPES = ['code', 'mcq', 'predict-output'];
 const PACK_SIZE = 3;
+/** How many earlier challenges on a skill count as recent when picking questions. */
+const RECENT_ASSESSMENTS = 3;
+
 /** A device clock can drift; a finish time further ahead than this is refused. */
 const CLOCK_SKEW_MS = 5 * 60 * 1000;
 
@@ -87,14 +90,20 @@ export function createAssessmentService(deps: AssessmentDeps) {
     return warmStart(past.map((a) => ({ b: byId.get(a.challengeId) ?? 0, correct: a.correct })));
   }
 
+  /** Questions from the learner's last few challenges on this skill, so a new one starts somewhere else. */
+  async function recentItems(learnerId: Types.ObjectId, skillId: string, exceptId?: Types.ObjectId): Promise<Set<string>> {
+    const past = await deps.assessments.find({ learnerId, skillId, ...(exceptId ? { _id: { $ne: exceptId } } : {}) }, { items: 1 }).sort({ createdAt: -1 }).limit(RECENT_ASSESSMENTS).lean();
+    return new Set(past.flatMap((a) => a.items.map((i) => i.challengeId)));
+  }
+
   async function start(learnerId: string, input: { skillId: string; untimed?: boolean }) {
     const lid = new Types.ObjectId(learnerId);
     const items = await loadItems(deps.challenges, input.skillId);
     if (items.length === 0) throw badRequest(`No challenges for skill ${input.skillId} yet`);
     await deps.assessments.updateMany({ learnerId: lid, skillId: input.skillId, status: 'active' }, { $set: { status: 'done' } });
 
-    const theta = await priorAbility(lid, items);
-    const first = pickNext(items, new Set(), theta);
+    const [theta, recent] = await Promise.all([priorAbility(lid, items), recentItems(lid, input.skillId)]);
+    const first = pickNext(items, new Set(), theta, { recent });
     if (!first) throw badRequest('No challenge available');
     const a = await deps.assessments.create({
       learnerId: lid, skillId: input.skillId, untimed: Boolean(input.untimed), thetaTrail: [theta],
@@ -131,7 +140,8 @@ export function createAssessmentService(deps: AssessmentDeps) {
       return { done: true, item: null };
     }
     const items = await loadItems(deps.challenges, a.skillId);
-    const c = pickNext(items, new Set(a.items.map((i) => i.challengeId)), a.thetaTrail.at(-1) ?? 0);
+    const recent = await recentItems(a.learnerId, a.skillId, a._id);
+    const c = pickNext(items, new Set(a.items.map((i) => i.challengeId)), a.thetaTrail.at(-1) ?? 0, { recent });
     if (!c) {
       await deps.assessments.updateOne({ _id: a._id }, { $set: { status: 'done' } });
       return { done: true, item: null };

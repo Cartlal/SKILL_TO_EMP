@@ -841,7 +841,15 @@
     "completed": "Completed",
     "videosReady": "Videos ready",
     "questionsCount_one": "{{count}} question",
-    "questionsCount_other": "{{count}} questions"
+    "questionsCount_other": "{{count}} questions",
+    "forYou": "Watch next for your role",
+    "forYouAside": "{{count}} skills to build",
+    "youNeed": "Your target role needs:",
+    "noGaps": "You have proven every skill your target role needs. Browse the library below for anything else.",
+    "helpsWith": "Helps with {{skills}}",
+    "watched": "Watched: all questions answered",
+    "showAll": "Show all {{count}}",
+    "showFewer": "Show fewer"
   },
   "vq": {
     "kicker": "Admin // Lessons",

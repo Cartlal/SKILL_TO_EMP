@@ -26,6 +26,29 @@ test('pickNext skips seen items and prefers difficulty near ability', () => {
   assert.equal(pickNext(items, new Set(['a', 'b', 'c']), 0), null);
 });
 
+test('pickNext picks at random among items of similar difficulty', () => {
+  const items = [
+    { _id: 'x', irtB: 0, type: 'mcq' },
+    { _id: 'y', irtB: 0.2, type: 'mcq' },
+    { _id: 'z', irtB: 0.3, type: 'mcq' },
+    { _id: 'far', irtB: 3, type: 'mcq' }
+  ];
+  assert.equal(pickNext(items, new Set(), 0, { rng: () => 0 })?._id, 'x');
+  assert.equal(pickNext(items, new Set(), 0, { rng: () => 0.99 })?._id, 'z');
+  const seenFirst = new Set(Array.from({ length: 60 }, () => pickNext(items, new Set(), 0)?._id));
+  assert.ok(seenFirst.size > 1, 'repeated starts should not always open with the same item');
+  assert.equal(seenFirst.has('far'), false, 'an item far from the ability is never picked while close ones remain');
+});
+
+test('pickNext avoids recent items while fresh ones remain', () => {
+  const items = [
+    { _id: 'old', irtB: 0, type: 'mcq' },
+    { _id: 'new', irtB: 1.5, type: 'mcq' }
+  ];
+  assert.equal(pickNext(items, new Set(), 0, { recent: new Set(['old']) })?._id, 'new');
+  assert.equal(pickNext(items, new Set(['new']), 0, { recent: new Set(['old']) })?._id, 'old');
+});
+
 test('display difficulty stays on the 1 to 5 scale', () => {
   assert.equal(displayDifficulty(-100), 1);
   assert.equal(displayDifficulty(100), 5);

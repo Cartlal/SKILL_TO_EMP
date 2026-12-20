@@ -35,6 +35,57 @@ interface TopicRow { slug: string; title: string; status: string; videoCount: nu
  * middle, and the lessons of the chosen topic on the right. The lesson pauses with a question at the
  * times the admin set; only the first answer counts and the video then carries on.
  */
+interface GapSkill { skillId: string; name: { en: string }; level: number; requiredLevel: number }
+interface Recommended {
+  gaps: (GapSkill & { topics: number })[];
+  items: { videoId: string; title: string; channel: string; duration: string; thumbnail: string; topicSlug: string; topicTitle: string; questions: number; answered: number; watched: boolean; forSkills: GapSkill[] }[];
+}
+
+const LEVELS = ['None', 'Beginner', 'Working', 'Strong'];
+
+/** Videos ranked by the skills the learner's role needs and they have not proven yet. */
+function RecommendedStrip({ onOpen }: { onOpen: (slug: string, videoId: string) => void }) {
+  const { t: tr } = useTranslation();
+  const state = useApi<Recommended>('/learning/recommended?limit=20');
+  const [all, setAll] = useState(false);
+  if (state.error || !state.data) return null;
+  const d = state.data;
+  if (d.gaps.length === 0) {
+    return <Panel title={tr('learn.forYou')}><div className="panel-body small muted">{tr('learn.noGaps')}</div></Panel>;
+  }
+  const shown = all ? d.items : d.items.slice(0, 6);
+  return (
+    <Panel title={tr('learn.forYou')} aside={tr('learn.forYouAside', { count: d.gaps.length })}>
+      <div className="panel-body stack">
+        <div className="small">
+          {tr('learn.youNeed')}{' '}
+          {d.gaps.map((g, i) => (
+            <span key={g.skillId}>{i > 0 ? ', ' : ''}<strong>{g.name.en}</strong> <span className="muted">({LEVELS[g.level]} → {LEVELS[g.requiredLevel]})</span></span>
+          ))}
+        </div>
+        <div className="lib-cards">
+          {shown.map((v, i) => (
+            <button key={`${v.topicSlug}-${v.videoId}`} type="button" className="btn" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 0, textTransform: 'none', letterSpacing: 0, textAlign: 'left', opacity: v.watched ? 0.6 : 1 }}
+              onClick={() => onOpen(v.topicSlug, v.videoId)}>
+              <span style={{ position: 'relative', display: 'block', aspectRatio: '16 / 9', background: '#111' }}>
+                <img src={v.thumbnail} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <span className="mono" style={{ position: 'absolute', left: 6, top: 6, background: 'var(--primary)', color: '#fff', padding: '2px 8px', fontSize: 12, fontWeight: 700 }}>#{i + 1}</span>
+                <span className="mono" style={{ position: 'absolute', right: 6, bottom: 6, background: 'rgba(0,0,0,.8)', color: '#fff', padding: '2px 6px', fontSize: 10 }}>{v.duration}</span>
+              </span>
+              <span style={{ padding: 8 }}>
+                <span className="small" style={{ display: 'block', fontWeight: 600 }}>{v.title}</span>
+                <span className="small muted" style={{ display: 'block' }}>{tr('learn.helpsWith', { skills: v.forSkills.map((s) => s.name.en).join(', ') })}</span>
+                <span className="small muted">{v.watched ? tr('learn.watched') : v.questions > 0 ? tr('learn.questionsCount', { count: v.questions }) : v.topicTitle}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        {d.items.length > 6 && <div><button type="button" className="btn" onClick={() => setAll(!all)}>{all ? tr('learn.showFewer') : tr('learn.showAll', { count: d.items.length })}</button></div>}
+      </div>
+    </Panel>
+  );
+}
+
 export default function Learn() {
   const { t: tr } = useTranslation();
   const cats = useApi<{ categories: Category[]; totals: { topics: number; completed: number; studying: number } }>('/learning/categories');
@@ -42,6 +93,8 @@ export default function Learn() {
   const [typed, setTyped] = useState('');
   const [q, setQ] = useState('');
   const [slug, setSlug] = useState<string | null>(null);
+  // Set when a recommended video is opened, so the lessons pane starts on that video.
+  const [startVideo, setStartVideo] = useState<string | null>(null);
 
   // Search waits for a pause in typing so each keystroke does not hit the server.
   useEffect(() => {
@@ -66,6 +119,11 @@ export default function Learn() {
         <input className="input" style={{ minWidth: 240 }} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={tr('learn.search')} aria-label={tr('learn.search')} />
       </PageHead>
       {cats.data && <p className="small muted" style={{ margin: '0 0 12px' }}>{tr('learn.intro', { topics: cats.data.totals.topics, areas: cats.data.categories.length, done: cats.data.totals.completed })}</p>}
+      <RecommendedStrip onOpen={(topic, videoId) => {
+        setTyped(''); setQ(''); setStartVideo(videoId); setSlug(topic);
+        window.setTimeout(() => document.getElementById('lessons')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      }} />
+      <div style={{ height: 12 }} />
       <div className="lib-grid">
         <Panel title={tr('learn.areas')}>
           <Async state={cats}>{(d) => (
@@ -86,7 +144,7 @@ export default function Learn() {
             <Async state={list}>{(d) => (
               <div className="stack" style={{ maxHeight: '64vh', overflowY: 'auto', gap: 2 }}>
                 {d.items.map((t) => (
-                  <button key={t.slug} type="button" className={`btn ${slug === t.slug ? 'primary' : ''}`} style={{ justifyContent: 'space-between', textAlign: 'left', textTransform: 'none', letterSpacing: 0, minHeight: 36 }} onClick={() => setSlug(t.slug)}>
+                  <button key={t.slug} type="button" className={`btn ${slug === t.slug ? 'primary' : ''}`} style={{ justifyContent: 'space-between', textAlign: 'left', textTransform: 'none', letterSpacing: 0, minHeight: 36 }} onClick={() => { setStartVideo(null); setSlug(t.slug); }}>
                     <span>{t.title}</span>
                     <span className="mono" title={t.status === 'completed' ? tr('learn.completed') : t.videoCount > 0 ? tr('learn.videosReady') : ''}>
                       {t.status === 'completed' ? '✓' : t.videoCount > 0 ? '●' : ''}
@@ -98,17 +156,21 @@ export default function Learn() {
             )}</Async>
           </div>
         </Panel>
-        {slug ? <TopicLessons slug={slug} /> : <Panel title={tr('learn.pick')}><div className="panel-body small muted">{tr('learn.pickHelp')}</div></Panel>}
+        {slug ? <div id="lessons"><TopicLessons slug={slug} startVideo={startVideo} /></div> : <Panel title={tr('learn.pick')}><div className="panel-body small muted">{tr('learn.pickHelp')}</div></Panel>}
       </div>
     </div>
   );
 }
 
-function TopicLessons({ slug }: { slug: string }) {
+function TopicLessons({ slug, startVideo }: { slug: string; startVideo?: string | null }) {
   const { t: tr } = useTranslation();
   const state = useApi<TopicVideos>(`/learning/topics/${slug}/videos`);
   const [index, setIndex] = useState(0);
-  useEffect(() => setIndex(0), [slug]);
+  // Start on the recommended video when one was picked, otherwise the topic's first video.
+  useEffect(() => {
+    const at = startVideo ? state.data?.videos.findIndex((v) => v.videoId === startVideo) ?? -1 : -1;
+    setIndex(at >= 0 ? at : 0);
+  }, [slug, startVideo, state.data]);
   return (
     <Async state={state}>{(d) => d.videos.length === 0
       ? <Panel title={d.title}><div className="panel-body small muted">{tr('learn.noVideos')}</div></Panel>

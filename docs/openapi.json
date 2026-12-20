@@ -2774,6 +2774,17 @@
                         "hasNext": {
                           "type": "boolean"
                         },
+                        "correct": {
+                          "type": "boolean"
+                        },
+                        "testsPassed": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "testsTotal": {
+                          "type": "integer",
+                          "nullable": true
+                        },
                         "spotCheckId": {
                           "type": "string"
                         }
@@ -9088,6 +9099,210 @@
                       "required": [
                         "scope",
                         "enabled"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/recommended": {
+      "get": {
+        "summary": "Library videos ranked by the skills the learner's role needs and they have not proven yet",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "gaps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skillId": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "kn": {
+                                    "type": "string"
+                                  },
+                                  "hi": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "en"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "level": {
+                                "type": "integer"
+                              },
+                              "requiredLevel": {
+                                "type": "integer"
+                              },
+                              "topics": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "skillId",
+                              "name",
+                              "level",
+                              "requiredLevel",
+                              "topics"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "videoId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "channel": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "string"
+                              },
+                              "thumbnail": {
+                                "type": "string"
+                              },
+                              "topicSlug": {
+                                "type": "string"
+                              },
+                              "topicTitle": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "score": {
+                                "type": "number"
+                              },
+                              "questions": {
+                                "type": "integer"
+                              },
+                              "answered": {
+                                "type": "integer"
+                              },
+                              "watched": {
+                                "type": "boolean"
+                              },
+                              "topicCompleted": {
+                                "type": "boolean"
+                              },
+                              "forSkills": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skillId": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "object",
+                                      "properties": {
+                                        "en": {
+                                          "type": "string"
+                                        },
+                                        "kn": {
+                                          "type": "string"
+                                        },
+                                        "hi": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "en"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "level": {
+                                      "type": "integer"
+                                    },
+                                    "requiredLevel": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "skillId",
+                                    "name",
+                                    "level",
+                                    "requiredLevel"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "videoId",
+                              "title",
+                              "channel",
+                              "duration",
+                              "thumbnail",
+                              "topicSlug",
+                              "topicTitle",
+                              "category",
+                              "score",
+                              "questions",
+                              "answered",
+                              "watched",
+                              "topicCompleted",
+                              "forSkills"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "gaps",
+                        "items"
                       ],
                       "additionalProperties": false
                     }

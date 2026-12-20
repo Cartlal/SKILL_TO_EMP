@@ -76,7 +76,7 @@ function handlersFor(services: Services): Record<string, RequestHandler> {
     'get /spot-checks/pending': c.spotPending, 'get /spot-checks/:id': c.spotGet, 'post /spot-checks/:id/answer': c.spotAnswer,
     'get /learning/categories': c.learnCategories, 'get /learning/topics': c.learnTopics, 'get /learning/topics/:slug': c.learnTopic,
     'post /learning/topics/:slug/open': c.learnOpen, 'post /learning/topics/:slug/check': c.learnStart, 'get /learning/checks/:id': c.learnCheck,
-    'post /learning/checks/:id/answer': c.learnAnswer, 'get /learning/progress/me': c.learnProgress,
+    'post /learning/checks/:id/answer': c.learnAnswer, 'get /learning/progress/me': c.learnProgress, 'get /learning/recommended': c.learnRecommended,
     'get /recruiter/verification': c.verifyMine, 'post /recruiter/verification': c.verifyApply,
     'get /admin/recruiters': c.recruitersList, 'post /admin/recruiters/:id/decision': c.recruiterDecide,
     'get /admin/credentials': c.credList, 'post /admin/credentials/:id/reinstate': c.credReinstate,

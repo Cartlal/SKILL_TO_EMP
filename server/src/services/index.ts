@@ -22,6 +22,7 @@ import { createHomeService } from './home/homeService.js';
 import { SpotCheck } from '../models/SpotCheck.js';
 import { LearningCheck, LearningProgress, LearningTopic, VideoAnswer, VideoQuestion, VideoSwitch } from '../models/Learning.js';
 import { fetchTranscript } from './videoQuestions/transcript.js';
+import { createRecommendService } from './learning/recommendService.js';
 import { createVerificationService } from './verification/verificationService.js';
 import { createJobService } from './jobs/jobService.js';
 import { createVideoQuestionService } from './videoQuestions/videoQuestionService.js';
@@ -66,6 +67,10 @@ export function createServices(config: ServiceConfig) {
   const credentials = createCredentialService({
     credentials: Credential, learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, audit: AuditLog, key, publicOrigin: config.publicOrigin
   });
+  const home = createHomeService({
+    learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, roadmaps: Roadmap, resources: Resource,
+    challenges: Challenge, credentials: Credential, startAssessment: assessments.start
+  });
   const verification = createVerificationService({ profiles: RecruiterProfile, users: User, jobs: Job, candidacies: Candidacy, audit: AuditLog });
   return {
     scoring,
@@ -73,6 +78,7 @@ export function createServices(config: ServiceConfig) {
     spotChecks,
     learning: createLearningService({ topics: LearningTopic, progress: LearningProgress, checks: LearningCheck, evaluate: scoring.evaluateCached, generate: generator.learningCheck }),
     verification,
+    recommend: createRecommendService({ skillRows: async (id) => (await home.skills(id)).skills, topics: LearningTopic, progress: LearningProgress, questions: VideoQuestion, answers: VideoAnswer }),
     auditWriter: AuditLog,
     jobs: createJobService({ jobs: Job, candidacies: Candidacy, learners: Learner, users: User, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, roadmaps: Roadmap, audit: AuditLog, isApproved: verification.isApproved, companyOf: verification.companyOf }),
     videoQuestions: createVideoQuestionService({ topics: LearningTopic, questions: VideoQuestion, answers: VideoAnswer, switches: VideoSwitch, llm, transcripts: fetchTranscript }),
@@ -83,10 +89,7 @@ export function createServices(config: ServiceConfig) {
     auth: createAuthService({ users: User, learners: Learner, roles: Role, jwtSecret: config.jwtSecret }),
     learners: createLearnerService({ learners: Learner, roles: Role }),
     roles: createRoleService({ roles: Role, skills: Skill }),
-    home: createHomeService({
-      learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, roadmaps: Roadmap, resources: Resource,
-      challenges: Challenge, credentials: Credential, startAssessment: assessments.start
-    }),
+    home,
     recruiter: createRecruiterService({
       learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, attempts: Attempt,
       shortlists: Shortlist, spotChecks: SpotCheck, audit: AuditLog, signatureValid: credentials.signatureValid
