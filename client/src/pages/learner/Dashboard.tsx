@@ -75,6 +75,12 @@ export default function Dashboard() {
             />
           </div>
 
+          <div className="grid g3" style={{ marginTop: 16 }}>
+            <Stat label={tr('dashboard.answered')} value={d.practice.answered} sub={tr('dashboard.practiceSub', { today: d.practice.today })} />
+            <Stat label={tr('dashboard.correctAnswers')} value={d.practice.correct} sub={tr('dashboard.accuracy', { percent: d.practice.accuracy })} />
+            <Stat label={tr('dashboard.practiceToday')} value={d.practice.today} sub={tr('dashboard.practiceNote')} />
+          </div>
+
           <div className="grid g2" style={{ marginTop: 16 }}>
             <Panel title={tr('dashboard.gapMapTitle')} aside={tr('dashboard.roleSkillsCount', { count: d.gapMap.length })}>
               <div className="panel-body" style={{ display: 'grid', placeItems: 'center' }}>

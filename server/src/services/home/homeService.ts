@@ -1,3 +1,4 @@
+import type { Attempt } from '../../models/Attempt.js';
 import { Types } from 'mongoose';
 import { LEVEL_LABELS, type Dashboard, type Roadmap as RoadmapView } from 'shared';
 import { badRequest, notFound } from '../../lib/http.js';
@@ -20,6 +21,7 @@ export interface HomeDeps {
   resources: typeof Resource;
   challenges: typeof Challenge;
   credentials: typeof Credential;
+  attempts: typeof Attempt;
   startAssessment: (learnerId: string, input: { skillId: string }) => Promise<unknown>;
   now?: () => Date;
 }
@@ -137,6 +139,18 @@ export function createHomeService(deps: HomeDeps) {
     }));
   }
 
+  /** Counts every graded answer, so the dashboard moves after each one. Never read for skill levels or credentials. */
+  async function practiceCounts(learnerId: unknown) {
+    const startOfDay = new Date(now());
+    startOfDay.setHours(0, 0, 0, 0);
+    const [answered, correct, today] = await Promise.all([
+      deps.attempts.countDocuments({ learnerId }),
+      deps.attempts.countDocuments({ learnerId, correct: true }),
+      deps.attempts.countDocuments({ learnerId, createdAt: { $gte: startOfDay } })
+    ]);
+    return { answered, correct, today, accuracy: answered === 0 ? 0 : Math.round((correct / answered) * 100) };
+  }
+
   async function dashboard(learnerId: string): Promise<Dashboard> {
     const c = await context(learnerId);
     const map = await roadmap(learnerId);
@@ -156,6 +170,7 @@ export function createHomeService(deps: HomeDeps) {
         ? { week: current.n, skillId: current.skills[0].skillId, title: current.skills[0].name.en, minutes: current.resources.reduce((a, x) => a + x.minutes, 0), state: current.milestone.state === 'ready' ? 'ready' : 'locked' }
         : null,
       activeCredential: cred ? { id: cred._id, status: cred.status as 'active', issuedAt: cred.issuedAt.toISOString() } : null,
+      practice: await practiceCounts(c.learner._id),
       gapMap: r.rows.map((row) => ({ skillId: row.skillId, name: c.names.get(row.skillId) ?? { en: row.skillId }, required: row.required, proven: row.level })),
       skills: await skillRows(learnerId),
       roadmapNext: map.weeks.filter((w) => w.status !== 'done').slice(0, 3).map((w) => ({ n: w.n, title: w.skills.map((s) => s.name.en).join(', '), skillIds: w.skills.map((s) => s.skillId), status: w.status })),

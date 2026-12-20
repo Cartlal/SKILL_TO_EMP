@@ -110,7 +110,11 @@ class Api {
 
   ApiException _offline(String code, String message, Object cause) {
     if (kDebugMode) debugPrint('Network error on $apiBase: $cause');
-    return ApiException(0, code, message, cause: cause);
+    // Release builds print no logs, so the reason is added to the message: it is what tells a DNS failure, a
+    // blocked network and a bad certificate apart when a learner reports "cannot connect".
+    final reason = '$cause'.replaceAll(RegExp(r'\s+'), ' ');
+    final short = reason.length > 110 ? '${reason.substring(0, 110)}…' : reason;
+    return ApiException(0, code, '$message\n($short)', cause: cause);
   }
 
   /// Every response is `{ success, data }` or `{ success: false, error: { code, message } }`.
