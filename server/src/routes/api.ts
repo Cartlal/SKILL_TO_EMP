@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import {
-  idParamsSchema, learnerPatchSchema, reviewRequestBodySchema, whyParamsSchema, loginRequestSchema, roleParamsSchema, runBodySchema,
+  idParamsSchema, learnerPatchSchema, reviewRequestBodySchema, whyParamsSchema, loginRequestSchema, registerRequestSchema, resumeScanBodySchema, githubImportBodySchema, roleParamsSchema, runBodySchema,
   startAssessmentBodySchema, submitBodySchema, syncBodySchema
 } from 'shared';
 import { createAssessmentController } from '../controllers/assessmentController.js';
@@ -12,7 +12,7 @@ import { createPlatformController } from '../controllers/platformController.js';
 import type { RequestHandler } from 'express';
 import type { RouteSpec } from '../contract/routes.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
-import { loginLimiter } from '../middleware/rateLimit.js';
+import { loginLimiter, registerLimiter, resumeLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import type { Services } from '../services/index.js';
 import { ROUTES } from '../contract/routes.js';
@@ -24,13 +24,14 @@ import healthRouter from './health.js';
 /** Every /api route in one place, so the full surface is readable at a glance. */
 export function createApiRouter(services: Services, secureCookies: boolean): Router {
   const auth = createAuthController(services.auth, secureCookies);
-  const learners = createLearnerController(services.learners, services.auth);
+  const learners = createLearnerController(services.learners, services.auth, services.resume);
   const roles = createRoleController(services.roles);
   const router = Router();
 
   router.use('/health', healthRouter);
 
   router.post('/auth/login', loginLimiter, validate(loginRequestSchema), auth.login);
+  router.post('/auth/register', registerLimiter, validate(registerRequestSchema), auth.register);
   router.post('/auth/logout', auth.logout);
   router.post('/auth/forgot-password', auth.forgotPassword);
   router.get('/auth/me', requireAuth, auth.me);
@@ -39,6 +40,8 @@ export function createApiRouter(services: Services, secureCookies: boolean): Rou
   router.get('/roles/:id', requireAuth, validate(roleParamsSchema, 'params'), roles.get);
 
   router.get('/learners/me', requireAuth, requireRole('learner'), learners.getMe);
+  router.post('/profile/resume-scan', requireAuth, requireRole('learner'), resumeLimiter, validate(resumeScanBodySchema), learners.scanResume);
+  router.post('/profile/github-import', requireAuth, requireRole('learner'), resumeLimiter, validate(githubImportBodySchema), learners.githubImport);
   router.patch('/learners/me', requireAuth, requireRole('learner'), validate(learnerPatchSchema), learners.patchMe);
 
   const asm = createAssessmentController(services.assessments, services.auth);

@@ -9,6 +9,7 @@ import { HOME, useAuth } from './lib/auth';
 const Login = lazy(() => import('./pages/Login'));
 const Verify = lazy(() => import('./pages/verify/Verify'));
 const Dashboard = lazy(() => import('./pages/learner/Dashboard'));
+const Signup = lazy(() => import('./pages/Signup'));
 const Onboarding = lazy(() => import('./pages/learner/Onboarding'));
 const Challenge = lazy(() => import('./pages/learner/Challenge'));
 const Result = lazy(() => import('./pages/learner/Result'));
@@ -39,6 +40,10 @@ function Guard({ role, children }: { role: UserRole; children: ReactNode }) {
   if (!ready) return <div className="page"><Loading what={tr('common.checkingSession')} /></div>;
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (user.role !== role) return <Navigate to={HOME[user.role]} replace />;
+  // A new learner finishes the profile steps before anything else.
+  if (role === 'learner' && !user.profileComplete && location.pathname !== '/learner/onboarding') {
+    return <Navigate to="/learner/onboarding" replace />;
+  }
   return (
     <Shell>
       <Suspense fallback={<div className="page"><Loading /></div>}>{children}</Suspense>
@@ -61,6 +66,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/verify" element={<Verify />} />
         <Route path="/verify/:id" element={<Verify />} />
 

@@ -1,5 +1,5 @@
 import type { CookieOptions, Request, Response } from 'express';
-import type { LoginRequest } from 'shared';
+import type { LoginRequest, RegisterRequest } from 'shared';
 import { asyncHandler, ok, unauthorized } from '../lib/http.js';
 import type { AuthService } from '../services/auth/authService.js';
 import { SESSION_COOKIE } from '../services/auth/token.js';
@@ -15,6 +15,12 @@ export function createAuthController(auth: AuthService, secureCookies: boolean) 
       const { token, ttlMs, user } = await auth.login(req.body as LoginRequest);
       res.cookie(SESSION_COOKIE, token, { ...cookieOptions(secureCookies), maxAge: ttlMs });
       ok(res, { user });
+    }),
+
+    register: asyncHandler(async (req: Request, res: Response) => {
+      const { token, ttlMs, user } = await auth.register(req.body as RegisterRequest);
+      res.cookie(SESSION_COOKIE, token, { ...cookieOptions(secureCookies), maxAge: ttlMs });
+      ok(res, { user }, 201);
     }),
 
     logout: (_req: Request, res: Response) => {

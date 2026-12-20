@@ -8,12 +8,15 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 |---|---|---|---|---|---|
 | GET | `/api/health` | public | - | live | API and database state |
 | POST | `/api/auth/login` | public | W0 | live | Sign in with email, password and role tab; sets the session cookie |
+| POST | `/api/auth/register` | public | W0 | live | Learner sign up: creates the account and a starting profile, then signs in |
 | POST | `/api/auth/logout` | public | W0 | live | Clear the session cookie |
 | POST | `/api/auth/forgot-password` | public | W0 | live | Always 501: demo accounts only |
 | GET | `/api/auth/me` | any | all | live | The signed-in user |
 | GET | `/api/roles` | any | M1, W3 | live | Role cards with required skills |
 | GET | `/api/roles/:id` | any | M1 | live | One role with its job description |
 | GET | `/api/learners/me` | learner | M1 | live | Own learner profile (no audit-only fields) |
+| POST | `/api/profile/resume-scan` | learner | M1 | live | Read a resume (PDF or photo) with the model and suggest profile fields; nothing is saved |
+| POST | `/api/profile/github-import` | learner | M1 | live | List a GitHub user's public repositories as key facts (name, summary, languages, link); nothing is saved |
 | PATCH | `/api/learners/me` | learner | M1 | live | Language, target role, hours, access options |
 | GET | `/api/learners/me/dashboard` | learner | M6, W1 | live | Everything the learner home needs in one call |
 | GET | `/api/skills/me` | learner | W1 | live | Skill table with level, source and score |

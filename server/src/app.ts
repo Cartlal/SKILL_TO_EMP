@@ -24,6 +24,8 @@ export function createApp(services: Services, config: AppConfig): Express {
   app.use(helmet());
   app.use(cors({ origin: config.allowedOrigins, credentials: true }));
   app.use(requestLog);
+  // A resume file arrives as base64 in JSON, so this one route may be larger. Every other route keeps the small limit.
+  app.use('/api/profile/resume-scan', express.json({ limit: '6mb' }));
   app.use(express.json({ limit: '200kb' }));
   app.use(cookieParser());
 

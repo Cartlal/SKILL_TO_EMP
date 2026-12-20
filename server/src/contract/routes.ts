@@ -44,12 +44,15 @@ export const ROUTES: RouteSpec[] = [
   // 4.1 Auth and onboarding
   live({ method: 'get', path: '/health', access: 'public', screen: '-', summary: 'API and database state' }),
   live({ method: 'post', path: '/auth/login', access: 'public', screen: 'W0', summary: 'Sign in with email, password and role tab; sets the session cookie', body: S.loginRequestSchema, response: S.sessionResponseSchema }),
+  live({ method: 'post', path: '/auth/register', access: 'public', screen: 'W0', summary: 'Learner sign up: creates the account and a starting profile, then signs in', body: S.registerRequestSchema, response: S.sessionResponseSchema, stubStatus: 201 }),
   live({ method: 'post', path: '/auth/logout', access: 'public', screen: 'W0', summary: 'Clear the session cookie' }),
   live({ method: 'post', path: '/auth/forgot-password', access: 'public', screen: 'W0', summary: 'Always 501: demo accounts only' }),
   live({ method: 'get', path: '/auth/me', access: 'any', screen: 'all', summary: 'The signed-in user', response: S.sessionResponseSchema }),
   live({ method: 'get', path: '/roles', access: 'any', screen: 'M1, W3', summary: 'Role cards with required skills', response: S.roleListSchema }),
   live({ method: 'get', path: '/roles/:id', access: 'any', screen: 'M1', summary: 'One role with its job description', params: S.roleParamsSchema }),
   live({ method: 'get', path: '/learners/me', access: L, screen: 'M1', summary: 'Own learner profile (no audit-only fields)' }),
+  live({ method: 'post', path: '/profile/resume-scan', access: L, screen: 'M1', summary: 'Read a resume (PDF or photo) with the model and suggest profile fields; nothing is saved', body: S.resumeScanBodySchema, response: S.resumeScanResultSchema }),
+  live({ method: 'post', path: '/profile/github-import', access: L, screen: 'M1', summary: 'List a GitHub user\'s public repositories as key facts (name, summary, languages, link); nothing is saved', body: S.githubImportBodySchema, response: S.githubImportResultSchema }),
   live({ method: 'patch', path: '/learners/me', access: L, screen: 'M1', summary: 'Language, target role, hours, access options', body: S.learnerPatchSchema }),
 
   // 4.2 Learner home and skills

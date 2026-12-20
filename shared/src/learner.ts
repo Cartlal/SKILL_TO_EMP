@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { profileSchema } from './profile.js';
 
 export const UI_LANGUAGES = ['en', 'kn', 'hi'] as const;
 
@@ -8,6 +9,14 @@ export const learnerPatchSchema = z
     lang: z.enum(UI_LANGUAGES),
     targetRoleId: z.string().regex(/^J\d{2}$/),
     hoursPerWeek: z.number().int().min(1).max(60),
+    displayName: z.string().trim().min(2).max(80),
+    workLanguages: z.array(z.enum(UI_LANGUAGES)).min(1).max(3),
+    deviceClass: z.enum(['basic-phone', 'mid-phone', 'shared-laptop', 'own-laptop']),
+    connectivity: z.enum(['patchy', 'daily-limit', 'stable']),
+    claimedSkills: z.array(z.string().regex(/^S\d{2}$/)).max(20),
+    profile: profileSchema,
+    /** Marks the profile steps as finished. Only ever set to true. */
+    profileComplete: z.literal(true),
     shareNameWithInstitution: z.boolean(),
     access: z
       .object({ untimed: z.boolean(), voice: z.boolean(), largeText: z.boolean() })
