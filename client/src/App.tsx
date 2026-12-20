@@ -27,6 +27,8 @@ const ItemBank = lazy(() => import('./pages/admin/Admin').then((m) => ({ default
 const Reviews = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.Reviews })));
 const Jobs = lazy(() => import('./pages/recruiter/Jobs'));
 const JobPage = lazy(() => import('./pages/recruiter/Job'));
+const JobBoard = lazy(() => import('./pages/learner/JobBoard'));
+const Applications = lazy(() => import('./pages/learner/Applications'));
 const Invites = lazy(() => import('./pages/learner/Invites'));
 const Recruiters = lazy(() => import('./pages/admin/Recruiters'));
 const Credentials = lazy(() => import('./pages/admin/Credentials'));
@@ -74,6 +76,8 @@ export default function App() {
         <Route path="/verify/:id" element={<Verify />} />
 
         <Route path="/learner" element={page('learner', <Dashboard />)} />
+        <Route path="/learner/jobs" element={page('learner', <JobBoard />)} />
+        <Route path="/learner/applications" element={page('learner', <Applications />)} />
         <Route path="/learner/invites" element={page('learner', <Invites />)} />
         <Route path="/learner/learn" element={page('learner', <Learn />)} />
         <Route path="/learner/onboarding" element={page('learner', <Onboarding />)} />

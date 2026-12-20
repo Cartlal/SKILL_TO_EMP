@@ -59,6 +59,18 @@ Resume readiness is a checklist (headline, summary, education, a described proje
 4. **Roadmap and learning.** Weekly plan to the target role, a library of topics with short timed checks, and project proof from a GitHub repository.
 5. **Public verify.** Anyone opens the link and sees Valid, Revoked or Tampered, with the signature checked in the browser.
 
+## 5b. Jobs and applications
+
+| Step | What the learner does | What the system does |
+|---|---|---|
+| Browse | Opens Jobs | `GET /jobs` lists open jobs from verified (admin-approved) employers, best fit first. Fit and the "must-haves met" count use proven skill levels only. Skills the learner is short of show in amber |
+| Apply | Optionally writes a short note, ticks the consent box, presses Apply | `POST /jobs/:id/apply` creates a pipeline entry with consent already accepted, so the recruiter can see the learner's name and email for that job only. A second apply is refused. The college name is never shared |
+| Track | Opens Applications | `GET /applications/me` shows the stage (applied, invited, interviewing, offered, hired, closed), who started it, and the recruiter's reason after a rejection |
+| Withdraw | Presses Withdraw | The entry is closed as "Withdrawn by the candidate" and kept, so the recruiter's counts stay honest |
+| Recruiter side | Sees the applicant in the job's pipeline | Applicants appear in the first column with the learner's note and contact; stages move as before. Invites from recruiters still work and stay under Invites |
+
+Applying needs a finished profile. Integrity signals and the college never enter fit or the application.
+
 ## 6. Data kept at sign up and profile
 
 | Data | Where | Who can see it |

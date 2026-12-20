@@ -235,7 +235,7 @@ export function createJobService(deps: JobDeps) {
     return {
       job: await view(job),
       items: cs.map((c) => ({
-        pseudonym: c.pseudonym, stage: c.stage as Stage, consent: c.consent as 'none' | 'pending' | 'accepted' | 'declined',
+        pseudonym: c.pseudonym, stage: c.stage as Stage, consent: c.consent as 'none' | 'pending' | 'accepted' | 'declined', source: (c.source ?? 'recruiter') as 'applied' | 'recruiter',
         fit: fitOf(js, proven.get(String(c.learnerId)) ?? []), message: c.message ?? '', note: c.note ?? '', reason: c.reason ?? '',
         updatedAt: (c as unknown as { updatedAt: Date }).updatedAt.toISOString(),
         contact: c.consent === 'accepted' ? who.get(String(c.learnerId)) ?? null : null,
@@ -319,7 +319,103 @@ export function createJobService(deps: JobDeps) {
     return invitesFor(learnerId);
   }
 
-  return { list, create, get, update, matches, gap, addToPipeline, pipeline, invite, move, invitesFor, respond };
+  // ----- learner side: jobs board, applying, my applications -----
+
+  const applicationStatus = (c: { stage?: unknown } | undefined | null) => (c ? (c.stage as Stage) : null);
+
+  /** Open jobs from approved recruiters, ranked by how well the learner's proven skills fit. Fit never reads anything but proven levels. */
+  async function board(learnerId: string) {
+    const [jobs, profile, map, roles, mine] = await Promise.all([
+      deps.jobs.find({ status: 'open' }).sort({ createdAt: -1 }).limit(200).lean(),
+      deps.profiles.findOne({ learnerId }, { skills: 1 }).lean(),
+      names(),
+      deps.roles.find({}, { title: 1 }).lean(),
+      deps.candidacies.find({ learnerId }, { jobId: 1, stage: 1 }).lean()
+    ]);
+    const proven = (profile?.skills ?? []) as ProvenSkill[];
+    const levels = levelMap(proven);
+    const roleTitle = new Map(roles.map((r) => [r._id, r.title as string]));
+    const applied = new Map(mine.map((c) => [String(c.jobId), c.stage as Stage]));
+    const owners = [...new Set(jobs.map((j) => String(j.recruiterUserId)))];
+    const approved = new Set((await Promise.all(owners.map(async (o) => ((await deps.isApproved(o)) ? o : null)))).filter((o): o is string => o !== null));
+    const company = new Map(await Promise.all([...approved].map(async (o) => [o, (await deps.companyOf(o)) ?? 'A verified employer'] as const)));
+    const items = jobs.filter((j) => approved.has(String(j.recruiterUserId))).map((j) => {
+      const js = j.skills as JobSkill[];
+      const t = tally(js, proven);
+      return {
+        id: String(j._id), title: j.title, company: company.get(String(j.recruiterUserId)) ?? 'A verified employer', roleTitle: roleTitle.get(j.roleId) ?? j.roleId,
+        description: j.description ?? '',
+        skills: js.map((s, i) => ({ skillId: s.skillId, name: map.get(s.skillId) ?? null, minLevel: s.minLevel, must: s.must, yourLevel: levels.get(s.skillId)?.level ?? 0, state: t.rows[i]!.state })),
+        workLanguages: j.workLanguages ?? [], openings: j.openings ?? 1, fit: fitOf(js, proven), meetsMust: t.meetsMust, mustTotal: t.mustTotal,
+        applied: applied.get(String(j._id)) ?? null, postedAt: (j as unknown as { createdAt: Date }).createdAt.toISOString()
+      };
+    });
+    items.sort((a, b) => Number(a.applied !== null) - Number(b.applied !== null) || b.meetsMust - a.meetsMust || b.fit - a.fit);
+    return { total: items.length, items };
+  }
+
+  /**
+   * Applying is the learner's own consent to share their name and email with that recruiter for that one
+   * job, so it creates (or upgrades) a pipeline entry with consent already accepted. Nothing about
+   * integrity signals or the learner's college is involved.
+   */
+  async function apply(learnerId: string, jobId: string, note: string) {
+    const job = await deps.jobs.findOne({ _id: oid(jobId), status: 'open' }).lean();
+    if (!job || !(await deps.isApproved(String(job.recruiterUserId)))) throw notFound('Job not found');
+    const learner = await deps.learners.findById(learnerId, { pseudonym: 1, profileComplete: 1 }).lean();
+    if (!learner) throw notFound('Learner profile not found');
+    if (learner.profileComplete === false) throw new HttpError(409, 'PROFILE_INCOMPLETE', 'Finish your profile before applying');
+    const now = new Date();
+    const existing = await deps.candidacies.findOne({ jobId: job._id, learnerId });
+    if (existing) {
+      if (existing.source === 'applied') throw new HttpError(409, 'ALREADY_APPLIED', 'You already applied for this job');
+      if (existing.consent === 'declined' || existing.stage === 'rejected') throw new HttpError(409, 'NOT_AVAILABLE', 'You can not apply for this job');
+      // The recruiter shortlisted or invited first; applying answers that with a yes.
+      existing.set({ consent: 'accepted', respondedAt: now, message: note || existing.message });
+      await existing.save();
+    } else {
+      await deps.candidacies.create({
+        jobId: job._id, recruiterUserId: job.recruiterUserId, learnerId, pseudonym: learner.pseudonym, stage: 'shortlisted', consent: 'accepted',
+        source: 'applied', message: note, sentAt: now, respondedAt: now, history: [{ stage: 'shortlisted', at: now }]
+      });
+    }
+    await deps.audit.create({ actorUserId: job.recruiterUserId, actor: 'learner consent', action: 'reveal-contact', target: `${learner.pseudonym} applied to "${job.title}" and agreed to share name and email` });
+    return applications(learnerId);
+  }
+
+  async function applications(learnerId: string) {
+    const cs = await deps.candidacies.find({ learnerId, $or: [{ source: 'applied' }, { consent: 'accepted' }] }).sort({ updatedAt: -1 }).lean();
+    const jobs = new Map((await deps.jobs.find({ _id: { $in: cs.map((c) => c.jobId) } }, { title: 1, status: 1 }).lean()).map((j) => [String(j._id), j]));
+    const company = new Map(await Promise.all([...new Set(cs.map((c) => String(c.recruiterUserId)))].map(async (id) => [id, (await deps.companyOf(id)) ?? 'A verified employer'] as const)));
+    return {
+      items: cs.flatMap((c) => {
+        const j = jobs.get(String(c.jobId));
+        if (!j) return [];
+        const at = (c as unknown as { createdAt: Date; updatedAt: Date });
+        return [{
+          id: String(c._id), jobId: String(c.jobId), jobTitle: j.title, company: company.get(String(c.recruiterUserId)) ?? 'A verified employer',
+          stage: c.stage as Stage, source: (c.source ?? 'recruiter') as 'applied' | 'recruiter', consent: c.consent as 'none' | 'pending' | 'accepted' | 'declined',
+          reason: c.stage === 'rejected' ? (c.reason ?? '') : '', jobOpen: j.status === 'open',
+          appliedAt: (c.sentAt ?? at.createdAt).toISOString(), updatedAt: at.updatedAt.toISOString(),
+          history: (c.history ?? []).map((h) => ({ stage: h.stage as Stage, at: new Date(h.at as Date).toISOString() }))
+        }];
+      })
+    };
+  }
+
+  /** Withdrawing keeps the record, marked as rejected by the candidate, so the recruiter's counts stay honest. */
+  async function withdraw(learnerId: string, id: string) {
+    if (!Types.ObjectId.isValid(id)) throw notFound('Application not found');
+    const c = await deps.candidacies.findOne({ _id: id, learnerId });
+    if (!c) throw notFound('Application not found');
+    if (c.stage === 'hired' || c.stage === 'rejected') throw new HttpError(409, 'CLOSED', 'This application is already closed');
+    c.set({ stage: 'rejected', reason: 'Withdrawn by the candidate' });
+    push(c as never, 'rejected');
+    await c.save();
+    return applications(learnerId);
+  }
+
+  return { list, create, get, update, matches, gap, addToPipeline, pipeline, invite, move, invitesFor, respond, board, apply, applications, withdraw, applicationStatus };
 }
 
 export type JobService = ReturnType<typeof createJobService>;

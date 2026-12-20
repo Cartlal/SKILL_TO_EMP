@@ -88,6 +88,8 @@ export const pipelineItemSchema = z.object({
   pseudonym: pseudonymSchema,
   stage: stageSchema,
   consent: consentSchema,
+  /** 'applied' when the candidate applied themselves. */
+  source: z.enum(['applied', 'recruiter']).default('recruiter'),
   fit: z.number().int(),
   message: z.string(),
   note: z.string(),
@@ -124,3 +126,46 @@ export const inviteViewSchema = z.object({
 });
 export const invitesSchema = z.object({ items: z.array(inviteViewSchema), pending: z.number().int() });
 export const respondInviteBodySchema = z.object({ accept: z.boolean() });
+
+// Learner side: the jobs board, applying, and my applications
+export const jobBoardItemSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  company: z.string(),
+  roleTitle: z.string(),
+  description: z.string(),
+  skills: z.array(z.object({ skillId: skillIdSchema, name: localizedSchema.nullable(), minLevel: levelSchema, must: z.boolean(), yourLevel: levelSchema, state: z.enum(['met', 'above', 'gap']) })),
+  workLanguages: z.array(z.string()),
+  openings: z.number().int(),
+  /** The learner's fit for this job from proven skill levels only, 0 to 100. */
+  fit: z.number().int().min(0).max(100),
+  meetsMust: z.number().int(),
+  mustTotal: z.number().int(),
+  /** Null when the learner has not applied; otherwise this job's stage for them. */
+  applied: stageSchema.nullable(),
+  postedAt: isoDateSchema
+});
+export const jobBoardSchema = z.object({ total: z.number().int(), items: z.array(jobBoardItemSchema) });
+
+/** Applying shares the learner's name and email with that recruiter for that job only, so the learner must say so. */
+export const applyBodySchema = z.object({
+  note: z.string().trim().max(600).default(''),
+  shareContact: z.literal(true, { errorMap: () => ({ message: 'Confirm that you agree to share your name and email for this job' }) })
+});
+
+export const applicationViewSchema = z.object({
+  id: z.string(),
+  jobId: z.string(),
+  jobTitle: z.string(),
+  company: z.string(),
+  stage: stageSchema,
+  source: z.enum(['applied', 'recruiter']),
+  consent: consentSchema,
+  /** The recruiter's reason, shown only after a rejection. */
+  reason: z.string(),
+  jobOpen: z.boolean(),
+  appliedAt: isoDateSchema,
+  updatedAt: isoDateSchema,
+  history: z.array(z.object({ stage: stageSchema, at: isoDateSchema }))
+});
+export const applicationsSchema = z.object({ items: z.array(applicationViewSchema) });

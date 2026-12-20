@@ -33,6 +33,7 @@ const SAMPLE_BODIES: Record<string, unknown> = {
   'post /profile/resume-scan': { mimeType: 'image/png', dataBase64: 'JVBERi0xLjQK'.repeat(10) },
   // A username that does not exist keeps the smoke run from spending GitHub's rate limit on a real listing.
   'post /profile/github-import': { username: 'no-such-user-udyog-setu-smoke-0000' },
+  'post /jobs/:id/apply': { note: 'I would like to apply.', shareContact: true },
   'post /recruiter/search': { roleId: 'J02', skills: [{ skillId: 'S02', minLevel: 2 }], need: 'JS developer who speaks Kannada' },
   'post /recruiter/shortlist': { roleId: 'J02', pseudonym: 'Candidate 4821' },
   'patch /admin/reviews/:id': { resolution: 'Level confirmed after review' },
@@ -42,6 +43,7 @@ const SAMPLE_BODIES: Record<string, unknown> = {
 };
 
 const STATEFUL = new Set([
+  'post /jobs/:id/apply', 'post /applications/:id/withdraw',
   'post /profile/resume-scan', 'post /profile/github-import',
   'post /auth/register', 'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit', 'post /admin/challenges/generate'
 ]);

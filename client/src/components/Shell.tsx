@@ -15,6 +15,8 @@ const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
     { to: '/learner/project', key: 'shell.nav.proveProject' },
     { to: '/learner/roadmap', key: 'shell.nav.roadmap' },
     { to: '/learner/credential', key: 'shell.nav.credential' },
+    { to: '/learner/jobs', key: 'shell.nav.jobsBoard' },
+    { to: '/learner/applications', key: 'shell.nav.applications' },
     { to: '/learner/invites', key: 'shell.nav.invites' },
     { to: '/learner/reviews', key: 'shell.nav.myReviews' }
   ],

@@ -85,6 +85,10 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | POST | `/api/recruiter/jobs/:id/pipeline` | recruiter | Jobs | live | Shortlist a candidate for this job |
 | POST | `/api/recruiter/jobs/:id/pipeline/:pseudonym/invite` | recruiter | Jobs | live | Invite a candidate; they choose whether to share their name and email |
 | PATCH | `/api/recruiter/jobs/:id/pipeline/:pseudonym` | recruiter | Jobs | live | Move a candidate to a stage or add a note; later stages need the candidate's consent |
+| GET | `/api/jobs` | learner | Jobs board | live | Open jobs from verified employers, ranked by fit from proven skills |
+| POST | `/api/jobs/:id/apply` | learner | Jobs board | live | Apply; agrees to share name and email with that recruiter for that job only |
+| GET | `/api/applications/me` | learner | Applications | live | My applications and where each one stands |
+| POST | `/api/applications/:id/withdraw` | learner | Applications | live | Withdraw an application |
 | GET | `/api/invites/me` | learner | Invites | live | Invites from recruiters, with what would be shared |
 | POST | `/api/invites/:id/respond` | learner | Invites | live | Accept (share name and email with that recruiter) or decline |
 | GET | `/api/recruiter/roles` | recruiter | W3 | live | Roles with open posts |

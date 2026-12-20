@@ -21,6 +21,13 @@ pub fn run() {
             let key = DeviceKey::load_or_create(&dir.join("device.key"))?;
             app.manage(key);
             app.manage(Mutex::new(ExamState::default()));
+            let cfg = app.config().app.windows[0].clone();
+            tauri::WebviewWindowBuilder::from_config(app.handle(), &cfg)?
+                .on_new_window(|url, _features| {
+                    open_in_browser(url.as_str());
+                    tauri::webview::NewWindowResponse::Deny
+                })
+                .build()?;
             Ok(())
         })
         .on_window_event(exam::on_window_event)
@@ -32,6 +39,18 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running the exam app");
+}
+
+/// Links that ask for a new window (a GitHub project, a credential PDF) open in the default
+/// browser. Only http and https are passed on, and the address is never run through a shell.
+fn open_in_browser(url: &str) {
+    if !(url.starts_with("https://") || url.starts_with("http://")) {
+        return;
+    }
+    #[cfg(windows)]
+    let _ = std::process::Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", url])
+        .spawn();
 }
 
 #[derive(Serialize)]

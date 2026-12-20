@@ -133,6 +133,8 @@ const candidacySchema = new Schema(
     pseudonym: { type: String, required: true },
     stage: { type: String, enum: ['shortlisted', 'invited', 'interviewing', 'offered', 'hired', 'rejected'], default: 'shortlisted' },
     consent: { type: String, enum: ['none', 'pending', 'accepted', 'declined'], default: 'none' },
+    /** 'applied' when the learner applied; 'recruiter' when the recruiter shortlisted or invited first. */
+    source: { type: String, enum: ['applied', 'recruiter'], default: 'recruiter' },
     message: { type: String, default: '' },
     note: { type: String, default: '' },
     reason: { type: String, default: '' },

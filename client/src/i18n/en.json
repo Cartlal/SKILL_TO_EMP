@@ -70,7 +70,9 @@
       "invites": "Invites",
       "recruiters": "Recruiters",
       "credentials": "Credentials",
-      "contentReview": "Content review"
+      "contentReview": "Content review",
+      "jobsBoard": "Jobs",
+      "applications": "Applications"
     }
   },
   "charts": {
@@ -1024,5 +1026,45 @@
     "done": "Done: {{changed}} changed, {{pending}} still waiting.",
     "rejectWhy": "Why is this task rejected?",
     "difficulty": "difficulty {{n}}"
+  },
+  "jobsBoard": {
+    "kicker": "Jobs",
+    "title": "Open jobs",
+    "myApplications": "My applications",
+    "intro": "Jobs from verified employers, best fit first. Fit comes only from skills you have proven. Applying shares your name and email with that employer for that job, and nothing else.",
+    "none": "No open jobs from verified employers yet. Check back soon.",
+    "fit": "{{fit}}% fit",
+    "meets": "Must-haves met: {{met}} of {{total}}",
+    "openings": "{{count}} opening(s)",
+    "applied": "Applied",
+    "yourLevel": "You: level {{have}}. Needed: level {{need}}.",
+    "nice": "nice to have",
+    "details": "Details",
+    "detailsApply": "Details and apply",
+    "languages": "Work languages",
+    "gapHelp": "You can still apply. Skills in amber are below the level asked for.",
+    "prove": "Prove a skill",
+    "note": "A short note to the employer (optional)",
+    "consent": "I agree to share my name and email with {{company}} for this job. They will not see my college.",
+    "apply": "Apply",
+    "applying": "Sending..."
+  },
+  "applications": {
+    "title": "My applications",
+    "browse": "Browse jobs",
+    "none": "You have not applied to any job yet.",
+    "stage": {
+      "shortlisted": "Applied or shortlisted",
+      "invited": "Invited",
+      "interviewing": "Interviewing",
+      "offered": "Offer made",
+      "hired": "Hired",
+      "rejected": "Closed"
+    },
+    "youApplied": "You applied",
+    "theyFound": "Employer found you",
+    "jobClosed": "Job closed",
+    "reason": "Reason given",
+    "withdraw": "Withdraw"
   }
 }

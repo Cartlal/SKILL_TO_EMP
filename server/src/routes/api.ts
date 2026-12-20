@@ -85,6 +85,7 @@ function handlersFor(services: Services): Record<string, RequestHandler> {
     'get /recruiter/jobs/:id/matches': c.jobMatches, 'get /recruiter/jobs/:id/matches/:pseudonym/gap': c.jobGap,
     'get /recruiter/jobs/:id/pipeline': c.jobPipeline, 'post /recruiter/jobs/:id/pipeline': c.jobAdd,
     'post /recruiter/jobs/:id/pipeline/:pseudonym/invite': c.jobInvite, 'patch /recruiter/jobs/:id/pipeline/:pseudonym': c.jobMove,
+    'get /jobs': c.jobBoard, 'post /jobs/:id/apply': c.jobApply, 'get /applications/me': c.applicationsMine, 'post /applications/:id/withdraw': c.applicationWithdraw,
     'get /invites/me': c.invitesMine, 'post /invites/:id/respond': c.inviteRespond,
     'get /learning/topics/:slug/videos': c.videoQuestionsFor, 'post /learning/video-questions/:id/answer': c.videoAnswer,
     'get /admin/video-questions': c.vqTopics, 'get /admin/video-questions/topics/:slug': c.vqTopic, 'post /admin/video-questions': c.vqCreate,
