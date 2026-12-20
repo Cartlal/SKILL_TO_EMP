@@ -35,7 +35,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { margin: 0; min-height: 100%; max-width: 100%; overflow-x: hidden; }
+/* clip, not hidden: hidden turns these into scroll containers and breaks anything sticky inside them. */
+html, body, #root { margin: 0; min-height: 100%; max-width: 100%; overflow-x: clip; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 body.large-text { font-size: 17px; }
 a { color: var(--primary); }
@@ -58,8 +59,8 @@ svg, img { max-width: 100%; height: auto; display: block; }
 .mt-16 { margin-top: 16px; }
 
 /* Layout */
-.shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; width: 100%; }
-.side { background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; width: 100%; padding-left: 240px; }
+.side { background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; width: 240px; height: 100vh; height: 100dvh; z-index: 20; overflow: hidden; }
 .side-brand { padding: 18px 18px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--text); display: flex; align-items: center; gap: 10px; }
 .brand-mark { width: 32px; height: 32px; flex-shrink: 0; display: block; border-radius: 8px; object-fit: cover; }
 .login-logo { width: min(220px, 60%); height: auto; border-radius: 12px; }
@@ -186,7 +187,7 @@ pre.codeblock { background: var(--code-bg); border: 1px solid var(--line); borde
 .tabs { display: none; }
 
 @media (max-width: 860px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell { padding-left: 0; }
   .side { display: none; }
   .mobile-only-inline { display: inline-flex; }
   .topbar { padding: 8px 14px; flex-wrap: wrap; }
@@ -249,3 +250,9 @@ pre.codeblock { background: var(--code-bg); border: 1px solid var(--line); borde
 *::-webkit-scrollbar-corner { background: transparent; }
 .side-nav { scrollbar-gutter: stable; padding-right: 4px; }
 .side-nav::-webkit-scrollbar { width: 6px; }
+
+/* Desktop: the sidebar is pinned to the window, so it never scrolls away with a long page. */
+@media (min-width: 861px) {
+  .shell { display: block; padding-left: 240px; }
+  .side { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; height: 100vh; height: 100dvh; z-index: 20; }
+}
