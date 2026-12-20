@@ -57,6 +57,8 @@ pub fn start_exam(
     };
     let _ = window.set_fullscreen(true);
     let _ = window.set_always_on_top(true);
+    clear_clipboard();
+    set_copy_lock(&window, true);
     spawn_rescans(app, generation);
     Ok(first)
 }
@@ -88,9 +90,56 @@ pub fn end_exam(
             },
         )
     };
+    set_copy_lock(&window, false);
+    clear_clipboard();
     let _ = window.set_always_on_top(false);
     let _ = window.set_fullscreen(false);
     Ok(sign_report(&key, report))
+}
+
+/// Script injected into every page the window loads (see `lib.rs`). It blocks copy, cut, paste,
+/// drag and drop, the context menu and the clipboard shortcuts while the exam flag is set. The flag
+/// lives in sessionStorage so a page reload during the exam keeps the lock.
+pub const COPY_LOCK_SCRIPT: &str = r#"
+(function () {
+  if (window.__examLockInstalled) return;
+  window.__examLockInstalled = true;
+  var on = function () { try { return sessionStorage.getItem('__examLock') === '1'; } catch (e) { return false; } };
+  var stop = function (e) { if (on()) { e.preventDefault(); e.stopImmediatePropagation(); } };
+  ['copy', 'cut', 'paste', 'contextmenu', 'dragstart', 'drop', 'dragover'].forEach(function (t) {
+    document.addEventListener(t, stop, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!on()) return;
+    var k = (e.key || '').toLowerCase();
+    var combo = (e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'a', 'insert'].indexOf(k) !== -1;
+    var shiftIns = e.shiftKey && k === 'insert';
+    var shiftDel = e.shiftKey && k === 'delete';
+    if (combo || shiftIns || shiftDel || k === 'f12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  }, true);
+})();
+"#;
+
+/// Turns the copy lock on or off in the page that is currently loaded.
+fn set_copy_lock(window: &Window, on: bool) {
+    let flag = if on { "1" } else { "0" };
+    if let Some(w) = window.app_handle().get_webview_window(window.label()) {
+        let _ = w.eval(format!("try{{sessionStorage.setItem('__examLock','{flag}');}}catch(e){{}}"));
+    }
+}
+
+/// Empties the Windows clipboard so nothing copied earlier is available during the exam.
+fn clear_clipboard() {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let _ = std::process::Command::new("cmd")
+            .args(["/C", "echo off | clip"])
+            .creation_flags(0x0800_0000)
+            .status();
+    }
 }
 
 fn spawn_rescans(app: AppHandle, generation: u64) {

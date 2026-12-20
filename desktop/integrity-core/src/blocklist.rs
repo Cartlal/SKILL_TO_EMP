@@ -10,6 +10,7 @@ pub enum Category {
     AiAssistant,
     Messaging,
     VirtualMachine,
+    LocalModel,
 }
 
 impl Category {
@@ -20,6 +21,7 @@ impl Category {
             Category::AiAssistant => "ai-assistant",
             Category::Messaging => "messaging",
             Category::VirtualMachine => "virtual-machine",
+            Category::LocalModel => "local-model",
         }
     }
 }
@@ -70,11 +72,28 @@ const RULES: &[(Category, &[&str])] = &[
             "cursor",
             "windsurf",
             "antigravity",
+            "perplexity",
+        ],
+    ),
+    (
+        Category::LocalModel,
+        &[
             "ollama",
+            "ollama app",
+            "ollama_llama_server",
             "lm studio",
             "lmstudio",
             "jan",
-            "perplexity",
+            "gpt4all",
+            "koboldcpp",
+            "llama-server",
+            "llama-cli",
+            "llama-run",
+            "llamafile",
+            "localai",
+            "text-generation-webui",
+            "mlc_llm",
+            "vllm",
         ],
     ),
     (
@@ -124,6 +143,13 @@ mod tests {
             Some(Category::ScreenShare)
         );
         assert_eq!(classify("/usr/bin/telegram"), Some(Category::Messaging));
+    }
+
+    #[test]
+    fn local_model_runtimes_are_their_own_category() {
+        assert_eq!(classify("ollama.exe"), Some(Category::LocalModel));
+        assert_eq!(classify("llama-server.exe"), Some(Category::LocalModel));
+        assert_eq!(classify("claude.exe"), Some(Category::AiAssistant));
     }
 
     #[test]

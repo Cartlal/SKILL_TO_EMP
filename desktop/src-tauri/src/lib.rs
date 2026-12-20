@@ -23,6 +23,7 @@ pub fn run() {
             app.manage(Mutex::new(ExamState::default()));
             let cfg = app.config().app.windows[0].clone();
             tauri::WebviewWindowBuilder::from_config(app.handle(), &cfg)?
+                .initialization_script(exam::COPY_LOCK_SCRIPT)
                 .on_new_window(|url, _features| {
                     open_in_browser(url.as_str());
                     tauri::webview::NewWindowResponse::Deny

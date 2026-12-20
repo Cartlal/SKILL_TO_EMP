@@ -51,15 +51,39 @@ where
     ScanResult { blocked }
 }
 
-/// Reads the running process names from the operating system and scans them.
+/// Ports where local model servers usually listen: Ollama, LM Studio, llama.cpp, KoboldCpp, Jan.
+const MODEL_PORTS: &[(u16, &str)] = &[
+    (11434, "ollama"),
+    (1234, "lm studio"),
+    (8080, "llama.cpp server"),
+    (5001, "koboldcpp"),
+    (1337, "jan"),
+];
+
+fn port_open(port: u16) -> bool {
+    use std::net::{SocketAddr, TcpStream};
+    use std::time::Duration;
+    let addr = SocketAddr::from(([127, 0, 0, 1], port));
+    TcpStream::connect_timeout(&addr, Duration::from_millis(150)).is_ok()
+}
+
+/// Reads the running process names from the operating system and scans them. It also checks the
+/// usual local model ports on this machine only; nothing is sent anywhere and no file is read.
 pub fn scan_system() -> ScanResult {
     let mut sys = System::new();
     sys.refresh_processes(sysinfo::ProcessesToUpdate::All, true);
-    scan_names(
+    let mut result = scan_names(
         sys.processes()
             .values()
             .map(|p| p.name().to_string_lossy().into_owned()),
-    )
+    );
+    for (port, label) in MODEL_PORTS {
+        if port_open(*port) && !result.blocked.iter().any(|b| b.category == "local-model" && b.name == *label) {
+            result.blocked.push(Blocked { category: "local-model", name: format!("{label} (port {port})") });
+        }
+    }
+    result.blocked.sort();
+    result
 }
 
 #[cfg(test)]

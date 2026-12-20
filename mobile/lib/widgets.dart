@@ -2,30 +2,86 @@ import 'package:flutter/material.dart';
 
 import 'api.dart';
 
-const brandBlue = Color(0xFF1D3A8A);
-const brandSoft = Color(0xFFE6ECFA);
-const brandAmber = Color(0xFFF2A20C);
-const paper = Color(0xFFF7F6F2);
-const lineColor = Color(0xFFDDE1EA);
+import 'package:google_fonts/google_fonts.dart';
+
+// Same palette as the website: white canvas, soft grey cards, black actions, orange highlights.
+// The names are kept from the earlier blue theme so the screens did not need to change.
+const brandBlue = Color(0xFF111111); // ink: primary actions, rail, filled badges
+const brandSoft = Color(0xFFEFEFEF);
+const brandAmber = Color(0xFFFF9A1F); // orange highlight
+const paper = Color(0xFFFFFFFF);
+const cardGrey = Color(0xFFF6F6F6);
+const lineColor = Color(0xFFEBEBEB);
 
 ThemeData appTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: brandBlue, primary: brandBlue, secondary: brandAmber, surface: Colors.white);
-  return ThemeData(
-    colorScheme: scheme,
+  final scheme = ColorScheme.fromSeed(seedColor: brandBlue, brightness: Brightness.light).copyWith(
+    primary: brandBlue,
+    onPrimary: Colors.white,
+    secondary: brandAmber,
+    onSecondary: brandBlue,
+    surface: paper,
+    primaryContainer: brandSoft,
+    onPrimaryContainer: brandBlue,
+  );
+  final base = ThemeData(colorScheme: scheme, useMaterial3: true, brightness: Brightness.light);
+  const radius = 14.0;
+  return base.copyWith(
     scaffoldBackgroundColor: paper,
-    useMaterial3: true,
-    appBarTheme: const AppBarTheme(backgroundColor: paper, foregroundColor: Color(0xFF14181F), elevation: 0, scrolledUnderElevation: 0, centerTitle: false),
+    textTheme: GoogleFonts.poppinsTextTheme(base.textTheme).apply(bodyColor: brandBlue, displayColor: brandBlue),
+    appBarTheme: AppBarTheme(
+      backgroundColor: paper,
+      foregroundColor: brandBlue,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w700, color: brandBlue),
+    ),
     cardTheme: CardThemeData(
-      color: Colors.white,
+      color: cardGrey,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: const BorderSide(color: lineColor),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Colors.white,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: const BorderSide(color: Color(0xFFD4D4D4))),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: const BorderSide(color: Color(0xFFD4D4D4))),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: const BorderSide(color: brandBlue, width: 1.5)),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, 48),
+        backgroundColor: brandBlue,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+        textStyle: GoogleFonts.poppins(fontWeight: FontWeight.w600),
       ),
     ),
-    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder(), filled: true, fillColor: Colors.white),
-    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(0, 48))),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(0, 48),
+        foregroundColor: brandBlue,
+        backgroundColor: Colors.white,
+        side: const BorderSide(color: Color(0xFFD4D4D4)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+        textStyle: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: brandBlue)),
+    chipTheme: base.chipTheme.copyWith(backgroundColor: Colors.white, side: const BorderSide(color: lineColor), shape: const StadiumBorder()),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: brandAmber, circularTrackColor: Colors.white),
+    dividerTheme: const DividerThemeData(color: lineColor),
+    snackBarTheme: SnackBarThemeData(backgroundColor: brandBlue, contentTextStyle: GoogleFonts.poppins(color: Colors.white), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius))),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: Colors.transparent,
+      indicatorColor: Colors.white,
+      indicatorShape: const CircleBorder(),
+      height: 68,
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(color: states.contains(WidgetState.selected) ? brandBlue : Colors.white)),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) => GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: states.contains(WidgetState.selected) ? Colors.white : Colors.white70)),
+    ),
   );
 }
 

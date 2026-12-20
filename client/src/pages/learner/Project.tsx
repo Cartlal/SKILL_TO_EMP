@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Project as ProjectData } from 'shared';
+import { DesktopExamBanner, DesktopExamChecklist } from '../../components/ExamModeUI';
+import { ignoreExamContextMenu } from '../../lib/useAttemptSignals';
+import { useDesktopExam } from '../../lib/useDesktopExam';
 import { ErrorBox, LevelBadge, PageHead, Panel, pickLang } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import {
@@ -145,6 +148,28 @@ export default function Project() {
   }, []);
 
   const voice = useVoiceInput(lang, handleVivaTranscript);
+  const desktopExam = useDesktopExam();
+
+  // The secure session covers the whole project proof: from reading the repo to the end of the live change.
+  useEffect(() => {
+    if (p?.steps.live === 'done' && desktopExam.examActive) void desktopExam.finishAttempt();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p?.steps.live, desktopExam.examActive]);
+
+  const readRepo = () =>
+    void desktopExam.prepareStart(async (secure) => {
+      setBusy(true);
+      setError(null);
+      try {
+        const r = await submitProjectRepo(url);
+        setP(r);
+        await desktopExam.enterAttempt(r.id, secure);
+      } catch (err) {
+        setError(err as Error);
+      } finally {
+        setBusy(false);
+      }
+    });
 
   const act = async (fn: () => Promise<ProjectData | void>) => {
     setBusy(true);
@@ -166,7 +191,27 @@ export default function Project() {
   const isThisQuestionListening = voice.listening && voice.activeKey === qKey;
 
   return (
-    <div className="page">
+    <div className="page" onContextMenu={ignoreExamContextMenu}>
+      <DesktopExamBanner
+        examActive={desktopExam.examActive}
+        blockedWarning={desktopExam.blockedWarning}
+        focusLost={desktopExam.focusLost}
+        closePromptOpen={desktopExam.closePromptOpen}
+        onStay={() => desktopExam.setClosePromptOpen(false)}
+        onLeave={() => void desktopExam.leaveExam(() => undefined)}
+      />
+      {desktopExam.checklistOpen && (
+        <div style={{ marginBottom: 16 }}>
+          <DesktopExamChecklist
+            blocked={desktopExam.blocked}
+            scanFailed={desktopExam.scanFailed}
+            checking={desktopExam.checking || busy}
+            onRecheck={() => void desktopExam.recheckAndStart()}
+            onContinueStandard={() => void desktopExam.continueAtStandard()}
+            onCancel={desktopExam.cancelChecklist}
+          />
+        </div>
+      )}
       <PageHead kicker={tr('project.kicker')} title={tr('project.title')}>
         <span className="badge">{tr('project.readOnly')}</span>
         {p && (
@@ -197,7 +242,7 @@ export default function Project() {
                 type="button"
                 className="btn primary"
                 disabled={busy}
-                onClick={() => void act(() => submitProjectRepo(url))}
+                onClick={readRepo}
               >
                 {tr('project.readRepo')}
               </button>
