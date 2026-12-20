@@ -270,7 +270,10 @@
     "packExpires": "समाप्ति तिथि {{date}}",
     "queuePanelTitle": "ऑफ़लाइन सबमिशन कतार",
     "queueEmpty": "कोई ऑफ़लाइन उत्तर प्रतीक्षारत नहीं है।",
-    "openResult": "परिणाम खोलें"
+    "openResult": "परिणाम खोलें",
+    "lastCorrect": "पिछला उत्तर: सही",
+    "lastNotCorrect": "पिछला उत्तर: सही नहीं",
+    "lastTests": "छिपे टेस्ट पास: {{passed}} / {{total}}"
   },
   "result": {
     "kicker": "परिणाम · {{topic}}",

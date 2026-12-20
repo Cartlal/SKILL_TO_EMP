@@ -236,7 +236,10 @@
     "packExpires": "Expires {{date}}",
     "queuePanelTitle": "Offline submission queue",
     "queueEmpty": "No offline answers waiting.",
-    "openResult": "Open result"
+    "openResult": "Open result",
+    "lastCorrect": "Previous answer: correct",
+    "lastNotCorrect": "Previous answer: not correct",
+    "lastTests": "Hidden tests passed: {{passed}} of {{total}}"
   },
   "result": {
     "kicker": "Result · {{topic}}",

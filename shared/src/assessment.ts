@@ -51,6 +51,10 @@ export const submitResultSchema = z.object({
   attemptId: objectIdSchema,
   resultReady: z.boolean(),
   hasNext: z.boolean(),
+  /** Whether this answer passed, so the learner sees the outcome of each item straight away. */
+  correct: z.boolean().optional(),
+  testsPassed: z.number().int().nullable().optional(),
+  testsTotal: z.number().int().nullable().optional(),
   /** Set when a short follow-up question about the learner's own code is waiting (see spot checks). */
   spotCheckId: z.string().optional()
 });

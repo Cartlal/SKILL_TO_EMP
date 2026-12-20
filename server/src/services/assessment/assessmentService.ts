@@ -217,7 +217,7 @@ export function createAssessmentService(deps: AssessmentDeps) {
       learnerId: a.learnerId, attemptId: entry._id, skillId: a.skillId, challengeId: challenge._id, type: challenge.type,
       correct: g.correct, code: input.code, level: scored.level, previousLevel, flagged: integrity.flags.length > 0
     });
-    return { attemptId, resultReady: true, hasNext: a.status !== 'done', ...(spotCheckId && { spotCheckId }) };
+    return { attemptId, resultReady: true, hasNext: a.status !== 'done', correct: g.correct, testsPassed: g.testsPassed ?? null, testsTotal: g.testsTotal ?? null, ...(spotCheckId && { spotCheckId }) };
   }
 
   /**

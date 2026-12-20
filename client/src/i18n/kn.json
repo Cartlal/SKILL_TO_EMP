@@ -270,7 +270,10 @@
     "packExpires": "ಮುಕ್ತಾಯ ದಿನ {{date}}",
     "queuePanelTitle": "ಆಫ್‌ಲೈನ್ ಸಲ್ಲಿಕೆ ಸರದಿ",
     "queueEmpty": "ಯಾವುದೇ ಆಫ್‌ಲೈನ್ ಉತ್ತರಗಳು ಬಾಕಿಯಿಲ್ಲ.",
-    "openResult": "ಫಲಿತಾಂಶ ತೆರೆಯಿರಿ"
+    "openResult": "ಫಲಿತಾಂಶ ತೆರೆಯಿರಿ",
+    "lastCorrect": "ಹಿಂದಿನ ಉತ್ತರ: ಸರಿ",
+    "lastNotCorrect": "ಹಿಂದಿನ ಉತ್ತರ: ಸರಿಯಲ್ಲ",
+    "lastTests": "ಗುಪ್ತ ಪರೀಕ್ಷೆಗಳು ಪಾಸ್: {{passed}} / {{total}}"
   },
   "result": {
     "kicker": "ಫಲಿತಾಂಶ · {{topic}}",

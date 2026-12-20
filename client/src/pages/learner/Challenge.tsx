@@ -59,6 +59,7 @@ export default function Challenge() {
   const [spotCheckId, setSpotCheckId] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [queuedNotice, setQueuedNotice] = useState(false);
+  const [outcome, setOutcome] = useState<{ correct: boolean; passed: number | null; total: number | null } | null>(null);
   const [savingPack, setSavingPack] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Error | null>(null);
@@ -177,6 +178,7 @@ export default function Challenge() {
     setDone(false);
     setSpotCheckId(null);
     setQueuedNotice(false);
+    setOutcome(null);
     const d = await startAssessment(skillId);
     await showLive(d.item, useSecure);
   });
@@ -291,6 +293,7 @@ export default function Challenge() {
       });
       clearStoredSignals(currentKey);
       setLastAttempt(item.attemptId);
+      setOutcome(typeof res.correct === 'boolean' ? { correct: res.correct, passed: res.testsPassed ?? null, total: res.testsTotal ?? null } : null);
       if (res.spotCheckId) setSpotCheckId(res.spotCheckId);
       if (!res.hasNext) {
         setDone(true);
@@ -349,6 +352,12 @@ export default function Challenge() {
             {lastAttempt && <Link className="btn primary" to={`/learner/result/${lastAttempt}`}>{tr('challenge.seeWhy')}</Link>}
           </div>
         ) : null}
+        {outcome && (
+          <div className="notice row" style={{ marginBottom: 16 }} role="status">
+            <span className={`badge ${outcome.correct ? 'ok' : 'warn'}`}>{outcome.correct ? tr('challenge.lastCorrect') : tr('challenge.lastNotCorrect')}</span>
+            {outcome.total !== null && outcome.total > 0 && <span className="small">{tr('challenge.lastTests', { passed: outcome.passed ?? 0, total: outcome.total })}</span>}
+          </div>
+        )}
         {queuedNotice && (
           <div className="notice row" style={{ marginBottom: 16 }} role="status">
             <span className="badge fill">{tr('common.offline.waitingToSync')}</span>
@@ -562,7 +571,7 @@ export default function Challenge() {
               type="button"
               className="btn primary block"
               onClick={() => void (isOfflineRun ? submitOffline() : submitLive())}
-              disabled={busy}
+              disabled={busy || (!isOfflineRun && item?.type === 'code' ? code.trim().length === 0 : !isOfflineRun && item ? answer.trim().length === 0 : false)}
             >
               {busy
                 ? tr('challenge.grading')

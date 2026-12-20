@@ -29,6 +29,9 @@ export interface SubmitAttemptResponse {
   attemptId: string;
   resultReady: boolean;
   hasNext: boolean;
+  correct?: boolean;
+  testsPassed?: number | null;
+  testsTotal?: number | null;
   spotCheckId?: string;
 }
 
