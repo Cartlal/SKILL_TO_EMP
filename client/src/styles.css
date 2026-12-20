@@ -471,3 +471,10 @@ a { color: inherit; }
 /* Camera anomaly: the whole exam screen is blurred and not clickable until the view is normal again. The camera chip (z-index 900) stays on top. */
 .exam-blur { position: fixed; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; background: rgba(17, 17, 17, 0.35); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
 .exam-blur-card { display: flex; flex-direction: column; gap: 6px; max-width: 360px; padding: 16px 20px; border-radius: var(--radius-card, 16px); background: #111111; color: #ffffff; text-align: center; }
+
+/* Checkpoint list under a lesson video, the same list the phone app shows. */
+.checkpoints { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checkpoint { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #ffffff; border: 1px solid var(--line, #e5e5e5); border-radius: var(--radius-control, 14px); text-align: left; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.checkpoint:hover { border-color: var(--line-strong, #111111); }
+.checkpoint-time { min-width: 48px; font-variant-numeric: tabular-nums; }
+.checkpoint-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

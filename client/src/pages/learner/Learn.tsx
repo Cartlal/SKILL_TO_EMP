@@ -10,7 +10,7 @@ interface Video { videoId: string; title: string; channel: string; duration: str
 interface TopicVideos { slug: string; title: string; videos: Video[] }
 
 /** The slice of the YouTube IFrame API this page uses. */
-interface YtPlayer { getCurrentTime(): number; pauseVideo(): void; playVideo(): void; destroy(): void }
+interface YtPlayer { getCurrentTime(): number; pauseVideo(): void; playVideo(): void; seekTo(seconds: number, allowSeekAhead: boolean): void; destroy(): void }
 interface YtApi { Player: new (el: HTMLElement, opts: { videoId: string; host: string; playerVars: Record<string, number | string>; events?: { onReady?: () => void } }) => YtPlayer }
 declare global { interface Window { YT?: YtApi; onYouTubeIframeAPIReady?: () => void } }
 
@@ -260,6 +260,12 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
     }
   }, [tr]);
 
+  // A checkpoint row: an answered one reopens its question and explanation; an open one jumps to just before it.
+  const goTo = (q: Question) => {
+    if (q.answered) { player.current?.pauseVideo(); setActive(q); return; }
+    player.current?.seekTo(Math.max(0, q.atSeconds - 3), true);
+    player.current?.playVideo();
+  };
   const resume = () => { setActive(null); player.current?.playVideo(); };
   const left = useMemo(() => questions.filter((x) => !x.answered), [questions]);
   const right = questions.filter((x) => x.answered?.correct).length;
@@ -298,9 +304,27 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
           )}
         </div>
         {video.questionsOn && questions.length > 0 && (
-          <div className="row small">
-            <span className="badge ghost">{tr('learn.progress', { done, total: questions.length, right })}</span>
-            {done === 0 && <span className="muted">{tr('learn.playToSee')}</span>}
+          <div className="stack">
+            <div className="small">{tr('learn.pauses', { count: questions.length })}</div>
+            <div className="row small">
+              <span className="badge ghost">{tr('learn.progress', { done, total: questions.length, right })}</span>
+              {done === 0 && <span className="muted">{tr('learn.playToSee')}</span>}
+            </div>
+            <div className="mono muted">{tr('learn.checkpoints')}</div>
+            <ol className="checkpoints">
+              {questions.map((q) => {
+                const a = q.answered;
+                return (
+                  <li key={q.id}>
+                    <button type="button" className="checkpoint" onClick={() => goTo(q)} aria-label={a ? tr('learn.review') : tr('learn.jumpTo', { time: clock(q.atSeconds) })}>
+                      <span className="mono checkpoint-time">{clock(q.atSeconds)}</span>
+                      <span className="checkpoint-text">{a ? q.text : tr('learn.questionAt', { time: clock(q.atSeconds) })}</span>
+                      <span className={`badge ${a ? (a.correct ? 'ok' : 'warn') : 'ghost'}`}>{a ? (a.correct ? tr('learn.correct') : tr('learn.notQuite')) : tr('learn.waiting')}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         )}
         {!video.questionsOn && <div className="small muted">{tr('learn.questionsOff')}</div>}

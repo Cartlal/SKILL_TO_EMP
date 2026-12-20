@@ -855,7 +855,13 @@
     "showAll": "Show all {{count}}",
     "showFewer": "Show fewer",
     "noQuestionsHere": "This video has no questions. Pick one of the lessons below that does.",
-    "playToSee": "Press play. The video pauses for each question."
+    "playToSee": "Press play. The video pauses for each question.",
+    "pauses": "The video pauses {{count}} times to ask a question.",
+    "checkpoints": "Checkpoints",
+    "questionAt": "Question at {{time}}",
+    "jumpTo": "Jump to {{time}}",
+    "review": "Review this question",
+    "waiting": "Waiting"
   },
   "vq": {
     "kicker": "Admin // Lessons",
