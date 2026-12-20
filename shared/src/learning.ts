@@ -97,3 +97,35 @@ export const learningProgressSchema = z.object({
   percent: z.number().int(),
   recent: z.array(z.object({ slug: z.string(), title: z.string(), completedAt: isoDateSchema, score: z.number().int() }))
 });
+
+/** GET /learning/recommended: library videos ranked by the skills the learner's role needs and they have not proven. */
+export const recommendedQuerySchema = z.object({ limit: z.coerce.number().int().min(1).max(60).default(20) });
+const gapSkillSchema = z.object({
+  skillId: z.string(),
+  name: z.object({ en: z.string(), kn: z.string().optional(), hi: z.string().optional() }),
+  level: z.number().int(),
+  requiredLevel: z.number().int()
+});
+export const recommendedVideoSchema = z.object({
+  videoId: z.string(),
+  title: z.string(),
+  channel: z.string(),
+  duration: z.string(),
+  thumbnail: z.string(),
+  topicSlug: z.string(),
+  topicTitle: z.string(),
+  category: z.string(),
+  /** Higher first: the size of the gaps it closes, how directly the topic teaches them, and whether it is new to the learner. */
+  score: z.number(),
+  questions: z.number().int(),
+  answered: z.number().int(),
+  /** Every pop-up question answered: the video has been watched through. */
+  watched: z.boolean(),
+  topicCompleted: z.boolean(),
+  /** The missing skills this video helps with, biggest help first. */
+  forSkills: z.array(gapSkillSchema)
+});
+export const recommendedSchema = z.object({
+  gaps: z.array(gapSkillSchema.extend({ topics: z.number().int() })),
+  items: z.array(recommendedVideoSchema)
+});

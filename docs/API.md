@@ -63,6 +63,7 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | DELETE | `/api/admin/video-questions/:id` | admin | Admin | live | Delete a question and its answers |
 | POST | `/api/admin/video-questions/generate` | admin | Admin | live | Ask the model for 3 spaced questions for a video, or a fresh one for a slot |
 | POST | `/api/admin/video-questions/switch` | admin | Admin | live | Turn pop-up questions on or off for everything or for one video |
+| GET | `/api/learning/recommended` | learner | Learn | live | Library videos ranked by the skills the learner's role needs and they have not proven yet |
 | GET | `/api/learning/progress/me` | learner | Learn, M6 | live | Topics completed and studying, with the latest completions |
 | POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
 | GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |

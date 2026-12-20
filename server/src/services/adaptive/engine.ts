@@ -22,23 +22,40 @@ export function warmStart(history: { b: number; correct: boolean }[]): number {
   return history.reduce((theta, h) => updateTheta(theta, h.b, h.correct), 0);
 }
 
-/** The unseen item whose difficulty is closest to the current ability; ties go to code items. */
+/** Items whose difficulty is within this many logits of the best match count as equally good. */
+export const PICK_BAND = 0.5;
+
+export interface PickOptions {
+  /** Items from the learner's recent attempts at this skill. Avoided while fresh ones remain. */
+  recent?: Set<string>;
+  /** Random source, 0 <= r < 1. Tests pass a fixed one. */
+  rng?: () => number;
+}
+
+/**
+ * An unseen item close to the current ability. Always taking the single closest item made every
+ * challenge open with the same question, so the pick is random among the items within PICK_BAND
+ * of the best match. Items from recent attempts are skipped unless nothing else is left.
+ * Code items get a small bonus, as before.
+ */
 export function pickNext<T extends { _id: string; irtB: number; type: string }>(
   items: T[],
   seen: Set<string>,
-  theta: number
+  theta: number,
+  opts: PickOptions = {}
 ): T | null {
-  let best: T | null = null;
-  let bestScore = Infinity;
-  for (const item of items) {
-    if (seen.has(item._id)) continue;
-    const score = Math.abs(item.irtB - theta) - (item.type === 'code' ? 0.05 : 0);
-    if (score < bestScore) {
-      best = item;
-      bestScore = score;
-    }
-  }
-  return best;
+  const unseen = items.filter((i) => !seen.has(i._id));
+  if (unseen.length === 0) return null;
+  const fresh = opts.recent ? unseen.filter((i) => !opts.recent!.has(i._id)) : unseen;
+  const pool = fresh.length > 0 ? fresh : unseen;
+
+  const scored = pool
+    .map((item) => ({ item, score: Math.abs(item.irtB - theta) - (item.type === 'code' ? 0.05 : 0) }))
+    .sort((a, b) => a.score - b.score);
+  const best = scored[0]!.score;
+  const near = scored.filter((s) => s.score <= best + PICK_BAND);
+  const r = (opts.rng ?? Math.random)();
+  return near[Math.min(near.length - 1, Math.floor(r * near.length))]!.item;
 }
 
 /** Stop after MAX_ITEMS, or once theta moved less than SETTLE_DELTA on two items in a row. */

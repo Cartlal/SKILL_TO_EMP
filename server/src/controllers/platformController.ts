@@ -43,6 +43,8 @@ export function createPlatformController(s: Services) {
     learnStart: asyncHandler(async (req, res) => ok(res, await s.learning.startCheck(await learner(req), p(req, 'slug')), 201)),
     learnCheck: asyncHandler(async (req, res) => ok(res, await s.learning.get(await learner(req), p(req, 'id')))),
     learnAnswer: asyncHandler(async (req, res) => ok(res, await s.learning.answer(await learner(req), p(req, 'id'), req.body as { stage: 1 | 2; text: string }))),
+    learnRecommended: asyncHandler(async (req, res) => ok(res, await s.recommend.recommended(await learner(req), Number((req.query as { limit?: number }).limit) || 20))),
+
     // Recruiter verification, credential manager, question review
     verifyMine: asyncHandler(async (req, res) => ok(res, await s.verification.mine((await actorOf(req, s)).userId))),
     verifyApply: asyncHandler(async (req, res) => ok(res, await s.verification.apply((await actorOf(req, s)).userId, req.body), 201)),

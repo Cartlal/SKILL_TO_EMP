@@ -36,6 +36,20 @@ export function spacedTimes(total: number, count = QUESTIONS_PER_VIDEO): number[
   return Array.from({ length: count }, (_, i) => Math.max(10, Math.round((length * (i + 1)) / (count + 1))));
 }
 
+/**
+ * Random pop-up times for questions written from the title only, when there are no captions to say
+ * where an idea is explained. They fall in the middle 80% of the video, sorted, and at least a fair
+ * share apart, so the pauses are spread out and differ from video to video.
+ */
+export function randomTimes(total: number, count = QUESTIONS_PER_VIDEO, rng: () => number = Math.random): number[] {
+  const length = total > 0 ? total : 300;
+  const from = Math.max(10, Math.round(length * 0.1));
+  const to = Math.max(from + count, Math.round(length * 0.9));
+  // One random point inside each of `count` equal slots, kept away from the slot edges.
+  const slot = (to - from) / count;
+  return Array.from({ length: count }, (_, i) => Math.round(from + slot * i + slot * (0.15 + 0.7 * rng())));
+}
+
 /** The model's reply, or null when it does not meet the rules. Never trust the count or the index. */
 export function parseGenerated(raw: string, count: number): (Omit<QuestionInput, 'atSeconds'> & { atSeconds?: number })[] | null {
   let data: unknown;
@@ -261,7 +275,7 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
    * Fills one video with 5 questions at spaced times, or replaces one question at its time.
    * Existing questions are kept when filling: generation only adds to an empty video.
    */
-  async function generate(input: { topicSlug: string; videoId: string; replaceQuestionId?: string }) {
+  async function generate(input: { topicSlug: string; videoId: string; replaceQuestionId?: string; titleOnly?: boolean; approve?: boolean }) {
     if (!deps.llm) throw new HttpError(503, 'MODEL_OFF', 'Question writing is off: no model key is set on the server');
     const { topic, video } = await videoOf(input.topicSlug, input.videoId);
     const total = durationSeconds(video.duration);
@@ -272,7 +286,7 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
       const have = await deps.questions.countDocuments({ videoId: video.videoId, topicSlug: topic.slug });
       if (have > 0) throw new HttpError(409, 'ALREADY_HAS_QUESTIONS', 'This video already has questions. Replace one, or delete them first.');
     }
-    const transcript = old ? null : await deps.transcripts?.(video.videoId, total) ?? null;
+    const transcript = old || input.titleOnly ? null : await deps.transcripts?.(video.videoId, total) ?? null;
     const user = [
       `Number of questions: ${count}`,
       `Topic: ${topic.title}`, `Category: ${topic.category}`,
@@ -290,8 +304,8 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
       return [adminView(doc!)];
     }
     const ordered = transcript ? [...parsed].sort((a, b) => (a.atSeconds ?? 0) - (b.atSeconds ?? 0)) : parsed;
-    const times = transcript ? chooseTimes(ordered.map((q) => q.atSeconds), Math.max(total, transcript.lastSecond), count) : spacedTimes(total, count);
-    const docs = await deps.questions.insertMany(ordered.map(({ atSeconds: _a, ...q }, i) => ({ ...q, topicSlug: topic.slug, videoId: video.videoId, atSeconds: times[i]!, active: true, source: 'ai', review: 'pending', basis: transcript ? 'transcript' : 'title' })));
+    const times = transcript ? chooseTimes(ordered.map((q) => q.atSeconds), Math.max(total, transcript.lastSecond), count) : randomTimes(total, count);
+    const docs = await deps.questions.insertMany(ordered.map(({ atSeconds: _a, ...q }, i) => ({ ...q, topicSlug: topic.slug, videoId: video.videoId, atSeconds: times[i]!, active: true, source: 'ai', review: input.approve ? 'approved' : 'pending', basis: transcript ? 'transcript' : 'title' })));
     return docs.map((d) => adminView(d.toObject()));
   }
 
