@@ -146,6 +146,6 @@ export function createPlatformController(s: Services) {
     projectRescan: asyncHandler(async (req, res) => ok(res, await s.projects.rescan(await learner(req), p(req, 'id')))),
     projectAnswer: asyncHandler(async (req, res) => ok(res, await s.projects.answer(await learner(req), p(req, 'id'), req.body as { questionN: number }))),
     liveStart: asyncHandler(async (req, res) => ok(res, await s.projects.startLive(await learner(req), p(req, 'id')))),
-    liveSubmit: asyncHandler(async (req, res) => ok(res, await s.projects.submitLive(await learner(req), p(req, 'id'), String(req.body.code))))
+    liveSubmit: asyncHandler(async (req, res) => ok(res, await s.projects.submitLive(await learner(req), p(req, 'id'), String(req.body.code), req.body.signals)))
   };
 }

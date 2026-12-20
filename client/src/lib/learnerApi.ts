@@ -61,8 +61,8 @@ export const getProject = (projectId: string) => get<Project>(`/projects/${encod
 export const startLiveChange = (projectId: string) =>
   post<{ task: string; starterCode: string; deadline: string }>(`/projects/${encodeURIComponent(projectId)}/live-change/start`);
 
-export const submitLiveChange = (projectId: string, code: string) =>
-  post<{ passed: number; total: number; inTime: boolean }>(`/projects/${encodeURIComponent(projectId)}/live-change/submit`, { code });
+export const submitLiveChange = (projectId: string, code: string, signals?: IntegritySignals) =>
+  post<{ passed: number; total: number; inTime: boolean }>(`/projects/${encodeURIComponent(projectId)}/live-change/submit`, { code, ...(signals && { signals }) });
 
 export const skipProjectQuestion = (projectId: string, questionN: number) =>
   post<Project>(`/projects/${encodeURIComponent(projectId)}/answers`, { questionN, skip: true });

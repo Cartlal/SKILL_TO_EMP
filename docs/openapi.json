@@ -2748,6 +2748,29 @@
                       "pauseCount": {
                         "type": "integer",
                         "minimum": 0
+                      },
+                      "fullscreenExits": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "cameraOn": {
+                        "type": "boolean"
+                      },
+                      "faceMissingCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "faceMissingMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "multiFaceCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "lookAwayCount": {
+                        "type": "integer",
+                        "minimum": 0
                       }
                     },
                     "additionalProperties": false
@@ -5809,6 +5832,71 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 20000
+                  },
+                  "signals": {
+                    "type": "object",
+                    "properties": {
+                      "pasteCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "largestPaste": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "timeMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "tabSwitches": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "blurMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "keystrokes": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "corrections": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "longestPauseMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "pauseCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "fullscreenExits": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "cameraOn": {
+                        "type": "boolean"
+                      },
+                      "faceMissingCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "faceMissingMs": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "multiFaceCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "lookAwayCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "required": [
