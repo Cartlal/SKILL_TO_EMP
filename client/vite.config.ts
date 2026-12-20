@@ -34,6 +34,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,ico,png}'],
+        // The face-check runtime is large and only needed inside an exam, so it is fetched on demand, not pre-cached.
+        globIgnores: ['mediapipe/**'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//]
       }

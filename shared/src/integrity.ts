@@ -15,7 +15,18 @@ export const integritySignalsSchema = z
     keystrokes: z.number().int().min(0),
     corrections: z.number().int().min(0),
     longestPauseMs: z.number().int().min(0),
-    pauseCount: z.number().int().min(0)
+    pauseCount: z.number().int().min(0),
+    /** Times the learner left full-screen mode while the challenge was open. */
+    fullscreenExits: z.number().int().min(0),
+    /** True when the camera ran for the attempt. Only counts are kept; no image ever leaves the device. */
+    cameraOn: z.boolean(),
+    /** Stretches where no face was seen, and their total length. */
+    faceMissingCount: z.number().int().min(0),
+    faceMissingMs: z.number().int().min(0),
+    /** Stretches where more than one face was seen. */
+    multiFaceCount: z.number().int().min(0),
+    /** Stretches where the head was turned well away from the screen. */
+    lookAwayCount: z.number().int().min(0)
   })
   .partial();
 export type IntegritySignals = z.infer<typeof integritySignalsSchema>;

@@ -14,3 +14,6 @@ server/keys/*
 # Rust build output
 desktop/target/
 server/*.traineddata
+
+# MediaPipe runtime is copied from node_modules by client/scripts/copy-mediapipe.mjs
+client/public/mediapipe/vision_wasm*

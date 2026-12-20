@@ -17,6 +17,17 @@ function deviceKey() {
   return { raw, sign: (r: DeviceReport) => sign(null, Buffer.from(canonical(r)), privateKey).toString('base64url') };
 }
 
+test('focus and camera signals each raise their own plain-language flag', () => {
+  const base = { type: 'mcq', secondsTaken: 30 };
+  assert.deepEqual(computeFlags({ ...base, signals: { fullscreenExits: 1, cameraOn: true, faceMissingCount: 1, multiFaceCount: 0, lookAwayCount: 3 } }), []);
+  assert.equal(computeFlags({ ...base, signals: { fullscreenExits: LIMITS.fullscreenExits } }).length, 1);
+  assert.equal(computeFlags({ ...base, signals: { cameraOn: false } }).length, 1);
+  assert.equal(computeFlags({ ...base, signals: { faceMissingCount: LIMITS.faceMissingCount } }).length, 1);
+  assert.equal(computeFlags({ ...base, signals: { faceMissingMs: LIMITS.faceMissingMs } }).length, 1);
+  assert.equal(computeFlags({ ...base, signals: { multiFaceCount: LIMITS.multiFaceCount } }).length, 1);
+  assert.equal(computeFlags({ ...base, signals: { lookAwayCount: LIMITS.lookAwayCount } }).length, 1);
+});
+
 test('a stored raw public key loads, and a wrong-length one does not', () => {
   assert.ok(publicKeyFromRaw(deviceKey().raw));
   assert.equal(publicKeyFromRaw('AAAA'), null);

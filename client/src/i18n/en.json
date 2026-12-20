@@ -587,7 +587,7 @@
     "resolvedReject": "Declined"
   },
   "integrity": {
-    "signalsDisclosure": "During a challenge, only time spent, typing pace, tab switches, focus loss and paste size are recorded as context. Nothing else is collected.",
+    "signalsDisclosure": "During a challenge, time spent, typing pace, tab switches, focus loss, paste size, full-screen exits and camera checks (times your face was missing, more than one face, or looking away) are recorded as counts for context. No video or photo is ever stored.",
     "checklistTitle": "Desktop environment check",
     "checklistIntro": "Blocked programs were found. Close them to earn the Desktop secure mark, or continue at the standard tier.",
     "scanFailed": "Environment scan could not run on this device. You can continue at the standard tier.",
@@ -1088,5 +1088,28 @@
     "jobClosed": "Job closed",
     "reason": "Reason given",
     "withdraw": "Withdraw"
+  },
+  "exam": {
+    "gateKicker": "Exam mode",
+    "gateTitle": "Focus mode is required",
+    "gateIntro": "To keep results fair, this challenge runs full screen with your camera on. The question appears as soon as both are ready.",
+    "rowFullscreen": "Full-screen window",
+    "rowCamera": "Camera on, face visible",
+    "rowCameraOptional": "Camera (optional offline)",
+    "ready": "Ready",
+    "needed": "Needed",
+    "enterFocus": "Enter focus mode",
+    "tryAgain": "Try again",
+    "continueNoCamera": "Continue without camera",
+    "privacy": "Face detection runs on this device. No video or photo is recorded or uploaded. Only counts, such as times you left full screen or your face was not visible, are saved as context for recruiters. You can request a human review of any flag.",
+    "cameraStarting": "Waiting for camera permission...",
+    "cameraLoading": "Loading the on-device face check...",
+    "cameraDenied": "Camera access was blocked. Allow the camera for this site in the address bar, then try again.",
+    "cameraMissing": "No camera was found on this device. Connect one, then try again.",
+    "cameraError": "The camera could not start or was switched off. Check that no other app is using it, then try again.",
+    "cameraOn": "Camera on",
+    "faceMissing": "Face not visible",
+    "faceMultiple": "More than one person",
+    "faceAway": "Face the screen"
   }
 }

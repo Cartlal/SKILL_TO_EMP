@@ -11,7 +11,12 @@ export const LIMITS = {
   blurMs: 30_000,
   focusLostCount: 3,
   typedKeystrokes: 80,
-  pausesInBursts: 4
+  pausesInBursts: 4,
+  fullscreenExits: 2,
+  faceMissingCount: 2,
+  faceMissingMs: 20_000,
+  multiFaceCount: 1,
+  lookAwayCount: 4
 } as const;
 
 export interface FlagInput {
@@ -36,6 +41,11 @@ export function computeFlags(input: FlagInput): string[] {
   if ((s.tabSwitches ?? 0) >= LIMITS.tabSwitches || (s.blurMs ?? 0) >= LIMITS.blurMs) flags.push('Left the challenge screen several times');
   const typedInOneRun = (s.keystrokes ?? 0) >= LIMITS.typedKeystrokes && ((s.corrections ?? 0) === 0 || ((s.corrections ?? 0) <= 1 && (s.pauseCount ?? 0) >= LIMITS.pausesInBursts));
   if (typedInOneRun) flags.push('Long answer typed in one run with almost no corrections');
+  if ((s.fullscreenExits ?? 0) >= LIMITS.fullscreenExits) flags.push('Left full-screen mode several times');
+  if (s.cameraOn === false) flags.push('The camera was not running during the attempt');
+  if ((s.faceMissingCount ?? 0) >= LIMITS.faceMissingCount || (s.faceMissingMs ?? 0) >= LIMITS.faceMissingMs) flags.push('Face was not visible to the camera several times');
+  if ((s.multiFaceCount ?? 0) >= LIMITS.multiFaceCount) flags.push('More than one person was seen by the camera');
+  if ((s.lookAwayCount ?? 0) >= LIMITS.lookAwayCount) flags.push('Looked away from the screen repeatedly');
   if ((input.similarLearners ?? 0) > 0) flags.push(`Code has the same shape as ${input.similarLearners} other learner${input.similarLearners === 1 ? '' : 's'}' answer${input.similarLearners === 1 ? '' : 's'}`);
   if (input.explanationMentionsCode === false) flags.push('The explanation does not mention anything from the code');
   if (input.report) {

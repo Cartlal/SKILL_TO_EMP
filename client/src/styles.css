@@ -367,3 +367,12 @@ a { color: inherit; }
   .side:hover .side-group::before, .side:focus-within .side-group::before { opacity: 0; }
   .side:hover .side-foot, .side:focus-within .side-foot { max-height: 220px; }
 }
+
+/* Exam focus gate and camera chip (full-screen requirement plus on-device face check). */
+.exam-gate { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: var(--bg, #0a0a0a); overflow-y: auto; }
+.exam-gate-card { width: min(520px, 100%); background: var(--surface, #151515); border: 1px solid var(--line, #333); border-radius: var(--radius-card, 12px); padding: 24px; }
+.exam-cam { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 144px; border: 1px solid var(--line, #333); border-radius: var(--radius-card, 12px); background: var(--surface, #151515); overflow: hidden; box-shadow: var(--shadow-card, 0 4px 16px rgba(0, 0, 0, 0.4)); }
+.exam-cam video { display: block; width: 100%; height: 108px; object-fit: cover; transform: scaleX(-1); background: #000; }
+.exam-cam-label { display: block; padding: 4px 8px; font-size: 12px; }
+.exam-cam.warn { border-color: #e8590c; }
+.exam-cam.warn .exam-cam-label { background: #e8590c; color: #fff; }

@@ -24,6 +24,8 @@ import {
   saveChallengeDraft,
   useAttemptSignals
 } from '../../lib/useAttemptSignals';
+import { isDesktop } from '../../lib/desktop';
+import { clearStoredGuard, useExamGuard } from '../../lib/useExamGuard';
 import { useDesktopExam } from '../../lib/useDesktopExam';
 import { useOfflineQueue } from '../../lib/useOfflineQueue';
 import { useVoiceInput } from '../../lib/useVoiceInput';
@@ -82,6 +84,9 @@ export default function Challenge() {
   const activePackToken = offline.pack?.packToken ?? initialDraft.current?.packToken ?? null;
   const sessionKey = buildSessionKey(item, activeOfflineItem, activePackToken);
   const signals = useAttemptSignals(sessionKey);
+  // Focus mode and camera check: browser only. The desktop app has its own exam mode. Offline packs may skip the camera.
+  const guard = useExamGuard(sessionKey, { enabled: !isDesktop(), cameraRequired: activeOfflineItem === null });
+  const collectSignals = () => ({ ...signals.snapshot(), ...guard.snapshot() });
 
   useEffect(() => () => exitExamFullscreen(), []);
 
@@ -234,7 +239,7 @@ export default function Challenge() {
       variantSeed: packItem.variantSeed,
       ...(packItem.type === 'code' ? { code } : { answer }),
       ...(trimmed && { explanation: { text: trimmed, lang, inputMode: mode } }),
-      signals: signals.snapshot(),
+      signals: collectSignals(),
       startedAt: startedIso.current,
       finishedAt: new Date().toISOString(),
       resultAttemptId: null,
@@ -242,6 +247,7 @@ export default function Challenge() {
     };
     await offline.enqueue(entry);
     clearStoredSignals(currentKey);
+    clearStoredGuard(currentKey);
     const nextIdx = offlineIndex + 1;
     if (nextIdx < offline.pack.items.length) {
       showOfflineItem(nextIdx, offline.pack.items);
@@ -256,7 +262,7 @@ export default function Challenge() {
     voice.stop();
     const currentKey = sessionKey;
     const trimmedExplanation = explain.trim();
-    const collectedSignals = signals.snapshot();
+    const collectedSignals = collectSignals();
     const deviceReport = await desktopExam.finishAttempt();
 
     const queueFallback = async () => {
@@ -278,6 +284,7 @@ export default function Challenge() {
         reason: null
       });
       clearStoredSignals(currentKey);
+      clearStoredGuard(currentKey);
       setQueuedNotice(true);
       await showLive(null, false);
     };
@@ -295,6 +302,7 @@ export default function Challenge() {
         ...(deviceReport && { deviceReport })
       });
       clearStoredSignals(currentKey);
+      clearStoredGuard(currentKey);
       setLastAttempt(item.attemptId);
       if (typeof res.correct === 'boolean') setTally((t) => [...t, res.correct as boolean]);
       setOutcome(typeof res.correct === 'boolean' ? { correct: res.correct, passed: res.testsPassed ?? null, total: res.testsTotal ?? null } : null);
@@ -472,6 +480,7 @@ export default function Challenge() {
 
   return (
     <div className="page" onContextMenu={ignoreExamContextMenu}>
+      {guard.overlay}
       <DesktopExamBanner
         examActive={desktopExam.examActive}
         blockedWarning={desktopExam.blockedWarning}
@@ -481,6 +490,7 @@ export default function Challenge() {
         onLeave={() =>
           void desktopExam.leaveExam(() => {
             clearStoredSignals(sessionKey);
+            clearStoredGuard(sessionKey);
             void showLive(null, false);
           })
         }
