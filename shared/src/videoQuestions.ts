@@ -69,6 +69,8 @@ export const adminVideoQuestionSchema = z.object({
   source: z.enum(['ai', 'admin']),
   /** What the model read when it wrote this: captions, or only the title. Null for hand-written. */
   basis: z.enum(['transcript', 'title']).nullable(),
+  /** Hand-written questions are approved. Model-written ones wait for an admin before students see them. */
+  review: z.enum(['pending', 'approved', 'rejected']),
   /** How many learners answered, and how many of those were right. */
   answered: z.number().int(),
   correct: z.number().int()
@@ -91,7 +93,7 @@ export const adminVideoTopicsQuerySchema = z.object({ q: z.string().trim().max(8
 export const adminVideoTopicsSchema = z.object({
   globalOn: z.boolean(),
   items: z.array(z.object({ slug: z.string(), title: z.string(), category: z.string(), videos: z.number().int(), questions: z.number().int() })),
-  totals: z.object({ topics: z.number().int(), videos: z.number().int(), questions: z.number().int() })
+  totals: z.object({ topics: z.number().int(), videos: z.number().int(), questions: z.number().int(), pending: z.number().int() })
 });
 
 export const generateVideoQuestionBodySchema = z.object({

@@ -25,6 +25,12 @@ const Institution = lazy(() => import('./pages/institution/Institution'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 const ItemBank = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.ItemBank })));
 const Reviews = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.Reviews })));
+const Jobs = lazy(() => import('./pages/recruiter/Jobs'));
+const JobPage = lazy(() => import('./pages/recruiter/Job'));
+const Invites = lazy(() => import('./pages/learner/Invites'));
+const Recruiters = lazy(() => import('./pages/admin/Recruiters'));
+const Credentials = lazy(() => import('./pages/admin/Credentials'));
+const ContentReview = lazy(() => import('./pages/admin/ContentReview'));
 const Learn = lazy(() => import('./pages/learner/Learn'));
 const VideoQuestions = lazy(() => import('./pages/admin/VideoQuestions'));
 const AuditLog = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.AuditLog })));
@@ -68,6 +74,7 @@ export default function App() {
         <Route path="/verify/:id" element={<Verify />} />
 
         <Route path="/learner" element={page('learner', <Dashboard />)} />
+        <Route path="/learner/invites" element={page('learner', <Invites />)} />
         <Route path="/learner/learn" element={page('learner', <Learn />)} />
         <Route path="/learner/onboarding" element={page('learner', <Onboarding />)} />
         <Route path="/learner/challenge" element={page('learner', <Challenge />)} />
@@ -80,6 +87,8 @@ export default function App() {
         <Route path="/learner/spot-check/:id" element={page('learner', <SpotCheck />)} />
 
         <Route path="/recruiter" element={page('recruiter', <Search />)} />
+        <Route path="/recruiter/jobs" element={page('recruiter', <Jobs />)} />
+        <Route path="/recruiter/jobs/:id" element={page('recruiter', <JobPage />)} />
         <Route path="/recruiter/shortlist" element={page('recruiter', <Shortlist />)} />
         <Route path="/recruiter/candidates/:pseudonym" element={page('recruiter', <Candidate />)} />
 
@@ -87,6 +96,9 @@ export default function App() {
 
         <Route path="/admin" element={page('admin', <Admin />)} />
         <Route path="/admin/video-questions" element={page('admin', <VideoQuestions />)} />
+        <Route path="/admin/recruiters" element={page('admin', <Recruiters />)} />
+        <Route path="/admin/credentials" element={page('admin', <Credentials />)} />
+        <Route path="/admin/content-review" element={page('admin', <ContentReview />)} />
         <Route path="/admin/items" element={page('admin', <ItemBank />)} />
         <Route path="/admin/reviews" element={page('admin', <Reviews />)} />
         <Route path="/admin/audit-log" element={page('admin', <AuditLog />)} />

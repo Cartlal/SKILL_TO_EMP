@@ -15,15 +15,20 @@ const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
     { to: '/learner/project', key: 'shell.nav.proveProject' },
     { to: '/learner/roadmap', key: 'shell.nav.roadmap' },
     { to: '/learner/credential', key: 'shell.nav.credential' },
+    { to: '/learner/invites', key: 'shell.nav.invites' },
     { to: '/learner/reviews', key: 'shell.nav.myReviews' }
   ],
   recruiter: [
     { to: '/recruiter', key: 'shell.nav.candidateSearch' },
+    { to: '/recruiter/jobs', key: 'shell.nav.jobs' },
     { to: '/recruiter/shortlist', key: 'shell.nav.shortlist' }
   ],
   institution: [{ to: '/institution', key: 'shell.nav.cohort' }],
   admin: [
     { to: '/admin', key: 'shell.nav.fairnessAudit' },
+    { to: '/admin/recruiters', key: 'shell.nav.recruiters' },
+    { to: '/admin/credentials', key: 'shell.nav.credentials' },
+    { to: '/admin/content-review', key: 'shell.nav.contentReview' },
     { to: '/admin/video-questions', key: 'shell.nav.videoQuestions' },
     { to: '/admin/items', key: 'shell.nav.itemBank' },
     { to: '/admin/reviews', key: 'shell.nav.reviews' },

@@ -134,6 +134,44 @@ export function createCredentialService(deps: CredentialDeps) {
     return verify(id);
   }
 
+  /** Admin list: every credential with the server's own signature check, searchable by id or pseudonym. */
+  async function adminList(q: { q?: string; status: 'active' | 'revoked' | 'all'; page: number; pageSize: number }) {
+    const filter: Record<string, unknown> = {};
+    if (q.status !== 'all') filter.status = q.status;
+    if (q.q) {
+      const term = q.q.trim();
+      const owners = await deps.learners.find({ pseudonym: new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }, { _id: 1 }).lean();
+      filter.$or = [{ _id: new RegExp(`^${term.replace(/[^A-Za-z0-9_]/g, '')}`, 'i') }, { learnerId: { $in: owners.map((o) => o._id) } }];
+    }
+    const [total, rows] = await Promise.all([
+      deps.credentials.countDocuments(filter),
+      deps.credentials.find(filter).sort({ issuedAt: -1 }).skip((q.page - 1) * q.pageSize).limit(q.pageSize).lean()
+    ]);
+    const who = new Map((await deps.learners.find({ _id: { $in: rows.map((r) => r.learnerId) } }, { pseudonym: 1 }).lean()).map((l) => [String(l._id), l.pseudonym]));
+    return {
+      total, page: q.page, pageSize: q.pageSize,
+      items: rows.map((c) => {
+        const payload = c.payload as { role?: { id?: string }; skills?: unknown[] };
+        return {
+          id: c._id, pseudonym: who.get(String(c.learnerId)) ?? 'unknown', roleId: payload.role?.id ?? '', skills: payload.skills?.length ?? 0,
+          status: c.status as 'active' | 'revoked', issuedAt: c.issuedAt.toISOString(), revokedAt: c.revokedAt ? c.revokedAt.toISOString() : null,
+          revokeReason: c.revokeReason ?? null, signatureValid: signatureValid(c)
+        };
+      })
+    };
+  }
+
+  /** Undo a revoke made in error. The signed payload is unchanged, so the credential verifies again. */
+  async function reinstate(id: string, reason: string, actor: { userId: string; label: string }) {
+    const c = await deps.credentials.findById(id);
+    if (!c) throw notFound('No credential with this id');
+    if (c.status !== 'revoked') throw new HttpError(409, 'NOT_REVOKED', 'This credential is not revoked');
+    Object.assign(c, { status: 'active', revokedAt: null, revokeReason: null });
+    await c.save();
+    await deps.audit.create({ actorUserId: actor.userId, actor: actor.label, action: 'reinstate-credential', target: `${id}: ${reason}` });
+    return verify(id);
+  }
+
   const issuer = () => ({ issuer: ISSUER, keys: [{ kid: deps.key.kid, alg: 'Ed25519' as const, publicKey: deps.key.publicRaw, fingerprint: deps.key.fingerprint }] });
 
   async function ownCredential(learnerId: string, id: string) {
@@ -171,7 +209,7 @@ export function createCredentialService(deps: CredentialDeps) {
   /** Server-side check of a stored credential, used by the recruiter evidence view. */
   const signatureValid = (c: { payload: unknown; signature: string }) => verifyPayload(c.payload, c.signature, deps.key.publicKey);
 
-  return { mine, issue, verify, revoke, issuer, qr, pdf, signatureValid };
+  return { mine, issue, verify, revoke, adminList, reinstate, issuer, qr, pdf, signatureValid };
 }
 
 export type CredentialService = ReturnType<typeof createCredentialService>;

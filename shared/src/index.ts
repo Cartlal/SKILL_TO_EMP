@@ -33,3 +33,5 @@ export * from './spotcheck.js';
 export * from './learning.js';
 export * from './profile.js';
 export * from './videoQuestions.js';
+export * from './jobs.js';
+export * from './verification.js';

@@ -56,7 +56,7 @@ const auditLogSchema = new Schema(
   {
     actorUserId: { type: Schema.Types.ObjectId, ref: 'User' },
     actor: { type: String, required: true },
-    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge'], required: true },
+    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'review-questions'], required: true },
     target: { type: String, required: true },
     at: { type: Date, default: () => new Date() }
   },
@@ -104,3 +104,61 @@ const projectSchema = new Schema(
 );
 projectSchema.index({ learnerId: 1, createdAt: -1 });
 export const ProjectSubmission = model('ProjectSubmission', projectSchema);
+
+/** A job a recruiter is hiring for. Match scores are computed against `skills`, never stored. */
+const jobSchema = new Schema(
+  {
+    recruiterUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    title: { type: String, required: true },
+    roleId: { type: String, required: true },
+    description: { type: String, default: '' },
+    skills: [{ _id: false, skillId: String, minLevel: Number, must: { type: Boolean, default: true } }],
+    workLanguages: { type: [String], default: [] },
+    openings: { type: Number, default: 1 },
+    status: { type: String, enum: ['open', 'closed'], default: 'open' }
+  },
+  { versionKey: false, timestamps: true }
+);
+export const Job = model('Job', jobSchema);
+
+/**
+ * One candidate's journey through one job. `consent` is the learner's say: contact details are
+ * shown to the recruiter only when it is 'accepted'.
+ */
+const candidacySchema = new Schema(
+  {
+    jobId: { type: Schema.Types.ObjectId, ref: 'Job', required: true },
+    recruiterUserId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    learnerId: { type: Schema.Types.ObjectId, ref: 'Learner', required: true },
+    pseudonym: { type: String, required: true },
+    stage: { type: String, enum: ['shortlisted', 'invited', 'interviewing', 'offered', 'hired', 'rejected'], default: 'shortlisted' },
+    consent: { type: String, enum: ['none', 'pending', 'accepted', 'declined'], default: 'none' },
+    message: { type: String, default: '' },
+    note: { type: String, default: '' },
+    reason: { type: String, default: '' },
+    sentAt: { type: Date, default: null },
+    respondedAt: { type: Date, default: null },
+    history: [{ _id: false, stage: String, at: Date }]
+  },
+  { versionKey: false, timestamps: true }
+);
+candidacySchema.index({ jobId: 1, learnerId: 1 }, { unique: true });
+candidacySchema.index({ learnerId: 1, consent: 1 });
+export const Candidacy = model('Candidacy', candidacySchema);
+
+/** A recruiter's company details and the admin's decision. Without an approved one, invites are refused. */
+const recruiterProfileSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+    company: { type: String, required: true },
+    website: { type: String, default: '' },
+    about: { type: String, default: '' },
+    status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
+    decisionNote: { type: String, default: '' },
+    decidedBy: { type: String, default: '' },
+    submittedAt: { type: Date, default: () => new Date() },
+    decidedAt: { type: Date, default: null }
+  },
+  { versionKey: false, timestamps: true }
+);
+export const RecruiterProfile = model('RecruiterProfile', recruiterProfileSchema);

@@ -4,7 +4,7 @@ import { Challenge } from '../models/Challenge.js';
 import { Device } from '../models/Device.js';
 import { EvalAnswer, ProbeRow } from '../models/KitReference.js';
 import { Learner } from '../models/Learner.js';
-import { AuditLog, Credential, FairnessRun, ProjectSubmission, Roadmap, Shortlist } from '../models/Platform.js';
+import { AuditLog, Candidacy, RecruiterProfile, Credential, FairnessRun, Job, ProjectSubmission, Roadmap, Shortlist } from '../models/Platform.js';
 import { Resource } from '../models/Resource.js';
 import { Role } from '../models/Role.js';
 import { Skill } from '../models/Skill.js';
@@ -22,6 +22,8 @@ import { createHomeService } from './home/homeService.js';
 import { SpotCheck } from '../models/SpotCheck.js';
 import { LearningCheck, LearningProgress, LearningTopic, VideoAnswer, VideoQuestion, VideoSwitch } from '../models/Learning.js';
 import { fetchTranscript } from './videoQuestions/transcript.js';
+import { createVerificationService } from './verification/verificationService.js';
+import { createJobService } from './jobs/jobService.js';
 import { createVideoQuestionService } from './videoQuestions/videoQuestionService.js';
 import { createLearningService } from './learning/learningService.js';
 import { GeneratedQuestion } from '../models/GeneratedQuestion.js';
@@ -64,11 +66,15 @@ export function createServices(config: ServiceConfig) {
   const credentials = createCredentialService({
     credentials: Credential, learners: Learner, roles: Role, skills: Skill, profiles: SkillProfile, audit: AuditLog, key, publicOrigin: config.publicOrigin
   });
+  const verification = createVerificationService({ profiles: RecruiterProfile, users: User, jobs: Job, candidacies: Candidacy, audit: AuditLog });
   return {
     scoring,
     integrity,
     spotChecks,
     learning: createLearningService({ topics: LearningTopic, progress: LearningProgress, checks: LearningCheck, evaluate: scoring.evaluateCached, generate: generator.learningCheck }),
+    verification,
+    auditWriter: AuditLog,
+    jobs: createJobService({ jobs: Job, candidacies: Candidacy, learners: Learner, users: User, roles: Role, skills: Skill, profiles: SkillProfile, credentials: Credential, roadmaps: Roadmap, audit: AuditLog, isApproved: verification.isApproved, companyOf: verification.companyOf }),
     videoQuestions: createVideoQuestionService({ topics: LearningTopic, questions: VideoQuestion, answers: VideoAnswer, switches: VideoSwitch, llm, transcripts: fetchTranscript }),
     assessments,
     codeChallenges: createCodeChallengeService({ llm, enabled: config.generateQuestions ?? true, skills: Skill, challenges: Challenge, drafts: GeneratedChallenge, audit: AuditLog, runCode }),
