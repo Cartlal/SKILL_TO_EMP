@@ -757,7 +757,7 @@
     "importGithub": "Import from GitHub",
     "githubFound": "Found {{count}} public projects. Tick the ones to add.",
     "githubNone": "No public projects found for that user.",
-    "privacyOfScan": "A resume or pasted text is sent once to a language model to read, then thrown away. GitHub import lists only your public projects (name, summary, languages, link) and does not download your code. Only what you keep is saved.",
+    "privacyOfScan": "A resume is read on our own server with text extraction and OCR, then thrown away. It is not sent to any other service. GitHub import lists only your public projects (name, summary, languages, link) and does not download your code. Only what you keep is saved.",
     "scanDone": "Read it: {{projects}} projects and {{skills}} skills found. Empty fields below were filled in; check them.",
     "scanUnreadable": "That file does not look like a resume, or it could not be read. Try a clearer file.",
     "fileTooLarge": "The file must be under 4 MB",
