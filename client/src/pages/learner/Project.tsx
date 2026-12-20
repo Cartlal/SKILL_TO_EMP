@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import type { Project as ProjectData } from 'shared';
+import type { IntegritySignals, Project as ProjectData } from 'shared';
 import { DesktopExamBanner, DesktopExamChecklist } from '../../components/ExamModeUI';
 import { ignoreExamContextMenu } from '../../lib/useAttemptSignals';
+import { isDesktop } from '../../lib/desktop';
+import { clearStoredGuard, useExamGuard } from '../../lib/useExamGuard';
 import { useDesktopExam } from '../../lib/useDesktopExam';
 import { ErrorBox, LevelBadge, PageHead, Panel, pickLang } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
@@ -31,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * Step 4. Locked until the code questions are done, then: start (the server sets the deadline), write the change
  * in the editor, submit, and read the result. The clock is computed from the server deadline, so a refresh keeps it.
  */
-function LiveChange({ p, onChange }: { p: ProjectData; onChange: (next: ProjectData) => void }) {
+function LiveChange({ p, onChange, getSignals }: { p: ProjectData; onChange: (next: ProjectData) => void; getSignals: () => Partial<IntegritySignals> }) {
   const { t: tr } = useTranslation();
   const [starter, setStarter] = useState('');
   const [code, setCode] = useState('');
@@ -89,7 +91,7 @@ function LiveChange({ p, onChange }: { p: ProjectData; onChange: (next: ProjectD
               <textarea className="input code" spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} />
             </label>
             <div>
-              <button type="button" className="btn primary" disabled={busy || !code.trim()} onClick={() => void run(async () => { await submitLiveChange(p.id, code); })}>
+              <button type="button" className="btn primary" disabled={busy || !code.trim()} onClick={() => void run(async () => { await submitLiveChange(p.id, code, getSignals()); })}>
                 {busy ? tr('project.liveChecking') : tr('project.liveSubmit')}
               </button>
             </div>
@@ -150,6 +152,13 @@ export default function Project() {
   const voice = useVoiceInput(lang, handleVivaTranscript);
   const desktopExam = useDesktopExam();
 
+  // Focus mode and camera check cover the whole project proof, from reading the repo to the end of the live change.
+  const guardKey = p && p.steps.live !== 'done' ? `project:${p.id}` : null;
+  const guard = useExamGuard(guardKey, { enabled: !isDesktop(), cameraRequired: true });
+  useEffect(() => {
+    if (p?.steps.live === 'done') clearStoredGuard(`project:${p.id}`);
+  }, [p?.id, p?.steps.live]);
+
   // The secure session covers the whole project proof: from reading the repo to the end of the live change.
   useEffect(() => {
     if (p?.steps.live === 'done' && desktopExam.examActive) void desktopExam.finishAttempt();
@@ -192,6 +201,7 @@ export default function Project() {
 
   return (
     <div className="page" onContextMenu={ignoreExamContextMenu}>
+      {guard.overlay}
       <DesktopExamBanner
         examActive={desktopExam.examActive}
         blockedWarning={desktopExam.blockedWarning}
@@ -379,7 +389,7 @@ export default function Project() {
                 </div>
               </Panel>
             )}
-            <LiveChange p={p} onChange={setP} />
+            <LiveChange p={p} onChange={setP} getSignals={guard.snapshot} />
             <div className="notice small">{tr('project.notice')}</div>
           </div>
         )}

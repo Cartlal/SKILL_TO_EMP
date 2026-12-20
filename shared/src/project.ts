@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { explanationSchema, isoDateSchema, levelSchema, localizedSchema, objectIdSchema, skillIdSchema } from './common.js';
+import { integritySignalsSchema } from './integrity.js';
 
 const stepState = z.enum(['done', 'active', 'locked']);
 
@@ -59,7 +60,8 @@ export const projectAnswerBodySchema = z
   .refine((b) => Boolean(b.answer) !== Boolean(b.skip), { message: 'Send an answer or skip: true, not both' });
 
 export const liveChangeStartSchema = z.object({ task: z.string(), starterCode: z.string(), deadline: isoDateSchema });
-export const liveChangeSubmitBodySchema = z.object({ code: z.string().min(1).max(20000) });
+/** `signals` carries the focus-mode and camera counters for the whole project proof. Counts only, never images. */
+export const liveChangeSubmitBodySchema = z.object({ code: z.string().min(1).max(20000), signals: integritySignalsSchema.optional() });
 export const liveChangeResultSchema = z.object({
   passed: z.number().int(),
   total: z.number().int(),

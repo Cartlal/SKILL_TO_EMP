@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
-import type { Project } from 'shared';
+import type { IntegritySignals, Project } from 'shared';
 import { HttpError, notFound } from '../../lib/http.js';
+import { computeFlags } from '../integrity/flags.js';
 import type { ProjectSubmission } from '../../models/Platform.js';
 import type { Skill } from '../../models/Skill.js';
 import { SAMPLE_REPO, SAMPLE_REPO_URL } from '../../seed/sampleRepo.js';
@@ -181,7 +182,7 @@ export function createProjectService(deps: ProjectDeps) {
     return { task: LIVE_TASK.task, starterCode: LIVE_TASK.starterCode, deadline: deadline.toISOString() };
   }
 
-  async function submitLive(learnerId: string, id: string, code: string) {
+  async function submitLive(learnerId: string, id: string, code: string, signals?: IntegritySignals) {
     const p = await own(learnerId, id);
     if (!p.liveChange?.startedAt || !p.liveChange.deadline) throw new HttpError(409, 'LIVE_NOT_STARTED', 'Start the live change first');
     if (p.liveChange.done) throw new HttpError(409, 'LIVE_DONE', 'The live change is already done');
@@ -191,6 +192,8 @@ export function createProjectService(deps: ProjectDeps) {
     for (const c of credited) await deps.recordEvidence(p.learnerId as Types.ObjectId, c.skillId, { level: c.level, score: c.level === 3 ? 80 : 60, attemptId: p._id as Types.ObjectId, source: 'project-verified' });
     p.liveChange = { ...p.liveChange, testsPassed: out.passed, testsTotal: out.total, done: true };
     p.set('credited', credited);
+    // Focus-mode and camera counters become plain-language reasons. The pace check does not apply to a long project proof.
+    if (signals) p.set('integrity', { flags: computeFlags({ type: 'project', secondsTaken: 3600, signals }) });
     await p.save();
     return { passed: out.passed, total: out.total, inTime, credited };
   }

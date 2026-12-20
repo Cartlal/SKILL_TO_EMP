@@ -98,7 +98,9 @@ const projectSchema = new Schema(
       testsTotal: { type: Number, default: null },
       done: { type: Boolean, default: false }
     },
-    credited: [{ _id: false, skillId: String, level: Number }]
+    credited: [{ _id: false, skillId: String, level: Number }],
+    /** Plain-language reasons from the focus-mode and camera counters. Empty means nothing stood out. */
+    integrity: { flags: { type: [String], default: undefined } }
   },
   { versionKey: false, timestamps: true, minimize: false }
 );
