@@ -131,7 +131,7 @@ class Api {
   }
 }
 
-/// Skill names come as `{ en, kn?, hi? }`. The app is English for now, with Kannada or Hindi when asked for.
+/// Skill names come as `{ en, kn?, hi?, mr? }`. The app text is English for now; names show in the learner's language when one exists.
 String loc(dynamic name, [String lang = 'en']) {
   if (name is Map) return (name[lang] ?? name['en'] ?? '').toString();
   return name?.toString() ?? '';

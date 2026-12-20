@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../widgets.dart';
+import 'notifications.dart';
 
 /// Readiness for the target role, proven skills against what the role needs, and the next step.
 class HomeScreen extends StatelessWidget {
@@ -13,6 +14,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home', style: TextStyle(fontWeight: FontWeight.w800)),
+        actions: const [BellButton()],
       ),
       body: Loader<Map<String, dynamic>>(
         load: () async => (await Api.instance.get('/learners/me/dashboard')) as Map<String, dynamic>,

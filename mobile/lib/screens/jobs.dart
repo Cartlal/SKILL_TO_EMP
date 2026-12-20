@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../widgets.dart';
+import 'notifications.dart';
 
 /// Open jobs from verified employers, ranked by fit from proven skills, and the learner's applications.
 class JobsScreen extends StatelessWidget {
@@ -10,18 +11,20 @@ class JobsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Jobs', style: TextStyle(fontWeight: FontWeight.w800)),
+          actions: const [BellButton()],
           bottom: const TabBar(
             tabs: [
               Tab(text: 'For you'),
-              Tab(text: 'My applications'),
+              Tab(text: 'Applications'),
+              Tab(text: 'Interviews'),
             ],
           ),
         ),
-        body: const TabBarView(children: [_Board(), _Applications()]),
+        body: const TabBarView(children: [_Board(), _Applications(), _InterviewsAndOffers()]),
       ),
     );
   }
@@ -205,14 +208,17 @@ class _JobScreenState extends State<JobScreen> {
 }
 
 String _stageLabel(String s) => switch (s) {
+  'applied' => 'Applied',
+  'review' => 'Under review',
   'shortlisted' => 'Shortlisted',
   'invited' => 'Invited',
-  'interviewing' => 'Interviewing',
-  'offered' => 'Offered',
+  'interviewing' => 'Interview scheduled',
+  'interview_done' => 'Interview completed',
+  'selected' => 'Selected',
+  'offered' => 'Offer sent',
   'hired' => 'Hired',
   'rejected' => 'Not selected',
   'withdrawn' => 'Withdrawn',
-  'applied' => 'Applied',
   _ => s,
 };
 
@@ -294,6 +300,110 @@ class _Applications extends StatelessWidget {
               ),
             );
           },
+        );
+      },
+    );
+  }
+}
+
+
+String _when(String? iso) {
+  if (iso == null) return '';
+  final d = DateTime.tryParse(iso)?.toLocal();
+  if (d == null) return '';
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${d.year}-${two(d.month)}-${two(d.day)} ${two(d.hour)}:${two(d.minute)}';
+}
+
+/// The learner's scheduled interviews and the offers waiting for an answer.
+class _InterviewsAndOffers extends StatelessWidget {
+  const _InterviewsAndOffers();
+
+  Future<void> _answer(BuildContext context, Map<String, dynamic> o, bool accept, Future<void> Function() reload) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(accept ? 'Accept this offer?' : 'Decline this offer?'),
+        content: Text(accept ? 'You will be marked as hired for ${o['jobTitle']}.' : 'This ends your application for ${o['jobTitle']}.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(accept ? 'Accept' : 'Decline')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await Api.instance.post('/offers/${o['id']}/respond', {'accept': accept});
+      await reload();
+    } on ApiException catch (e) {
+      if (context.mounted) toast(context, e.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Loader<Map<String, List<Map<String, dynamic>>>>(
+      load: () async {
+        final iv = (await Api.instance.get('/interviews/me')) as Map<String, dynamic>;
+        final of = (await Api.instance.get('/offers/me')) as Map<String, dynamic>;
+        return {'interviews': (iv['items'] as List).cast<Map<String, dynamic>>(), 'offers': (of['items'] as List).cast<Map<String, dynamic>>()};
+      },
+      builder: (context, d, reload) {
+        final interviews = d['interviews']!;
+        final offers = d['offers']!;
+        if (interviews.isEmpty && offers.isEmpty) {
+          return ListView(children: const [Padding(padding: EdgeInsets.all(32), child: Center(child: Text('No interviews or offers yet')))]);
+        }
+        return RefreshIndicator(
+          onRefresh: reload,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (offers.isNotEmpty) const Section('Offers'),
+              for (final o in offers)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(children: [
+                          Expanded(child: Text('${o['designation']}', style: const TextStyle(fontWeight: FontWeight.w700))),
+                          Pill('${o['status']}', filled: o['status'] == 'sent'),
+                        ]),
+                        Text('${o['jobTitle']} · ${o['company']}', style: const TextStyle(color: Colors.black54)),
+                        const SizedBox(height: 6),
+                        Text('${o['currency']} ${o['salary']} per ${o['period']} · joining ${shortDate(o['joiningDate'] as String?)}'),
+                        if (o['validUntil'] != null) Text('Answer by ${shortDate(o['validUntil'] as String?)}'),
+                        if ('${o['conditions']}'.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${o['conditions']}')),
+                        if (o['status'] == 'sent')
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Wrap(spacing: 8, children: [
+                              TextButton(onPressed: () => _answer(context, o, false, reload), child: const Text('Decline')),
+                              FilledButton(onPressed: () => _answer(context, o, true, reload), child: const Text('Accept')),
+                            ]),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (interviews.isNotEmpty) const Section('Interviews'),
+              for (final i in interviews)
+                Card(
+                  child: ListTile(
+                    title: Text('${i['jobTitle']}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text([
+                      _when(i['scheduledAt'] as String?),
+                      '${i['durationMin']} min · ${i['mode']}${'${i['location']}'.isNotEmpty ? ' · ${i['location']}' : ''}',
+                      if ('${i['instructions']}'.isNotEmpty) '${i['instructions']}',
+                    ].join('\n')),
+                    isThreeLine: true,
+                    trailing: Pill('${i['status']}', filled: i['status'] == 'scheduled'),
+                  ),
+                ),
+            ],
+          ),
         );
       },
     );
