@@ -18,7 +18,7 @@ export default function Roadmap() {
     try {
       setError(null);
       await post(`/roadmaps/me/weeks/${n}/milestone`);
-      navigate('/learner/project');
+      navigate('/learner/challenge');
     } catch (err) {
       setError(err as Error);
     }

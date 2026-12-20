@@ -91,7 +91,7 @@ export default function Onboarding() {
       setLang(form.lang);
       document.body.classList.toggle('large-text', form.access.largeText);
       await refresh();
-      navigate('/learner');
+      navigate('/learner/challenge');
     } catch (err) {
       setError(err as Error);
     } finally {
