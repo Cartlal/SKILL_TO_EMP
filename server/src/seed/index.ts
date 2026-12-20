@@ -19,6 +19,7 @@ import {
   assignPseudonyms, parseLevels, toEvalAnswer, toKitItem, toLearner, toProbeRow,
   toPromptItem, toResource, toRole, toSkill
 } from './transform.js';
+import { RecruiterProfile } from '../models/Platform.js';
 import { buildUsers } from './users.js';
 import { OUR_CHALLENGES } from './challenges.js';
 import { Assessment } from '../models/Assessment.js';
@@ -87,7 +88,7 @@ async function seed(): Promise<void> {
   // and modelName are used on this list, and those behave the same for every model.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const models: mongoose.Model<any>[] = [
-    User, Skill, Role, Learner, Challenge, Resource, Attempt, EvalAnswer, ProbeRow, RecruiterQuery,
+    User, RecruiterProfile, Skill, Role, Learner, Challenge, Resource, Attempt, EvalAnswer, ProbeRow, RecruiterQuery,
     SkillProfile, Credential, Assessment, Roadmap, Shortlist, AuditLog, FairnessRun, ProjectSubmission, ReviewRequest,
     LearningTopic, LearningProgress, LearningCheck
   ];
@@ -102,6 +103,10 @@ async function seed(): Promise<void> {
   );
   const learnerIds = new Map(learners.map((l) => [l.kitId, l._id]));
   const users = await User.insertMany(await buildUsers(learners, demoPassword));
+  const recruiter = users.find((u) => u.role === 'recruiter');
+  if (recruiter) {
+    await RecruiterProfile.create({ userId: recruiter._id, company: 'Kaveri Tech Solutions (demo)', website: '', about: 'Demo employer for the walkthrough.', status: 'approved', decidedBy: 'seed', decidedAt: new Date() });
+  }
   await Learner.bulkWrite(
     users.filter((u) => u.learnerId).map((u) => ({
       updateOne: { filter: { _id: u.learnerId }, update: { $set: { userId: u._id } } }

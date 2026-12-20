@@ -56,7 +56,7 @@ const auditLogSchema = new Schema(
   {
     actorUserId: { type: Schema.Types.ObjectId, ref: 'User' },
     actor: { type: String, required: true },
-    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact'], required: true },
+    action: { type: String, enum: ['view-profile', 'issue-credential', 'revoke-credential', 'export', 'resolve-review', 'approve-challenge', 'reject-challenge', 'send-invite', 'reveal-contact', 'verify-recruiter', 'reinstate-credential', 'review-questions'], required: true },
     target: { type: String, required: true },
     at: { type: Date, default: () => new Date() }
   },
@@ -145,3 +145,20 @@ const candidacySchema = new Schema(
 candidacySchema.index({ jobId: 1, learnerId: 1 }, { unique: true });
 candidacySchema.index({ learnerId: 1, consent: 1 });
 export const Candidacy = model('Candidacy', candidacySchema);
+
+/** A recruiter's company details and the admin's decision. Without an approved one, invites are refused. */
+const recruiterProfileSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+    company: { type: String, required: true },
+    website: { type: String, default: '' },
+    about: { type: String, default: '' },
+    status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
+    decisionNote: { type: String, default: '' },
+    decidedBy: { type: String, default: '' },
+    submittedAt: { type: Date, default: () => new Date() },
+    decidedAt: { type: Date, default: null }
+  },
+  { versionKey: false, timestamps: true }
+);
+export const RecruiterProfile = model('RecruiterProfile', recruiterProfileSchema);

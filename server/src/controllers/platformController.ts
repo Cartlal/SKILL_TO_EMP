@@ -43,6 +43,22 @@ export function createPlatformController(s: Services) {
     learnStart: asyncHandler(async (req, res) => ok(res, await s.learning.startCheck(await learner(req), p(req, 'slug')), 201)),
     learnCheck: asyncHandler(async (req, res) => ok(res, await s.learning.get(await learner(req), p(req, 'id')))),
     learnAnswer: asyncHandler(async (req, res) => ok(res, await s.learning.answer(await learner(req), p(req, 'id'), req.body as { stage: 1 | 2; text: string }))),
+    // Recruiter verification, credential manager, question review
+    verifyMine: asyncHandler(async (req, res) => ok(res, await s.verification.mine((await actorOf(req, s)).userId))),
+    verifyApply: asyncHandler(async (req, res) => ok(res, await s.verification.apply((await actorOf(req, s)).userId, req.body), 201)),
+    recruitersList: asyncHandler(async (req, res) => ok(res, await s.verification.list((req.query as { status?: 'pending' | 'approved' | 'rejected' | 'all' }).status ?? 'pending'))),
+    recruiterDecide: asyncHandler(async (req, res) => ok(res, await s.verification.decide(p(req, 'id'), await actorOf(req, s), (req.body as { approve: boolean }).approve, String((req.body as { note?: string }).note ?? '')))),
+    credList: asyncHandler(async (req, res) => {
+      const q = req.query as unknown as { q?: string; status: 'active' | 'revoked' | 'all'; page: number; pageSize: number };
+      ok(res, await s.credentials.adminList({ q: q.q, status: q.status ?? 'all', page: Number(q.page) || 1, pageSize: Number(q.pageSize) || 25 }));
+    }),
+    credReinstate: asyncHandler(async (req, res) => ok(res, await s.credentials.reinstate(p(req, 'id'), String((req.body as { reason: string }).reason), await actorOf(req, s)))),
+    vqPending: asyncHandler(async (req, res) => {
+      const q = req.query as unknown as { q?: string; page: number; pageSize: number };
+      ok(res, await s.videoQuestions.pending({ q: q.q, page: Number(q.page) || 1, pageSize: Number(q.pageSize) || 20 }));
+    }),
+    vqReview: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.review(req.body, await actorOf(req, s), s.auditWriter))),
+
     // Jobs, matches, pipeline and invites
     jobList: asyncHandler(async (req, res) => ok(res, await s.jobs.list(await actorOf(req, s)))),
     jobCreate: asyncHandler(async (req, res) => ok(res, await s.jobs.create(await actorOf(req, s), req.body), 201)),

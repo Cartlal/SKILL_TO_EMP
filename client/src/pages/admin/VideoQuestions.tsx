@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Async, PageHead, Panel } from '../../components/ui';
 import { del, patch, post, useApi } from '../../lib/api';
 
-interface Q { id: string; atSeconds: number; text: string; options: string[]; correctIndex: number; explanation: string; active: boolean; source: 'ai' | 'admin'; basis: 'transcript' | 'title' | null; answered: number; correct: number }
+interface Q { id: string; atSeconds: number; text: string; options: string[]; correctIndex: number; explanation: string; active: boolean; source: 'ai' | 'admin'; basis: 'transcript' | 'title' | null; review: 'pending' | 'approved' | 'rejected'; answered: number; correct: number }
 interface V { videoId: string; title: string; channel: string; duration: string; durationSeconds: number; on: boolean; questions: Q[] }
 interface Topic { slug: string; title: string; globalOn: boolean; canGenerate: boolean; videos: V[] }
 interface Topics { globalOn: boolean; items: { slug: string; title: string; category: string; videos: number; questions: number }[]; totals: { topics: number; videos: number; questions: number } }
@@ -114,6 +114,7 @@ function QuestionRow({ q, canGenerate, onSave, onDelete, onRegenerate }: {
     <div className="stack" style={{ border: '1px solid var(--line-strong)', padding: 12, opacity: q.active ? 1 : 0.7 }}>
       <div className="row">
         <label className="row small">{tr('vq.at')} <input className="input" style={{ width: 90 }} value={time} onChange={(e) => setTime(e.target.value)} aria-invalid={seconds === null} /></label>
+        {q.review !== 'approved' && <span className="badge">{tr(q.review === 'rejected' ? 'vq.rejected' : 'vq.waitingReview')}</span>}
         <span className="badge ghost">{q.source === 'ai' ? (q.basis === 'transcript' ? tr('vq.fromCaptions') : tr('vq.fromTitle')) : tr('vq.byAdmin')}</span>
         <span className="badge ghost">{rate === null ? tr('vq.noAnswers') : tr('vq.stats', { right: q.correct, total: q.answered, rate })}</span>
         <label className="row small"><input type="checkbox" checked={q.active} onChange={(e) => void onSave({ active: e.target.checked })} /> {tr('vq.on')}</label>

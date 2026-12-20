@@ -117,6 +117,14 @@ export const ROUTES: RouteSpec[] = [
   wired({ method: 'get', path: '/.well-known/issuer.json', access: 'public', screen: 'W6', summary: 'Issuer public keys', response: S.issuerSchema, stub: () => F.issuer }),
 
   // 4.7 Recruiter
+  wired({ method: 'get', path: '/recruiter/verification', access: R, screen: 'Jobs', summary: 'Own company verification status', response: S.myVerificationSchema, stub: () => ({ status: 'none', company: '', website: '', about: '', decisionNote: '', submittedAt: null }) }),
+  wired({ method: 'post', path: '/recruiter/verification', access: R, screen: 'Jobs', summary: 'Apply to be a verified employer; invites need an approval', body: S.verificationBodySchema, response: S.myVerificationSchema, stubStatus: 201 }),
+  wired({ method: 'get', path: '/admin/recruiters', access: A, screen: 'Admin', summary: 'Recruiter applications by status', query: S.adminRecruitersQuerySchema, response: S.adminRecruitersSchema, stub: () => ({ items: [], counts: {} }) }),
+  wired({ method: 'post', path: '/admin/recruiters/:id/decision', access: A, screen: 'Admin', summary: 'Approve or reject a recruiter; a rejection needs a reason; audited', params: S.idParamsSchema, body: S.recruiterDecisionBodySchema, response: S.adminRecruiterSchema }),
+  wired({ method: 'get', path: '/admin/credentials', access: A, screen: 'Admin', summary: 'All credentials with the server signature check, searchable by id or pseudonym', query: S.adminCredentialsQuerySchema, response: S.adminCredentialsSchema, stub: () => ({ total: 0, page: 1, pageSize: 25, items: [] }) }),
+  wired({ method: 'post', path: '/admin/credentials/:id/reinstate', access: A, screen: 'Admin', summary: 'Undo a revoke made in error, with a reason; audited', params: S.credentialParamsSchema, body: S.reinstateBodySchema, response: S.verifySchema }),
+  wired({ method: 'get', path: '/admin/video-questions/pending', access: A, screen: 'Admin', summary: 'Model-written video questions waiting for review; students cannot see them yet', query: S.pendingQuestionsQuerySchema, response: S.pendingQuestionsSchema, stub: () => ({ total: 0, page: 1, pageSize: 20, items: [] }) }),
+  wired({ method: 'post', path: '/admin/video-questions/review', access: A, screen: 'Admin', summary: 'Approve or reject chosen questions, or every pending one; audited', body: S.reviewQuestionsBodySchema, response: S.reviewQuestionsResultSchema }),
   wired({ method: 'get', path: '/recruiter/jobs', access: R, screen: 'Jobs', summary: 'The recruiter\'s jobs with pipeline counts', response: S.jobListSchema, stub: () => ({ items: [] }) }),
   wired({ method: 'post', path: '/recruiter/jobs', access: R, screen: 'Jobs', summary: 'Post a job with its must-have and nice-to-have skills', body: S.jobBodySchema, response: S.jobViewSchema, stubStatus: 201 }),
   wired({ method: 'get', path: '/recruiter/jobs/:id', access: R, screen: 'Jobs', summary: 'One job', params: S.jobParamsSchema, response: S.jobViewSchema }),

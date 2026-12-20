@@ -26,6 +26,9 @@ const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
   institution: [{ to: '/institution', key: 'shell.nav.cohort' }],
   admin: [
     { to: '/admin', key: 'shell.nav.fairnessAudit' },
+    { to: '/admin/recruiters', key: 'shell.nav.recruiters' },
+    { to: '/admin/credentials', key: 'shell.nav.credentials' },
+    { to: '/admin/content-review', key: 'shell.nav.contentReview' },
     { to: '/admin/video-questions', key: 'shell.nav.videoQuestions' },
     { to: '/admin/items', key: 'shell.nav.itemBank' },
     { to: '/admin/reviews', key: 'shell.nav.reviews' },

@@ -21,6 +21,9 @@ export interface JobDeps {
   credentials: typeof Credential;
   roadmaps: typeof Roadmap;
   audit: typeof AuditLog;
+  /** From the verification service. */
+  isApproved: (userId: string) => Promise<boolean>;
+  companyOf: (userId: string) => Promise<string | null>;
 }
 
 export interface Actor { userId: string; label: string }
@@ -244,6 +247,7 @@ export function createJobService(deps: JobDeps) {
   async function invite(actor: Actor, id: string, pseudonym: string, message: string) {
     const job = await ownJob(actor, id);
     if (job.status !== 'open') throw new HttpError(409, 'JOB_CLOSED', 'This job is closed');
+    if (!(await deps.isApproved(actor.userId))) throw new HttpError(403, 'NOT_VERIFIED', 'Your company must be verified before you can invite candidates');
     const { l, c } = await candidacyOf(job, pseudonym);
     if (c && c.consent !== 'none') {
       throw new HttpError(409, 'ALREADY_INVITED', c.consent === 'pending' ? 'This candidate already has a pending invite' : c.consent === 'accepted' ? 'This candidate already accepted' : 'This candidate declined this job');
@@ -281,12 +285,13 @@ export function createJobService(deps: JobDeps) {
     const jobs = new Map((await deps.jobs.find({ _id: { $in: cs.map((c) => c.jobId) } }).lean()).map((j) => [String(j._id), j]));
     const recruiters = new Map((await deps.users.find({ _id: { $in: cs.map((c) => c.recruiterUserId) } }, { displayName: 1 }).lean()).map((u) => [String(u._id), u.displayName]));
     const roles = new Map((await deps.roles.find({}, { title: 1 }).lean()).map((r) => [r._id, r.title as string]));
+    const companies = new Map(await Promise.all([...new Set(cs.map((c) => String(c.recruiterUserId)))].map(async (id) => [id, await deps.companyOf(id)] as const)).then((rows) => rows.filter((r): r is readonly [string, string] => r[1] !== null)));
     const nm = await names();
     const items = cs.flatMap((c) => {
       const j = jobs.get(String(c.jobId));
       if (!j) return [];
       return [{
-        id: String(c._id), jobTitle: j.title, from: recruiters.get(String(c.recruiterUserId)) ?? 'A recruiter', roleTitle: roles.get(j.roleId) ?? j.roleId, message: c.message ?? '',
+        id: String(c._id), jobTitle: j.title, from: companies.get(String(c.recruiterUserId)) ?? recruiters.get(String(c.recruiterUserId)) ?? 'A recruiter', roleTitle: roles.get(j.roleId) ?? j.roleId, message: c.message ?? '',
         skills: (j.skills as JobSkill[]).map((s) => ({ name: nm.get(s.skillId) ?? { en: s.skillId }, minLevel: s.minLevel, must: s.must })),
         openings: j.openings ?? 1, status: c.consent as 'pending' | 'accepted' | 'declined', willShare: ['name', 'email'] as ('name' | 'email')[],
         sentAt: (c.sentAt ?? (c as unknown as { createdAt: Date }).createdAt).toISOString(), respondedAt: c.respondedAt ? c.respondedAt.toISOString() : null

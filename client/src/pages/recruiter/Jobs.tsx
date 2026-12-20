@@ -13,6 +13,39 @@ interface Draft { skillId: string; minLevel: number; must: boolean; name: Name |
 
 const STAGE_KEYS = ['shortlisted', 'invited', 'interviewing', 'offered', 'hired', 'rejected'] as const;
 
+interface Verification { status: 'none' | 'pending' | 'approved' | 'rejected'; company: string; website: string; about: string; decisionNote: string }
+
+/** Invites need an approved company. This panel is the apply form and shows where the application stands. */
+function VerificationPanel() {
+  const { t: tr } = useTranslation();
+  const v = useApi<Verification>('/recruiter/verification');
+  const [company, setCompany] = useState('');
+  const [website, setWebsite] = useState('');
+  const [about, setAbout] = useState('');
+  const [error, setError] = useState('');
+  if (!v.data) return null;
+  const d = v.data;
+  if (d.status === 'approved') return <div className="small" style={{ marginBottom: 12 }}><span className="badge fill">{tr('verify.approved')}</span> {d.company}</div>;
+  if (d.status === 'pending') return <Panel title={tr('verify.title')}><div className="panel-body small">{tr('verify.pending', { company: d.company })}</div></Panel>;
+  const submit = async () => {
+    setError('');
+    try { await post('/recruiter/verification', { company, website, about }); v.reload(); } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+  };
+  return (
+    <Panel title={tr('verify.title')}>
+      <div className="panel-body stack">
+        <div className="small">{tr('verify.help')}</div>
+        {d.status === 'rejected' && <div className="small" role="status"><strong>{tr('verify.rejected')}</strong> {d.decisionNote}</div>}
+        <label className="field"><span className="mono">{tr('verify.company')}</span><input className="input" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
+        <label className="field"><span className="mono">{tr('verify.website')}</span><input className="input" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://" /></label>
+        <label className="field"><span className="mono">{tr('verify.about')}</span><textarea className="input" rows={3} value={about} onChange={(e) => setAbout(e.target.value)} /></label>
+        {error && <div className="small" role="alert">{error}</div>}
+        <div><button type="button" className="btn primary" disabled={company.trim().length < 2 || about.trim().length < 20} onClick={() => void submit()}>{tr('verify.apply')}</button></div>
+      </div>
+    </Panel>
+  );
+}
+
 /** Recruiter jobs: post a job from a role's skills, then open it to see ranked matches and the pipeline. */
 export default function Jobs() {
   const { t: tr } = useTranslation();
@@ -66,6 +99,8 @@ export default function Jobs() {
       <PageHead kicker={tr('jobs.kicker')} title={tr('jobs.title')}>
         <button type="button" className="btn primary" onClick={() => { setOpen((o) => !o); if (!open && skills.length === 0) pickRole(roleId); }}>{open ? tr('jobs.cancel') : tr('jobs.post')}</button>
       </PageHead>
+
+      <VerificationPanel />
 
       {open && (
         <Panel title={tr('jobs.newJob')}>

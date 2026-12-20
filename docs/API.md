@@ -67,6 +67,14 @@ Stub routes send the header `X-Stub` and answer with fixtures checked against th
 | POST | `/api/admin/credentials/:id/revoke` | admin | W6 | live | Revoke with a reason |
 | GET | `/api/verify/:id` | public | W6 | live | Issued payload, signature and status (no login) |
 | GET | `/api/.well-known/issuer.json` | public | W6 | live | Issuer public keys |
+| GET | `/api/recruiter/verification` | recruiter | Jobs | live | Own company verification status |
+| POST | `/api/recruiter/verification` | recruiter | Jobs | live | Apply to be a verified employer; invites need an approval |
+| GET | `/api/admin/recruiters` | admin | Admin | live | Recruiter applications by status |
+| POST | `/api/admin/recruiters/:id/decision` | admin | Admin | live | Approve or reject a recruiter; a rejection needs a reason; audited |
+| GET | `/api/admin/credentials` | admin | Admin | live | All credentials with the server signature check, searchable by id or pseudonym |
+| POST | `/api/admin/credentials/:id/reinstate` | admin | Admin | live | Undo a revoke made in error, with a reason; audited |
+| GET | `/api/admin/video-questions/pending` | admin | Admin | live | Model-written video questions waiting for review; students cannot see them yet |
+| POST | `/api/admin/video-questions/review` | admin | Admin | live | Approve or reject chosen questions, or every pending one; audited |
 | GET | `/api/recruiter/jobs` | recruiter | Jobs | live | The recruiter's jobs with pipeline counts |
 | POST | `/api/recruiter/jobs` | recruiter | Jobs | live | Post a job with its must-have and nice-to-have skills |
 | GET | `/api/recruiter/jobs/:id` | recruiter | Jobs | live | One job |

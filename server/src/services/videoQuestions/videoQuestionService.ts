@@ -17,6 +17,9 @@ export interface VideoQuestionDeps {
 interface Video { videoId: string; title: string; channel: string; duration: string; embedUrl: string; thumbnail?: string }
 interface QuestionInput { atSeconds: number; text: string; options: string[]; correctIndex: number; explanation: string; active?: boolean }
 
+/** Model-written and not yet approved or rejected: invisible to students. */
+const PENDING = { source: 'ai', review: { $in: [null, 'pending'] } } as const;
+
 /** How many questions a video gets when the model fills it. */
 export const QUESTIONS_PER_VIDEO = 5;
 
@@ -110,7 +113,7 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
     const [on, switches, rows, mine] = await Promise.all([
       globalOn(),
       deps.switches.find({ _id: { $in: ids } }).lean(),
-      deps.questions.find({ videoId: { $in: ids }, topicSlug: slug, active: true }).sort({ atSeconds: 1 }).lean(),
+      deps.questions.find({ videoId: { $in: ids }, topicSlug: slug, active: true, $or: [{ source: 'admin' }, { review: 'approved' }] }).sort({ atSeconds: 1 }).lean(),
       deps.answers.find({ learnerId, topicSlug: slug }).lean()
     ]);
     const off = new Set(switches.filter((s) => !s.enabled).map((s) => String(s._id)));
@@ -137,7 +140,7 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
   /** The first answer counts. Asking again returns the stored result, so refreshing cannot change a score. */
   async function answer(learnerId: string, questionId: string, chosenIndex: number) {
     const q = await deps.questions.findById(oid(questionId)).lean();
-    if (!q || !q.active) throw notFound('Question not found');
+    if (!q || !q.active || (q.source !== 'admin' && q.review !== 'approved')) throw notFound('Question not found');
     const correct = chosenIndex === q.correctIndex;
     const existing = await deps.answers.findOneAndUpdate(
       { learnerId, questionId: q._id },
@@ -149,11 +152,12 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
 
   // ----- admin side -----
 
-  function adminView(q: { _id: unknown; topicSlug: string; videoId: string; atSeconds: number; text: string; options: string[]; correctIndex: number; explanation?: string | null; active: boolean; source?: string | null; basis?: string | null }, stats?: { answered: number; correct: number }) {
+  function adminView(q: { _id: unknown; topicSlug: string; videoId: string; atSeconds: number; text: string; options: string[]; correctIndex: number; explanation?: string | null; active: boolean; source?: string | null; basis?: string | null; review?: string | null }, stats?: { answered: number; correct: number }) {
     return {
       id: String(q._id), topicSlug: q.topicSlug, videoId: q.videoId, atSeconds: q.atSeconds, text: q.text, options: q.options,
       correctIndex: q.correctIndex, explanation: q.explanation ?? '', active: q.active, source: (q.source === 'ai' ? 'ai' : 'admin') as 'ai' | 'admin',
       basis: (q.basis === 'transcript' || q.basis === 'title' ? q.basis : null) as 'transcript' | 'title' | null,
+      review: (q.source === 'admin' ? 'approved' : q.review ?? 'pending') as 'pending' | 'approved' | 'rejected',
       answered: stats?.answered ?? 0, correct: stats?.correct ?? 0
     };
   }
@@ -168,10 +172,11 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
       globalOn()
     ]);
     const per = new Map(counts.map((c) => [c._id, c.n]));
+    const pending = await deps.questions.countDocuments(PENDING);
     const items = rows.map((t) => ({ slug: t.slug, title: t.title, category: t.category, videos: (t.videos ?? []).length, questions: per.get(t.slug) ?? 0 }));
     return {
       globalOn: on, items,
-      totals: { topics: items.length, videos: items.reduce((n, i) => n + i.videos, 0), questions: items.reduce((n, i) => n + i.questions, 0) }
+      totals: { topics: items.length, videos: items.reduce((n, i) => n + i.videos, 0), questions: items.reduce((n, i) => n + i.questions, 0), pending }
     };
   }
 
@@ -280,13 +285,13 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
     if (!parsed) throw new HttpError(502, 'BAD_MODEL_REPLY', 'The model did not return usable questions. Try again.');
     if (old) {
       const { atSeconds: _ignored, ...fresh } = parsed[0]!;
-      const doc = await deps.questions.findByIdAndUpdate(old._id, { $set: { ...fresh, source: 'ai', basis: 'title' } }, { new: true }).lean();
+      const doc = await deps.questions.findByIdAndUpdate(old._id, { $set: { ...fresh, source: 'ai', basis: 'title', review: 'pending' } }, { new: true }).lean();
       await deps.answers.deleteMany({ questionId: old._id });
       return [adminView(doc!)];
     }
     const ordered = transcript ? [...parsed].sort((a, b) => (a.atSeconds ?? 0) - (b.atSeconds ?? 0)) : parsed;
     const times = transcript ? chooseTimes(ordered.map((q) => q.atSeconds), Math.max(total, transcript.lastSecond), count) : spacedTimes(total, count);
-    const docs = await deps.questions.insertMany(ordered.map(({ atSeconds: _a, ...q }, i) => ({ ...q, topicSlug: topic.slug, videoId: video.videoId, atSeconds: times[i]!, active: true, source: 'ai', basis: transcript ? 'transcript' : 'title' })));
+    const docs = await deps.questions.insertMany(ordered.map(({ atSeconds: _a, ...q }, i) => ({ ...q, topicSlug: topic.slug, videoId: video.videoId, atSeconds: times[i]!, active: true, source: 'ai', review: 'pending', basis: transcript ? 'transcript' : 'title' })));
     return docs.map((d) => adminView(d.toObject()));
   }
 
@@ -296,7 +301,42 @@ export function createVideoQuestionService(deps: VideoQuestionDeps) {
     return { scope: input.scope === 'global' ? 'global' : id, enabled: input.enabled };
   }
 
-  return { forTopic, answer, topicsList, adminTopic, create, update, remove, generate, setSwitch };
+  async function pending(q: { q?: string; page: number; pageSize: number }) {
+    let filter: Record<string, unknown> = { ...PENDING };
+    if (q.q) {
+      const re = new RegExp(q.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      const slugs = (await deps.topics.find({ title: re }, { slug: 1 }).limit(200).lean()).map((t) => t.slug);
+      filter = { ...filter, $or: [{ text: re }, { topicSlug: { $in: slugs } }] };
+    }
+    const [total, rows] = await Promise.all([
+      deps.questions.countDocuments(filter),
+      deps.questions.find(filter).sort({ topicSlug: 1, videoId: 1, atSeconds: 1 }).skip((q.page - 1) * q.pageSize).limit(q.pageSize).lean()
+    ]);
+    const topics = await deps.topics.find({ slug: { $in: [...new Set(rows.map((r) => r.topicSlug))] } }, { slug: 1, title: 1, videos: 1 }).lean();
+    const by = new Map(topics.map((t) => [t.slug, t]));
+    return {
+      total, page: q.page, pageSize: q.pageSize,
+      items: rows.map((r) => {
+        const t = by.get(r.topicSlug);
+        return {
+          id: String(r._id), topicSlug: r.topicSlug, topicTitle: t?.title ?? r.topicSlug, videoId: r.videoId,
+          videoTitle: (t?.videos ?? []).find((v) => v.videoId === r.videoId)?.title ?? '', atSeconds: r.atSeconds, text: r.text, options: r.options,
+          correctIndex: r.correctIndex, explanation: r.explanation ?? '', basis: (r.basis === 'transcript' || r.basis === 'title' ? r.basis : null) as 'transcript' | 'title' | null
+        };
+      })
+    };
+  }
+
+  /** Approve or reject chosen questions, or every pending one. Rejected questions are also switched off. */
+  async function review(input: { ids?: string[]; all?: boolean; decision: 'approve' | 'reject' }, actor: { userId: string; label: string }, audit: { create: (d: Record<string, unknown>) => Promise<unknown> }) {
+    const filter = input.all ? { ...PENDING } : { _id: { $in: (input.ids ?? []).filter((i) => Types.ObjectId.isValid(i)).map((i) => new Types.ObjectId(i)) }, source: 'ai' };
+    const set = input.decision === 'approve' ? { review: 'approved' } : { review: 'rejected', active: false };
+    const res = await deps.questions.updateMany(filter, { $set: set });
+    await audit.create({ actorUserId: actor.userId, actor: actor.label, action: 'review-questions', target: `${input.decision} ${res.modifiedCount} video question(s)${input.all ? ' (all pending)' : ''}` });
+    return { changed: res.modifiedCount, pending: await deps.questions.countDocuments(PENDING) };
+  }
+
+  return { forTopic, answer, pending, review, topicsList, adminTopic, create, update, remove, generate, setSwitch };
 }
 
 export type VideoQuestionService = ReturnType<typeof createVideoQuestionService>;

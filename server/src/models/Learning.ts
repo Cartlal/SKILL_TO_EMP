@@ -94,7 +94,9 @@ const videoQuestionSchema = new Schema(
     active: { type: Boolean, default: true },
     source: { type: String, enum: ['ai', 'admin'], default: 'admin' },
     /** What the model read: the video's captions, or only its title when there were none. */
-    basis: { type: String, enum: ['transcript', 'title'], default: null }
+    basis: { type: String, enum: ['transcript', 'title'], default: null },
+    /** Model-written questions start 'pending'; students see only approved ones (and hand-written ones). */
+    review: { type: String, enum: ['pending', 'approved', 'rejected'], default: undefined }
   },
   { versionKey: false, timestamps: true }
 );
