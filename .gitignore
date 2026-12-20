@@ -13,3 +13,4 @@ server/keys/*
 
 # Rust build output
 desktop/target/
+server/*.traineddata
