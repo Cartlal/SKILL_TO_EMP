@@ -43,6 +43,15 @@ export function createPlatformController(s: Services) {
     learnStart: asyncHandler(async (req, res) => ok(res, await s.learning.startCheck(await learner(req), p(req, 'slug')), 201)),
     learnCheck: asyncHandler(async (req, res) => ok(res, await s.learning.get(await learner(req), p(req, 'id')))),
     learnAnswer: asyncHandler(async (req, res) => ok(res, await s.learning.answer(await learner(req), p(req, 'id'), req.body as { stage: 1 | 2; text: string }))),
+    videoQuestionsFor: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.forTopic(await learner(req), p(req, 'slug')))),
+    videoAnswer: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.answer(await learner(req), p(req, 'id'), (req.body as { chosenIndex: number }).chosenIndex))),
+    vqTopics: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.topicsList(req.query as { q?: string; category?: string }))),
+    vqTopic: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.adminTopic(p(req, 'slug')))),
+    vqCreate: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.create(req.body), 201)),
+    vqUpdate: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.update(p(req, 'id'), req.body))),
+    vqDelete: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.remove(p(req, 'id')))),
+    vqGenerate: asyncHandler(async (req, res) => ok(res, { questions: await s.videoQuestions.generate(req.body) }, 201)),
+    vqSwitch: asyncHandler(async (req, res) => ok(res, await s.videoQuestions.setSwitch(req.body))),
     learnProgress: asyncHandler(async (req, res) => ok(res, await s.learning.progress(await learner(req)))),
 
     // Desktop exam app

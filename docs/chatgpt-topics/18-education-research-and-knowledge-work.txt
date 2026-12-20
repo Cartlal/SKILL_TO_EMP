@@ -1,0 +1,85 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Education, Research and Knowledge Work
+
+1. TOPIC: Finding and evaluating academic sources
+   topicSlug: finding-and-evaluating-academic-sources
+   - videoId: sarLN4m1TLU | 5:09 | Finding and Evaluating Sources: Search Smarter and Read Laterally | WRIT-101 Lesson 6
+   - videoId: Fm0MpfKIs5w | 10:14 | Evaluating Sources & Fact Checking: Crash Course Scientific Thinking #6
+   - videoId: nnPP3l-5uFk | 3:09 | Finding and Evaluating Scholarly Articles
+
+2. TOPIC: Reading research papers
+   topicSlug: reading-research-papers
+   - videoId: 733m6qBH-jI | 1:04:48 | Stanford CS230: Deep Learning | Autumn 2018 | Lecture 8 - Career Advice / Reading Research Papers
+   - videoId: pNIe5Uf_nAE | 11:12 | How To Read A Research Paper ?
+   - videoId: _0fXi0MA3Uo | 15:16 | STOP Highlighting - Read Research Papers Like a PhD
+
+3. TOPIC: Research questions, methods and ethics
+   topicSlug: research-questions-methods-and-ethics
+   - videoId: 3pjilybtP8g | 8:56 | What Are RESEARCH ETHICS? The 4 Ethical Considerations Explained Simply (With Examples)
+   - videoId: 5P3vVt9SEjc | 12:46 | 4. "Ethical Issues In Research" from Research Methodology Subject
+   - videoId: mtLPd2u4DiA | 7:13 | Research Ethics | Ethics in Research
+
+4. TOPIC: Surveys, interviews and observation
+   topicSlug: surveys-interviews-and-observation
+   - videoId: eWcipk0hjAo | 11:19 | Primary Data Collection Part-1 Survey Interview Observation || Dr. Dhaval Maheta
+   - videoId: XYhpGuAO1z4 | 1:15 | Surveys, Interviews and Observation Explained Simply
+   - videoId: _F0p6hObMiI | 6:40 | Data Collection I: Surveys, Interviews, Observations (COM1110 English Communication Skills)
+
+5. TOPIC: Data collection and analysis
+   topicSlug: data-collection-and-analysis
+   - videoId: GmmO6T-2Dfg | 27:02 | Data Collection | Methods Of Data Collection | Primary & Secondary Data | Research Methodology | 13
+   - videoId: q17s84ADGfA | 5:17 | Research Design: Choosing your Data Collection Methods | Scribbr 🎓
+   - videoId: lm6tyjPk7V4 | 10:15 | Analytics Explained: Data Collection & Analysis Basics
+
+6. TOPIC: Referencing and citation styles
+   topicSlug: referencing-and-citation-styles
+   - videoId: U3ntLOPqCpg | 6:45 | Citation and Referencing for beginners
+   - videoId: uOdFjgielKE | 4:55 | Citation Basics (MLA, APA & Chicago)
+   - videoId: LpYvhQnRoPc | 3:25 | Citation vs Reference | Citation | Referencing for beginners
+
+7. TOPIC: Academic writing and technical reports
+   topicSlug: academic-writing-and-technical-reports
+   - videoId: dyHh4QghJEg | 9:20 | Guide to Technical Report Writing for Engineers
+   - videoId: QJ3bZeF1AKg | 5:30 | Technical Reports
+   - videoId: 860LtRxP3rw | 8:49 | Report Writing | How to write a Report | Format | Example | Blood Donation Camp
+
+8. TOPIC: Literature reviews and evidence synthesis
+   topicSlug: literature-reviews-and-evidence-synthesis
+   - videoId: IbxK7Xvu3QM | 13:16 | Evidence synthesis: The foundation of evidence-based practice and research
+   - videoId: c-Gu0JK5GK4 | 9:20 | Rapid Reviews and the methodological rigor of evidence synthesis
+   - videoId: nZR0xQmZVQg | 3:30 | What is evidence synthesis and why does it matter for healthcare?
+
+9. TOPIC: Teaching, tutoring and explaining concepts
+   topicSlug: teaching-tutoring-and-explaining-concepts
+   - videoId: NcLGvYQfugY | 4:15 | How to Structure a Tutoring Session (online or in-person)
+   - videoId: R2UPsWgNH2c | 5:45 | Teach US Students from India? Complete Guide to the Ruvimo Math Tutor Job
+   - videoId: vrU6YJle6Q4 | 15:06 | What makes a good teacher great? | Azul Terronez | TEDxSantoDomingo
+
+10. TOPIC: Creating learning materials
+   topicSlug: creating-learning-materials
+   - videoId: _7daOgtToPs | 11:27 | Power Point Tips  for Creating Learning and Teaching Materials
+   - videoId: ciqWRYgukqw | 14:07 | Teaching Learning Materials in English Pedagogy || English Pedagogy for Cg Teacher/Kvs/Ctet 2022
+   - videoId: KCOWdJsmebQ | 52:13 | Chapter 12 | Low-Cost TLM | Making and Using Teaching Learning Materials | English Pedagogy | CGTET
+
+11. TOPIC: Knowledge management and documentation
+   topicSlug: knowledge-management-and-documentation
+   - videoId: -XPbfsl3WGo | 9:58 | Knowledge Management - Explained in 10 Minutes
+   - videoId: 4jHDF-YjPRM | 3:06 | Knowledge Management Explained in 3 minutes
+   - videoId: 3_eI5r55XhU | 8:31 | What is Knowledge Management?
+
+12. TOPIC: Scientific reasoning and reproducibility
+   topicSlug: scientific-reasoning-and-reproducibility
+   - videoId: vY9mGJQFdyE | 13:08 | The reproducibility crisis and other problems in science | John Ioannidis
+   - videoId: 89jcqQxZ07U | 8:48 | AR1T3W10 Demystifying Sci Reports  Grade 7 Research I Term 3 Week 10
+   - videoId: yi0hwFDQTSQ | 8:39 | The Scientific Method: Steps, Examples, Tips, and Exercise

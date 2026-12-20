@@ -1,0 +1,67 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Global and Intercultural Readiness
+
+1. TOPIC: Working with people from different backgrounds
+   topicSlug: working-with-people-from-different-backgrounds
+   - videoId: SIbUS2tGgFw | 6:21 | Merge Node Problems? - DaVinci Resolve Fusion Foregrounds and Backgrounds Explained for Beginners
+   - videoId: yv5nNY6VTPI | 7:40 | Background Verification Process Explained | BGV Checks in MNC | HR Explains
+   - videoId: VqBGdjWKbog | 7:16 | Explaining Energy Work to a Person With a Religious Background
+
+2. TOPIC: Time zones and remote collaboration
+   topicSlug: time-zones-and-remote-collaboration
+   - videoId: X1tC-Nmbo6A | 5:15 | Brief Explanation of USA Time Zones (EST, CST, MST, PST, Alaska & Hawaii)
+   - videoId: y6ufKFReUyo | 2:33 | How to Schedule a Meeting in Microsoft Teams for Different Time Zones (2026)
+   - videoId: 7_58DHax2NI | 10:31 | C5M1L7 Remote Management Leading distributed teams across time zones
+
+3. TOPIC: Cultural awareness and respectful communication
+   topicSlug: cultural-awareness-and-respectful-communication
+   - videoId: TyqSdmJeCro | 2:06 | Cultural diversity in communication
+   - videoId: SEmnpgc4qBM | 11:08 | Cultural Awareness | Shannon Wellwood | TEDxDaresSalaamIntlAcademy
+   - videoId: sg_YIqqprB4 | 2:13 | The importance of intercultural awareness | Mynd & Testo
+
+4. TOPIC: International business etiquette
+   topicSlug: international-business-etiquette
+   - videoId: qWbWL0l3ySk | 1:47 | Business Etiquette Basics
+   - videoId: -AZUno-PEys | 6:45 | Business Etiquette for the Workplace: 3 Things Every Professional Should Know!
+   - videoId: PuMX30xZktE | 10:34 | 10 Workplace Etiquettes Rules To Succeed in your Career | Office Success Tips by Mehar Sindhu Batra
+
+5. TOPIC: Professional English and clear written communication
+   topicSlug: professional-english-and-clear-written-communication
+   - videoId: L5qXD9jU_i8 | 10:15 | Learn Professional Communication in 10 minutes | CorporateCommunication simplified 
+   - videoId: mQLEocJCDtE | 3:40 | Written Communication
+   - videoId: gFXE9n7hrOI | 1:01:08 | 1-HOUR LESSON - Improve Your Writing ✍️ (Academic, Professional, & Descriptive)
+
+6. TOPIC: Global technology and industry trends
+   topicSlug: global-technology-and-industry-trends
+   - videoId: EKOU3JWDNLI | 9:11 | The unhinged world of tech in 2026...
+   - videoId: 5dgpcQXq1eo | 20:43 | Gartner's Top Tech Trends for 2026 | Live From IT Symposium/Xpo
+   - videoId: S-eWXJL54ro | 2:35 | The Future of Retail Technology: Key Shifts and Trends in 2026
+
+7. TOPIC: Sustainability and global development challenges
+   topicSlug: sustainability-and-global-development-challenges
+   - videoId: jfsWI8XgQyo | 3:50 | BIC: Two minutes to understand sustainable development
+   - videoId: DVCNPhgC5wE | 2:43 | What Is Sustainable Development? | Its Importance.
+   - videoId: iFQfTYw5WOo | 5:54 | Sustainable Development - Meaning, Principles and Goals
+
+8. TOPIC: Working across distributed teams
+   topicSlug: working-across-distributed-teams
+   - videoId: YTWOGxvAmYo | 17:28 | How to Work  With Distributed Teams
+   - videoId: zZq55G1Hl4s | 1:29:25 | Remote Teams Explained: How Distributed Businesses Really Work | Full Audiobook
+   - videoId: 1BLf822KNRw | 45:31 | Distributed teams that actually work by Bertrand Delacretaz
+
+9. TOPIC: Understanding international roles and mobility requirements
+   topicSlug: understanding-international-roles-and-mobility-requirements
+   - videoId: au8uIfZRTfg | 6:24 | Sample Interview Questions for Global Mobility Specialist with Answers
+   - videoId: xPMP9NXmqy0 | 4:45 | No LMIA? Canada International Mobility Program Explained 🇨🇦 | 2026 Guide
+   - videoId: XP2sWHDpQ8M | 1:05 | Global Mobility Team Explained: What They Do and Why Every Growing Company Needs One

@@ -1,0 +1,91 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Professional Tools To Recognise
+
+1. TOPIC: Documents, spreadsheets, slides and calendars
+   topicSlug: documents-spreadsheets-slides-and-calendars
+   - videoId: kX8deC_eWgs | 1:52:49 | Complete Google Workspace Tutorial - Google Drive, Google Docs, Google Sheets, Google Slides...
+   - videoId: h9UrHBzw0H8 | 1:18:24 | Google Drive for Beginners - The Complete Course - Including Docs, Sheets, Forms, and Slides
+   - videoId: 7fMUnTPvDvM | 8:40 | Tips on using Google Docs, Sheets, and Slides Professionally on 2024 iPad Pro!
+
+2. TOPIC: Email, chat and video meetings
+   topicSlug: email-chat-and-video-meetings
+   - videoId: izvBBVY_InI | 24:44 | Zoom Workplace: In-Depth Tutorial 2026 (Video Meetings, Team Chat, Email, Whiteboards, and AI tools)
+   - videoId: VDDPoYOQYfM | 9:47 | 🏫 Microsoft Teams Tutorial in 10 min
+   - videoId: vaeFzrIc9HU | 15:35 | How to Use Microsoft Teams (Full Tutorial)
+
+3. TOPIC: Task boards and project management tools
+   topicSlug: task-boards-and-project-management-tools
+   - videoId: UFEobJtl_oo | 12:03 | Azure DevOps - GETTING STARTED with managing PROJECT REQUIREMENTS - Tutorial for beginners
+   - videoId: 7MDWfAsrrtw | 3:21 | Kanban Tutorial: How to Setup a Kanban Board | Project Management | Productivity Tools | Ed Tchoi
+   - videoId: mHmysNB2ZE8 | 50:23 | ClickUp Tutorial for Project Management (FREE COURSE!)
+
+4. TOPIC: Git platforms and issue trackers
+   topicSlug: git-platforms-and-issue-trackers
+   - videoId: VIBWdLLq9kQ | 1:22:09 | Git and GitHub Tutorial in Tamil | The Ultimate Guide to VC, Branching, Merging & Pull Request.
+   - videoId: ya4t1XXYquk | 9:43 | #9 - Git & GitHub Tutorial for Beginners - How to ignore files and folder from git tracking
+   - videoId: c67GaAkf1BE | 7:58 | How to use GitHub issues and projects | GitHub for Beginners
+
+5. TOPIC: IDEs, terminals and debugging tools
+   topicSlug: ides-terminals-and-debugging-tools
+   - videoId: 7qZBwhSlfOo | 17:01 | How to Use a Debugger - Debugger Tutorial
+   - videoId: 3HiLLByBWkg | 13:00 | Getting Started with Debugging in VS Code (Official Beginner Guide)
+   - videoId: x7e-HfifFoY | 14:40 | Master IntelliJ Debugging: Essential Tips & Tricks for Efficient Debugging
+
+6. TOPIC: SQL clients and database tools
+   topicSlug: sql-clients-and-database-tools
+   - videoId: 2VQMI4ZvtA4 | 13:46 | SSMS Tutorial (SQL Server Management Studio) - Feature Demonstration
+   - videoId: OEE4xR10Ubo | 22:54 | SQL Tutorial 2: Installing MySQL, Working with SQL Workbench & Command Line Clients
+   - videoId: h0nxCDiD-zg | 44:57 | SQL Tutorial for Beginners
+
+7. TOPIC: Design and prototyping tools
+   topicSlug: design-and-prototyping-tools
+   - videoId: 1ucLq6JTxac | 6:06 | Figma Prototype Tutorial for Beginners
+   - videoId: v1UKB-0EUhQ | 11:42 | Figma UX tutorial for beginners - Prototype
+   - videoId: uQsyobT2Rv8 | 15:28 | Master Figma UI Design in 15 Minutes | This Tutorial Is For You!
+
+8. TOPIC: BI and data visualisation tools
+   topicSlug: bi-and-data-visualisation-tools
+   - videoId: 9tF1IrfLflg | 11:15 | Your first 10 minutes of Power BI - A no-nonsense getting started tutorial for beginners
+   - videoId: 6cV3OwFrOkk | 44:59 | Power Bi tutorial for Beginners | Power BI Dashboard Project in Hindi | Power Bi Course 2023
+   - videoId: tNLp_JVipoQ | 16:11 | Learn Tableau in 15 minutes and create your first report (FREE Sample Files)
+
+9. TOPIC: Cloud platforms and deployment tools
+   topicSlug: cloud-platforms-and-deployment-tools
+   - videoId: M988_fsOSWo | 6:24 | Cloud Computing In 6 Minutes | What Is Cloud Computing? | Cloud Computing Explained | Simplilearn
+   - videoId: J9JbzsufemE | 5:37 | Learn How Companies Deploy Code to Production Environment [In 5 Mins!]
+   - videoId: Nzv-tzU-UAw | 21:52 | AWS Tutorial for Beginners – Step-by-Step Guide to Cloud Computing
+
+10. TOPIC: CRM, ERP and help-desk platforms
+   topicSlug: crm-erp-and-help-desk-platforms
+   - videoId: sQD7kaZ5h0s | 6:43 | What Is CRM? | Introduction To CRM Software| CRM Projects For Beginners | CRM 2022 | Simplilearn
+   - videoId: T9tnDlEvlQg | 3:20:06 | HubSpot CRM FULL Beginners Tutorial 2026 | Complete Training Course
+   - videoId: g1AZ-EtD6Nw | 31:44 | Ticketing System Guide for IT Support with Hands-on Ticket Labs
+
+11. TOPIC: Documentation and knowledge-base tools
+   topicSlug: documentation-and-knowledge-base-tools
+   - videoId: mkBAOzSIcCU | 3:27 | The 8 Best Knowledge Base Tools for Smarter Team Documentation
+   - videoId: PPo5HmHOgcc | 12:09 | Outline: Free Open Source Team Knowledge Base & Wiki
+   - videoId: TkNrzJAnKa8 | 2:06 | WikiFix for Confluence: A First Look at Knowledge Base Quality
+
+12. TOPIC: AI assistants and automation platforms
+   topicSlug: ai-assistants-and-automation-platforms
+   - videoId: JtdUgJGI_Oo | 19:43 | Zapier AI Tutorial for Beginners: Automation Made Simple 🟧
+   - videoId: uaEXcgBpLbo | 27:28 | AI Automation Full Course for Beginners 2026
+   - videoId: 5TxSqvPbnWw | 1:50:23 | How to Build & Sell AI Automations: Ultimate Beginner’s Guide
+
+13. TOPIC: Security, backup and monitoring tools
+   topicSlug: security-backup-and-monitoring-tools
+   - videoId: iCo62_W8rVc | 35:01 | Commvault Backup Tool: Easy Monitoring & Management Overview
+   - videoId: gzBXFnfvoXo | 2:07:58 | Azure Master Class v2 - Module 10 - Monitoring & Security
+   - videoId: oKW-CpcU6lI | 2:59 | How to Backup WhatsApp AND Monitor Activity with FamiGuard for WhatsApp (2025 Guide)

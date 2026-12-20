@@ -31,3 +31,4 @@ export * from './admin.js';
 export * from './integrity.js';
 export * from './spotcheck.js';
 export * from './learning.js';
+export * from './videoQuestions.js';

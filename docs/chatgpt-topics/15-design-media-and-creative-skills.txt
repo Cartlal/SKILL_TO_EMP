@@ -1,0 +1,97 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Design, Media and Creative Skills
+
+1. TOPIC: Visual design principles: hierarchy, contrast, alignment and spacing
+   topicSlug: visual-design-principles-hierarchy-contrast-alignment-and-spacing
+   - videoId: EVeqs9dTgno | 2:59 | Graphic Design Principles 2026 Explained: Balance, Contrast, Hierarchy, and More
+   - videoId: JymLoJopwf8 | 31:54 | Alignment and Spacing | Basic Principles of Graphic Design [Ep. 02]
+   - videoId: uI6TFF_YO3M | 15:43 | Graphic Design Hierarchy Explained | Make Your Designs Easy to Read
+
+2. TOPIC: Typography, colour and layout
+   topicSlug: typography-colour-and-layout
+   - videoId: Ip4iE8-nFzE | 8:40 | 6 Font & Typography Principles every Video Editor should Know
+   - videoId: AXpxZMRM1EY | 13:30 | The ULTIMATE Guide To Typography For Beginners
+   - videoId: H6VTzP2rq94 | 3:05 | Hierarchy in Design: Typography, Scale & Layout Explained
+
+3. TOPIC: Figma or equivalent interface design tools
+   topicSlug: figma-or-equivalent-interface-design-tools
+   - videoId: uQsyobT2Rv8 | 15:28 | Master Figma UI Design in 15 Minutes | This Tutorial Is For You!
+   - videoId: 3PaN7XHb2eg | 8:59 | 11 Figma Alternatives (For UI Design)
+   - videoId: RNmbN-r84ms | 2:11 | What is Figma | Figma Explained in 2 Minutes | UI UX Tutorial | Intellipaat
+
+4. TOPIC: Image editing and illustration
+   topicSlug: image-editing-and-illustration
+   - videoId: 3NBKRywEbNs | 9:43 | Adobe Illustrator for Beginners: Get Started in 10 Minutes
+   - videoId: QdoK1aFPL7Y | 7:17 | How I Made This INSANE Brutalism Poster! (Photoshop Tutorial)
+   - videoId: 2tK6CbnG0Oc | 3:34 | Dripping Effect - Photo Editing tutorial - Photoshop
+
+5. TOPIC: Video editing and basic production
+   topicSlug: video-editing-and-basic-production
+   - videoId: 88uui1brOCI | 13:00 | Post-Production: Basic Editing Workflow | Low-Budget Filmmaking
+   - videoId: oC3gXr1s_aU | 6:21 | Total Beginner’s Guide to Video Editing
+   - videoId: cJh6SPUQihI | 1:02:04 | The Process of Editing and Producing Short Videos
+
+6. TOPIC: Photography, lighting and composition
+   topicSlug: photography-lighting-and-composition
+   - videoId: HBWYieo5RmU | 8:44 | Learn 42 Composition Techniques in 8 Minutes
+   - videoId: tyVrCznvNXM | 9:43 | Photography Composition - Beginner Photography Tutorial
+   - videoId: 8XBYt-_U4WE | 20:38 | Learn 20 Photo Composition Techniques in JUST 20 Minutes!
+
+7. TOPIC: Audio recording and editing
+   topicSlug: audio-recording-and-editing
+   - videoId: HhM3Q9ir11Q | 8:46 | Master Audio Editing Basics in Under 10 mins! | The Ultimate Audacity Guide for Beginners
+   - videoId: puwung0EtnQ | 8:03 | PROFESSIONAL Audio in ANY Mobile in 8 Minutes | Audio Editing in Phone
+   - videoId: ikoRIjEYcdY | 8:25 | Record and Edit HD Quality Audio on Mobile Like a Pro! ಕನ್ನಡ
+
+8. TOPIC: Presentation and infographic design
+   topicSlug: presentation-and-infographic-design
+   - videoId: OZKTzpbnGOA | 5:57 | Animated PowerPoint Infographic Slide Design Tutorial
+   - videoId: H-7W9eSqtv8 | 12:41 | 2.PowerPoint Animation Step-By-Step Tutorial | 8 Step Infographic Design | @Infographicsproject
+   - videoId: h7YXjpPoegY | 7:08 | How to Generate Stunning Infographic 😎 in ONE Click (Text to Infographic)
+
+9. TOPIC: Content writing, copywriting and storytelling
+   topicSlug: content-writing-copywriting-and-storytelling
+   - videoId: mcnhDvavxzw | 11:27 | Content Writing for Beginners: 7 Steps
+   - videoId: OQDvKf-27vs | 15:05 | Content Writing for Beginners ✍️ | Become a Content Writer
+   - videoId: t5Z-Q1bg1tU | 11:14 | How To Become A Master Storyteller
+
+10. TOPIC: Social media content planning
+   topicSlug: social-media-content-planning
+   - videoId: rl9ZtPKEdRg | 16:26 | 1 month of content in 1 hour | Updated guide to content batching & planning + free content calendar!
+   - videoId: OIjZRsWYjNc | 21:59 | How to Plan 31 Days of Content in 6 Days (Without Burning Out)
+   - videoId: lZiRzZu_eco | 0:11 | Free Social Media Content Template in Google Sheets
+
+11. TOPIC: Branding and identity systems
+   topicSlug: branding-and-identity-systems
+   - videoId: y_2P5o_msuo | 31:05 | How To ACTUALLY Design a Brand Identity (Full Guide 2026)
+   - videoId: sO4te2QNsHY | 3:49 | What Is Branding? 4 Minute Crash Course.
+   - videoId: 1NRRhpuJP9I | 23:37 | How to Design a Brand Identity from Scratch | Full Design Process
+
+12. TOPIC: Accessibility in visual and digital content
+   topicSlug: accessibility-in-visual-and-digital-content
+   - videoId: gQ_hawiZmsI | 15:26 | Accessibility in eLearning: How to Create Accessible Courses (WCAG Basics)
+   - videoId: DVdxhnpJUlk | 47:52 | Accessibility for Digital Content | Manasi Vaidya | Students of UXD
+   - videoId: grrx2Lva7T0 | 2:41 | What is Digital Accessibility?
+
+13. TOPIC: Creative briefs, feedback and revision
+   topicSlug: creative-briefs-feedback-and-revision
+   - videoId: x3NojfNImrE | 10:31 | How to Write a Creative Brief That Ends the Revision Loop
+   - videoId: iBZAyzqNxeg | 1:02:34 | AI for Designers: How to Get Clearer Design Briefs with Fewer Revisions
+   - videoId: ZAOcNgFTIus | 0:17 | Rapid Revise
+
+14. TOPIC: Copyright, licensing and attribution
+   topicSlug: copyright-licensing-and-attribution
+   - videoId: nHg9uiw3DQg | 5:30 | Copyright: Creative Commons And Attribution
+   - videoId: jGTUHdadqJU | 3:47 | Attribution & Fair Use: Copyright in Open Education #1
+   - videoId: 3CVXim5xRS4 | 5:18 | How To Give Attribution To Creative Commons Video 2023

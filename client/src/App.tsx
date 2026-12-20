@@ -24,6 +24,8 @@ const Institution = lazy(() => import('./pages/institution/Institution'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 const ItemBank = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.ItemBank })));
 const Reviews = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.Reviews })));
+const Learn = lazy(() => import('./pages/learner/Learn'));
+const VideoQuestions = lazy(() => import('./pages/admin/VideoQuestions'));
 const AuditLog = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.AuditLog })));
 
 /** Sends signed-out users to sign in, and users of another role to their own home. The API checks again. */
@@ -60,6 +62,7 @@ export default function App() {
         <Route path="/verify/:id" element={<Verify />} />
 
         <Route path="/learner" element={page('learner', <Dashboard />)} />
+        <Route path="/learner/learn" element={page('learner', <Learn />)} />
         <Route path="/learner/onboarding" element={page('learner', <Onboarding />)} />
         <Route path="/learner/challenge" element={page('learner', <Challenge />)} />
         <Route path="/learner/result" element={page('learner', <Result />)} />
@@ -77,6 +80,7 @@ export default function App() {
         <Route path="/institution" element={page('institution', <Institution />)} />
 
         <Route path="/admin" element={page('admin', <Admin />)} />
+        <Route path="/admin/video-questions" element={page('admin', <VideoQuestions />)} />
         <Route path="/admin/items" element={page('admin', <ItemBank />)} />
         <Route path="/admin/reviews" element={page('admin', <Reviews />)} />
         <Route path="/admin/audit-log" element={page('admin', <AuditLog />)} />

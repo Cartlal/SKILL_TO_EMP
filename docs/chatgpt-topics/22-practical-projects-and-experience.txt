@@ -1,0 +1,85 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Practical Projects and Experience
+
+1. TOPIC: Build a small project that solves a real problem
+   topicSlug: build-a-small-project-that-solves-a-real-problem
+   - videoId: wcm-RJJX0gw | 5:38 | How to Think of Unique Project Ideas That Solve Real - Life Problems? | Software Engineer
+   - videoId: yVl_G-F7m8c | 53:00 | Python Projects for Beginners – Master Problem-Solving! 🚀
+   - videoId: Id7drI9TPkg | 16:43 | [HINDI] Top Cyber Security Projects for Your Resume | Solving Real Problems
+
+2. TOPIC: Complete a project from requirements to deployment or delivery
+   topicSlug: complete-a-project-from-requirements-to-deployment-or-delivery
+   - videoId: 8DcQirAELP0 | 8:02 | CI vs CD vs Continuous Deployment | Complete DevOps & CI/CD Explained
+   - videoId: HjXTSbXG1k8 | 7:35 | CI/CD | Continuous Integration | Delivery | Deployment
+   - videoId: Fi3_BjVzpqk | 5:33 | Introduction To Software Development LifeCycle | What Is Software Development? | Simplilearn
+
+3. TOPIC: Document the problem, approach, results and limitations
+   topicSlug: document-the-problem-approach-results-and-limitations
+   - videoId: WVv2jWXW0K4 | 9:43 | How To Read Research Papers Effectively | Prof. David Stuckler
+   - videoId: lgCNTuLBMK4 | 10:20 | A Beginners Guide To The Data Analysis Process
+   - videoId: OIxiqW596nw | 18:24 | How To Conduct A Systematic Review and Write-Up in 7 Steps (Using PRISMA, PICO and AI)
+
+4. TOPIC: Use version control or an equivalent change-tracking method
+   topicSlug: use-version-control-or-an-equivalent-change-tracking-method
+   - videoId: Yc8sCSeMhi4 | 7:16 | What Is Version Control? | Git Version Control | Version Control In Software Engineering|Simplilearn
+   - videoId: KP2QwqVJ4aY | 7:37:51 | JPA and Hibernate Full Course with Spring Boot (7.5 Hours)
+   - videoId: QlJaTGg_P0M | 1:14:36 | Jira Tutorial For Beginners 2026 | Jira Training | Jira Project Management | Jira | Simplilearn
+
+5. TOPIC: Work in a team with defined responsibilities
+   topicSlug: work-in-a-team-with-defined-responsibilities
+   - videoId: Gaqxv9AI6cI | 10:50 | 6 Steps to Define Roles & Responsibilities in a Team
+   - videoId: tWYIWvXej78 | 2:34 | How to Organize Your Team & Define Roles Job Description, Responsibilities, SOPs and KPIs | Piplhr
+   - videoId: PRh80RyT74I | 14:39 | Are you an ideal team player? | Patrick Lencioni | TEDxUniversityofNevada
+
+6. TOPIC: Participate in internships, volunteering or apprenticeships
+   topicSlug: participate-in-internships-volunteering-or-apprenticeships
+   - videoId: MifweBgu8KU | 1:45 | What is an Apprenticeship?
+   - videoId: VYt8j72KSGE | 18:49 | Apprenticeship at Google | Interview Process | Preparation Tips | Role Info #google #apprenticeships
+   - videoId: nf6tFpO29CM | 5:22 | Apprenticeship vs. Internship | Difference between Apprenticeship and Internship
+
+7. TOPIC: Join clubs, professional societies or community initiatives
+   topicSlug: join-clubs-professional-societies-or-community-initiatives
+   - videoId: h98HWppA3FQ | 3:53 | What is Corporate Social Responsibility (CSR)? CSR Explained - EDUCATIONLEAVES
+   - videoId: n8b2A7ThU4Y | 3:47 | How to Start a Community Project in 10 Steps
+   - videoId: fncWeC3w9qs | 4:43 | Whatsapp Communities | What are they and how do you use them?
+
+8. TOPIC: Participate in hackathons, competitions or case challenges
+   topicSlug: participate-in-hackathons-competitions-or-case-challenges
+   - videoId: vnmZAfIMNhA | 12:24 | All About Hackathons - How to Find, Participate & Win? 🔥
+   - videoId: YyJRXPY0Vyg | 5:33 | Hackathons, explained for beginners
+   - videoId: YwANe-1W8iU | 13:53 | How I Won 11 Hackathons | Complete Guide
+
+9. TOPIC: Contribute to open-source or community projects where appropriate
+   topicSlug: contribute-to-open-source-or-community-projects-where-appropriate
+   - videoId: CML6vfKjQss | 3:18 | Contributing to Open Source Can Change Your Life - Here’s How to Do It
+   - videoId: mklEhT_RLos | 2:29:31 | Contributing To Open Source – Beginner's Guide
+   - videoId: o6xikISiz2w | 33:25 | Open Source Crash Course - Beginner Guide to Open Source
+
+10. TOPIC: Create a portfolio with evidence, not just skill claims
+   topicSlug: create-a-portfolio-with-evidence-not-just-skill-claims
+   - videoId: o0V8GXdVAew | 7:15 | Crafting a Portfolio of Evidence: The Ultimate Guide
+   - videoId: R2OXFEqJs5o | 26:50 | Creating a Portfolio of Work that Passes and Impresses
+   - videoId: GTWdDiw6JUI | 15:23 | THE PORTFOLIO WEBSITE THAT GOT ME HIRED | How to Make An Impressive Portfolio With No Experience
+
+11. TOPIC: Collect feedback and improve the work
+   topicSlug: collect-feedback-and-improve-the-work
+   - videoId: wtl5UrrgU8c | 5:02 | The secret to giving great feedback | The Way We Work, a TED series
+   - videoId: ghg9q7ptPtg | 6:57 | Claude Code Review, explained
+   - videoId: q_O0QlISd_Y | 1:12 | How Does Artificial Intelligence (AI) Work? 🤖 5 Steps Explained Simply | AI for Beginners
+
+12. TOPIC: Measure outcomes: users, time saved, cost reduced or quality improved
+   topicSlug: measure-outcomes-users-time-saved-cost-reduced-or-quality-improved
+   - videoId: 49V-5Ock8LU | 18:57 | 18 Claude Code Token Hacks in 18 Minutes
+   - videoId: EssztxE9P28 | 14:59 | How to Optimize Token Usage in Claude Code
+   - videoId: MYWjAb0OrV0 | 6:18 | 10 Ways to Save Tokens in GitHub Copilot (Before Your Bill Explodes) | QA Automation Alchemist

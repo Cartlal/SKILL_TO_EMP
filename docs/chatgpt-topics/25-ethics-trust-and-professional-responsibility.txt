@@ -1,0 +1,73 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Ethics, Trust and Professional Responsibility
+
+1. TOPIC: Honesty in resumes, interviews and project claims
+   topicSlug: honesty-in-resumes-interviews-and-project-claims
+   - videoId: rAoo7X7V-Ps | 9:42 | Ex Google Recruiter Explains Why "Lying" On Your Resume Gets You Hired
+   - videoId: eGmZZFJ-8PY | 9:40 | Ex-Google Recruiter Explains: 6 Résumé Secrets That Get You Hired
+   - videoId: Z3YoARv_P6Q | 8:54 | Brutally Honest Resume Reviews: Fix These Mistakes or Stay Unemployed!
+
+2. TOPIC: Respecting confidentiality and private data
+   topicSlug: respecting-confidentiality-and-private-data
+   - videoId: 0aXIXozAsOE | 15:30 | Why Do I Care So Much About Privacy?
+   - videoId: fcnvS8fQQwM | 7:01 | Privacy and confidentiality (16)
+   - videoId: 7NQy2AUqgyU | 1:07 | ECSM 2020 - Be careful of your privacy online
+
+3. TOPIC: Secure handling of credentials and information
+   topicSlug: secure-handling-of-credentials-and-information
+   - videoId: BqekRTA6VCs | 9:40 | Secrets Management: Secure Credentials & Avoid Data Leaks
+   - videoId: fbSVgC8nGz4 | 4:33 | Authentication fundamentals: The basics | Microsoft Entra ID
+   - videoId: zt8Cocdy15c | 3:44 | System Design: How to store passwords in the database?
+
+4. TOPIC: Avoiding plagiarism and respecting intellectual property
+   topicSlug: avoiding-plagiarism-and-respecting-intellectual-property
+   - videoId: UqZJPuyK9VY | 2:14 | Understanding Intellectual Property (IP)
+   - videoId: zkWJAvg6_ME | 13:31 | Intellectual Property Rights (IPR), Meaning, Definition, Examples, Benefits of IPR, UPSC, NCERT, Bba
+   - videoId: 11WHYGIx68Q | 5:42 | What is Plagiarism?? Seven Common Questions answered about plagiarism!! #plagiarism #research
+
+5. TOPIC: Fairness, accessibility and inclusion
+   topicSlug: fairness-accessibility-and-inclusion
+   - videoId: p1pYKMiPpzU | 2:03 | Inclusion Explained: A Kid Friendly Explanation for Celebrating Differences and Building Belonging
+   - videoId: kEyjlqixq9c | 2:51 | Inclusion and Education: #AllmeansALL​
+   - videoId: maw6hmlNh44 | 4:12 | Equality Diversity & Inclusion in 2021 - WHAT'S IT ALL ABOUT?
+
+6. TOPIC: Responsible AI and human oversight
+   topicSlug: responsible-ai-and-human-oversight
+   - videoId: cnVyqxfiuKw | 8:41 | Responsible AI Oversight: Explainability & Transparency Controls | Module 3.5
+   - videoId: _U_B7V_8c6s | 3:21 | What is responsible AI?
+   - videoId: reNpxdOF1Fw | 20:59 | Responsible AI Governance | Why AI Needs Strong Laws & Guardrails | UPSC GS 3 Current Affairs
+
+7. TOPIC: Environmental and social impact
+   topicSlug: environmental-and-social-impact
+   - videoId: AkbGz3CYvqE | 2:27 | Environmental, Social and Governance (ESG) | Framework and Standards
+   - videoId: vh9BhpLx0D0 | 4:11 | Environmental and Social Impact Assessments | RAW Talks with Suzy H. Nikièma
+   - videoId: E2NKQR-rYvc | 2:49 | What is Environmental sustainability? #cleangreen: social sustainability
+
+8. TOPIC: Reporting risks and mistakes transparently
+   topicSlug: reporting-risks-and-mistakes-transparently
+   - videoId: -E-jfcoR2W0 | 5:29 | Risk and How to use a Risk Matrix
+   - videoId: 5G6gICvIhJc | 3:16 | BOI Reporting 2026: Last-Minute Checklist to Avoid the $500/Day Fine
+   - videoId: _uCmvfOhR_E | 59:58 | How to Present Cyber Security Risk to Senior Leadership | SANS Webcast
+
+9. TOPIC: Avoiding conflicts of interest
+   topicSlug: avoiding-conflicts-of-interest
+   - videoId: UH5r3EoM9cc | 4:44 | Ethics Illustrated: How to Avoid Conflicts of Interest
+   - videoId: hIeM_LxgdiU | 21:27 | Avoiding and Resolving Conflicts of Interest
+   - videoId: WCG1SZ9G5LA | 2:23 | Why Avoid a Conflict of Interest at Work?
+
+10. TOPIC: Professional accountability
+   topicSlug: professional-accountability
+   - videoId: XYmApZTIFiI | 3:01 | What is Professional Accountability?
+   - videoId: -wXV7ubfpQw | 30:01 | 19  Accountability in professional ethics
+   - videoId: JAd4WNbcs-s | 2:00 | Admitting You're Wrong at Work: Tips for Professional Accountability

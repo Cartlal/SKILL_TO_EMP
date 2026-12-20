@@ -1,0 +1,115 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Technical Career Foundations
+
+1. TOPIC: Programming logic, algorithms and data structures
+   topicSlug: programming-logic-algorithms-and-data-structures
+   - videoId: Z_c4byLrNBU | 1:15:03 | Data Structure and Algorithm Patterns for LeetCode Interviews – Tutorial
+   - videoId: 8hly31xKli0 | 5:22:09 | Algorithms and Data Structures Tutorial - Full Course for Beginners
+   - videoId: CBYHwZcbD-s | 4:00:15 | Data Structures and Algorithms Full Course 📈
+
+2. TOPIC: One general-purpose language (for example Python, Java, C++ or JavaScript)
+   topicSlug: one-general-purpose-language-for-example-python-java-c-or-javascript
+   - videoId: WHyOHQ_GkNo | 2:35 | Nim in 100 Seconds
+   - videoId: EjavYOFoJJ0 | 12:07 | C_01 Introduction to C Language | C Programming Tutorials
+   - videoId: 7kRXfGweJzk | 4:17 | The Purpose of Every Popular Programming Language
+
+3. TOPIC: Object-oriented and functional programming concepts
+   topicSlug: object-oriented-and-functional-programming-concepts
+   - videoId: fsVL_xrYO0w | 12:07 | Object Oriented vs Functional Programming with TypeScript
+   - videoId: pTB0EiLXUC8 | 7:34 | Object-Oriented Programming, Simplified
+   - videoId: bTv3qCtSR5c | 5:09 | Function Oriented vs Object Oriented Design Approach | Software Design Approaches
+
+4. TOPIC: Git, version control, branching and collaboration
+   topicSlug: git-version-control-branching-and-collaboration
+   - videoId: Uszj_k0DGsg | 40:42 | Git for Professionals Tutorial - Tools & Concepts for Mastering Version Control with Git
+   - videoId: 4GOa1eUccmQ | 19:57 | Snowflake Git Integration For Version Control And Collaboration
+   - videoId: GQQqf-C2ha4 | 31:32 | 3 Git Workflows Every Developer Should Know (And When to Use Each)
+
+5. TOPIC: Command line and shell basics
+   topicSlug: command-line-and-shell-basics
+   - videoId: QBWX_4ho8D4 | 20:24 | MASTERING Command Prompt Basics! | Tutorial
+   - videoId: 7fs1i7TAMck | 4:19 | 10 Basic Ubuntu Linux Commands Every Beginner Should Know
+   - videoId: uwAqEzhyjtw | 44:53 | Command Line Crash Course For Beginners | Terminal Commands
+
+6. TOPIC: Debugging, testing and code quality
+   topicSlug: debugging-testing-and-code-quality
+   - videoId: FbDSlEG-frY | 10:39 | Day 2: Error vs Defect vs Failure, Root Cause & Debugging | ISTQB CTFL | 30 Days of Testing
+   - videoId: 3uL5zpDqjbY | 4:02 | Python Testing & Debugging Final Project |Find Bugs, Test Code & Build Reliable Applications |Day137
+   - videoId: h74n-CxHsdA | 4:31 | 🔥Day 95 - Python Testing & Debugging Explained | Find and Fix Errors Like a Pro 🐍
+
+7. TOPIC: Data structures, algorithmic complexity and problem solving
+   topicSlug: data-structures-algorithmic-complexity-and-problem-solving
+   - videoId: jOMxKsUd6e0 | 5:43 | Time and Space Complexity explained in literally 5 minutes | Big O | Concepts made simple ep -1
+   - videoId: PwKv8fOcriM | 1:25:41 | Time & Space Complexity - DSA Series by Shradha Ma'am
+   - videoId: Z_c4byLrNBU | 1:15:03 | Data Structure and Algorithm Patterns for LeetCode Interviews – Tutorial
+
+8. TOPIC: Software development life cycle
+   topicSlug: software-development-life-cycle
+   - videoId: Fi3_BjVzpqk | 5:33 | Introduction To Software Development LifeCycle | What Is Software Development? | Simplilearn
+   - videoId: kSU2MPeptpM | 12:03 | SDLC Life Cycle for Beginners | Software Development Life Cycle with Real life example
+   - videoId: SbHI2b5y0Bw | 9:32 | SDLC Life Cycle Tutorial For Beginners
+
+9. TOPIC: Requirements gathering and software design
+   topicSlug: requirements-gathering-and-software-design
+   - videoId: SS3k1X6r7s0 | 4:06 | Software Requirement Gathering
+   - videoId: 5idGzKLf-W8 | 11:30 | Requirements Gathering Techniques & Template | TeamGantt
+   - videoId: JNLRXczA9Y0 | 10:17 | Software Requirements | Requirement Engineering | Feasibility Study, Elicitation, SRS, Validation
+
+10. TOPIC: APIs, HTTP, JSON and authentication concepts
+   topicSlug: apis-http-json-and-authentication-concepts
+   - videoId: GcVtElYa17s | 9:42 | API Authentication EXPLAINED! 🔐 OAuth vs JWT vs API Keys 🚀
+   - videoId: xJA8tP74KD0 | 6:12 | API Authentication: JWT, OAuth2, and More
+   - videoId: _lTECv25N2U | 6:33 | Every API Authentication Method Explained (Don’t Choose the Wrong One)
+
+11. TOPIC: Databases, SQL, data modelling and transactions
+   topicSlug: databases-sql-data-modelling-and-transactions
+   - videoId: hlGoQC332VM | 3:16:14 | SQL - Complete Course in 3 Hours | SQL One Shot using MySQL
+   - videoId: _jf7KZqne-8 | 3:40:58 | Database Design & Data Modeling Full Course For Beginners [2026]
+   - videoId: WXk7yDqsKxs | 11:08:49 | Harvard CS50’s Intro to Databases with SQL – Full University Course
+
+12. TOPIC: Networking: IP, DNS, routing, ports and protocols
+   topicSlug: networking-ip-dns-routing-ports-and-protocols
+   - videoId: 3rfLhqRrBn0 | 4:28:57 | Animated Computer Networks Full Course For Beginners (4.5 Hours) | OSI, TCP/IP, DNS & more
+   - videoId: z_CU-IeOEzU | 24:16 | Networking For Beginners (2026)- IP Mac Subnet Switch Router DHCP DNS Gateway Firewall NAT DMZ
+   - videoId: ewtDKmovou4 | 2:09:33 | Complete Networking Tutorial 2026 🚀 | Beginner to Advanced (Cybersecurity Focus)
+
+13. TOPIC: Operating systems: processes, memory, files and concurrency
+   topicSlug: operating-systems-processes-memory-files-and-concurrency
+   - videoId: 5fo-1yq3Bdw | 9:38 | OS 12 : Learn Concurrency with Examples in 10 Min #operatingsystem
+   - videoId: j0Hrl7JmChg | 28:22 | Mastering Operating System Management: Process, Concurrency, Memory, and File Systems
+   - videoId: 8XBtAjKwCm4 | 1:11:19 | Operating System In One Shot by Anuj Bhaiya 🔥
+
+14. TOPIC: Web fundamentals: HTML, CSS, JavaScript and browser behaviour
+   topicSlug: web-fundamentals-html-css-javascript-and-browser-behaviour
+   - videoId: NBAjlYb6jIs | 7:17 | How Browsers Render Websites (The Step-by-Step Process)
+   - videoId: 4gKoQAlJgPQ | 20:45 | Introduction to HTML, CSS, JavaScript and How does Websites Work? | Web Development Lesson #1 | Urdu
+   - videoId: 4l0l675lxK0 | 6:00 | LA:6 – What is HTML, CSS and JavaScript in Web
+
+15. TOPIC: Security fundamentals and secure coding
+   topicSlug: security-fundamentals-and-secure-coding
+   - videoId: 6YkIQYq-vf4 | 7:44 | Python Security Fundamentals Explained | Vulnerabilities, Auth, Crypto & Safe Coding
+   - videoId: VvFuieyTTSw | 38:40 | Free CCNA | Security Fundamentals | Day 48 | CCNA 200-301 Complete Course
+   - videoId: R-4_DbV1Su4 | 1:49:04 | API Security Fundamentals – Course for Beginners
+
+16. TOPIC: Deployment, hosting, monitoring and maintenance
+   topicSlug: deployment-hosting-monitoring-and-maintenance
+   - videoId: J9JbzsufemE | 5:37 | Learn How Companies Deploy Code to Production Environment [In 5 Mins!]
+   - videoId: F-9KWQByeU0 | 29:50 | Setting up a production ready VPS is a lot easier than I thought.
+   - videoId: m6gQq5W3Y_A | 1:32 | Session 13 -  Deployment & Maintenance Case Study: Final Hands-On Practice
+
+17. TOPIC: Documentation and technical communication
+   topicSlug: documentation-and-technical-communication
+   - videoId: JHm3kVMITmI | 10:10 | TECHNICAL WRITING BEGINNERS // Advice and Resources
+   - videoId: vT5pcc30Ffw | 1:16:05 | Technical Writing Course for Beginners
+   - videoId: d6Cs11AZqV4 | 14:27 | Writing technical documentation - tutorial with Confluence

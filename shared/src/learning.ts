@@ -28,6 +28,8 @@ export const learningTopicSchema = z.object({
   category: z.string(),
   /** Words to search for free lessons. The client builds the search link. */
   searchQuery: z.string(),
+  /** How many lesson videos the topic has. Zero means none are stored yet. */
+  videoCount: z.number().int().default(0),
   status: topicStatusSchema,
   openedAt: isoDateSchema.nullable(),
   /** When the check unlocks. Null until the topic is opened. */

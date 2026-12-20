@@ -1,0 +1,109 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Sales, Marketing and Customer-Facing Skills
+
+1. TOPIC: Understanding customer needs and pain points
+   topicSlug: understanding-customer-needs-and-pain-points
+   - videoId: OWTVFZSbRZw | 7:47 | Mastering Customer Needs: Solving Pain Points for Business Success
+   - videoId: iJzLJYe4Bms | 2:16 | How to Identify and Meet Customer Needs | Business: Explained
+   - videoId: cMQd2h86mps | 7:45 | 5 Questions To Uncover Your Buyers REAL PAIN POINTS - Sales School
+
+2. TOPIC: Market segmentation and positioning
+   topicSlug: market-segmentation-and-positioning
+   - videoId: LbYv2RWE4Tk | 11:36 | Market Segmentation in 12 minutes
+   - videoId: K400f3nvtrI | 10:06 | MARKETING 101: Marketing Segmentation, Targeting, and Positioning
+   - videoId: iGOw39GWDaI | 8:25 | STP Marketing (Segmentation, Targeting, Positioning)
+
+3. TOPIC: Branding and value propositions
+   topicSlug: branding-and-value-propositions
+   - videoId: ky67kLp1cOM | 8:29 | Value Propositions: What They Are & How To Create Them (with Examples)
+   - videoId: m2IPvT920XM | 12:03 | Value Proposition and Customer Segments: Crash Course Business - Entrepreneurship #3
+   - videoId: D0R6GNVwpqU | 7:04 | What is Employer Branding? | HRM | From A Business Professor
+
+4. TOPIC: Digital marketing fundamentals
+   topicSlug: digital-marketing-fundamentals
+   - videoId: nfXtGnLjRfc | 3:05 | Fundamentals of Digital Marketing
+   - videoId: pQM0Tu2iIl4 | 32:33 | Digital Marketing 101: Everything You Need to Know (Full Course)
+   - videoId: bixR-KIJKYM | 5:25 | Digital Marketing In 5 Minutes | What Is Digital Marketing? | Learn Digital Marketing | Simplilearn
+
+5. TOPIC: Search engine optimisation (SEO)
+   topicSlug: search-engine-optimisation-seo
+   - videoId: 7DRO4rEIHDk | 50:46 | The Complete SEO & AI SEO Course for 2026 (Full Beginner’s Guide)
+   - videoId: MYE6T_gd7H0 | 5:05 | SEO In 5 Minutes | What Is SEO And How Does It Work | SEO Explained | SEO Tutorial | Simplilearn
+   - videoId: EJj4CpzawPI | 14:33 | Learn 80% of SEO in 14 Minutes
+
+6. TOPIC: Search and social advertising concepts
+   topicSlug: search-and-social-advertising-concepts
+   - videoId: uoRW2xcUyLo | 46:48 | Paid Search & Social Advertising Made Simple
+   - videoId: vD3LKOr2PCA | 5:13 | Search Ads vs Social Ads | AJ Wilcox
+   - videoId: Tjm4oPiJ4PM | 0:36 | What is Social Media Marketing? Meaning and their Important Concepts
+
+7. TOPIC: Social media strategy and analytics
+   topicSlug: social-media-strategy-and-analytics
+   - videoId: aEsWltLmPfc | 27:09 | Social media analytics and reporting | Google Digital Marketing & E-commerce Certificate
+   - videoId: cR8xmoQxe6I | 4:51 | Learn Social Media Strategy, Data Analytics, and Content Creation.
+   - videoId: 8cQidXgtGmU | 17:21 | How Social Media Algorithms Actually Work (And How to Beat Them)
+
+8. TOPIC: Email marketing and campaign measurement
+   topicSlug: email-marketing-and-campaign-measurement
+   - videoId: OiNms2Muf-0 | 9:39 | What is e-mail Marketing | e- mail marketing tutorial | e-mail Marketing
+   - videoId: WPQqMvr8D80 | 2:31 | What is Email Marketing? The Simplest Explanation You Will Get
+   - videoId: pmvhDoYasEg | 2:54 | Email marketing metrics KPI
+
+9. TOPIC: Content marketing and editorial planning
+   topicSlug: content-marketing-and-editorial-planning
+   - videoId: mfoG8HCqSfA | 19:22 | My ENTIRE 2026 Content Planning Strategy Revealed (Built for CLIENTS, Not Subs)
+   - videoId: rl9ZtPKEdRg | 16:26 | 1 month of content in 1 hour | Updated guide to content batching & planning + free content calendar!
+   - videoId: fb8fjQV5iu0 | 43:11 | #14 | Content Planning Strategy | Content Calendar, Content Types & AI Planning | Digital Marketing
+
+10. TOPIC: Lead qualification and sales pipelines
+   topicSlug: lead-qualification-and-sales-pipelines
+   - videoId: MQKXRcfvMkA | 6:35 | Sales Tips & Training - How to Build a Sales Pipeline & How it Works Over Time
+   - videoId: PS1oKPZdJdE | 7:20 | How To Build High Performing SaaS Sales Pipelines
+   - videoId: 7q2jZs4lt2c | 8:32 | Sales Pipeline Automation: Meta Ads → WhatsApp Lead Qualification → Demo Booking | AI CRM
+
+11. TOPIC: Discovery calls, demonstrations and objection handling
+   topicSlug: discovery-calls-demonstrations-and-objection-handling
+   - videoId: 9jNdyq-jkhI | 7:06 | How To Overcome Any Sales Objections - Best Sales Objection Handling Techniques
+   - videoId: _DbSgU5naDQ | 11:51 | How To Run A Discovery Call - Strategy Session
+   - videoId: mDWUpuumAuo | 9:00 | 9 Minute Training To Destroy Any Sales Objection
+
+12. TOPIC: Negotiation and closing ethically
+   topicSlug: negotiation-and-closing-ethically
+   - videoId: BLBRRNwMZNE | 11:31 | HARVARD Negotiator:  How To Get What You Want Every Time
+   - videoId: pUG7eW6doD8 | 3:31 | Ethical Practices in Negotiation: The Right Way Forward
+   - videoId: DpmvQm1PMPk | 13:23 | Negotiation skills for life: how to succeed when it matters most | Matthias Schranner | TEDxZurich
+
+13. TOPIC: CRM tools and customer records
+   topicSlug: crm-tools-and-customer-records
+   - videoId: sQD7kaZ5h0s | 6:43 | What Is CRM? | Introduction To CRM Software| CRM Projects For Beginners | CRM 2022 | Simplilearn
+   - videoId: SlhESAKF1Tk | 2:41 | What is CRM and How Does it Work?
+   - videoId: T0HPaBGERLA | 4:11 | What Is CRM & How Does it Work? (Hindi) | Customer Relationship Management | telecrm
+
+14. TOPIC: Customer support, service recovery and retention
+   topicSlug: customer-support-service-recovery-and-retention
+   - videoId: N0g8Vq3hFmo | 3:36 | Turn Complaints into Loyalty: The Customer Recovery Paradox
+   - videoId: T4Nua5J_Sxs | 3:05 | Customer retention - Strategies for customer retention
+   - videoId: tWnaKsmQ6k8 | 2:28 | The Right Words at the Right Time - Customer Service Recovery for Hospitality Industry
+
+15. TOPIC: Public relations and reputation management
+   topicSlug: public-relations-and-reputation-management
+   - videoId: 5plwbq8DZx4 | 31:45 | Online PR and Reputation Management
+   - videoId: A4kjhr-lxSM | 13:16 | Unit 4 Part 2, Reputation Management, Online Reputation Management, Digital Marketing ROI,
+   - videoId: JQCx7Nl_esI | 7:49 | Class Takeaways —  Reputation Management
+
+16. TOPIC: E-commerce and marketplace operations
+   topicSlug: e-commerce-and-marketplace-operations
+   - videoId: HDS_q2mUzho | 5:39 | Ecommerce Platform vs. Online Marketplace: Which Is Better?
+   - videoId: wZuGGZG9PwQ | 16:22 | Indian eCommerce Masterclass For Beginners
+   - videoId: Zzs6kLlkAUQ | 6:58 | What is eCommerce?

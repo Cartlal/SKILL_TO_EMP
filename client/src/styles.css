@@ -176,3 +176,8 @@ pre.codeblock { background: #fbfbf9; border: 1px solid var(--line); padding: 10p
     scroll-behavior: auto !important;
   }
 }
+
+/* Learning library: areas | topics | lessons. Stacks on narrow screens. */
+.lib-grid { display: grid; gap: 16px; grid-template-columns: minmax(200px, 2fr) minmax(220px, 2.4fr) minmax(0, 5fr); align-items: start; }
+.lib-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (max-width: 1000px) { .lib-grid { grid-template-columns: 1fr; } }

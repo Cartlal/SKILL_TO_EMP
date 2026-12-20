@@ -10,6 +10,7 @@ import { useOfflineQueue } from '../lib/useOfflineQueue';
 const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
   learner: [
     { to: '/learner', key: 'shell.nav.dashboard' },
+    { to: '/learner/learn', key: 'shell.nav.learn' },
     { to: '/learner/challenge', key: 'shell.nav.challenges' },
     { to: '/learner/project', key: 'shell.nav.proveProject' },
     { to: '/learner/roadmap', key: 'shell.nav.roadmap' },
@@ -23,6 +24,7 @@ const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
   institution: [{ to: '/institution', key: 'shell.nav.cohort' }],
   admin: [
     { to: '/admin', key: 'shell.nav.fairnessAudit' },
+    { to: '/admin/video-questions', key: 'shell.nav.videoQuestions' },
     { to: '/admin/items', key: 'shell.nav.itemBank' },
     { to: '/admin/reviews', key: 'shell.nav.reviews' },
     { to: '/admin/audit-log', key: 'shell.nav.auditLog' }

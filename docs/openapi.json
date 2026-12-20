@@ -7317,6 +7317,1072 @@
         }
       }
     },
+    "/api/learning/topics/{slug}/videos": {
+      "get": {
+        "summary": "Lesson videos of a topic with the questions that pop up at set times",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "videos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "videoId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "channel": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "string"
+                              },
+                              "durationSeconds": {
+                                "type": "integer"
+                              },
+                              "embedUrl": {
+                                "type": "string"
+                              },
+                              "questions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "atSeconds": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 200
+                                      },
+                                      "minItems": 4,
+                                      "maxItems": 4
+                                    },
+                                    "answered": {
+                                      "type": "object",
+                                      "properties": {
+                                        "chosenIndex": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 3
+                                        },
+                                        "correct": {
+                                          "type": "boolean"
+                                        },
+                                        "correctIndex": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 3
+                                        },
+                                        "explanation": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "chosenIndex",
+                                        "correct",
+                                        "correctIndex",
+                                        "explanation"
+                                      ],
+                                      "additionalProperties": false,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "atSeconds",
+                                    "text",
+                                    "options",
+                                    "answered"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "questionsOn": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "videoId",
+                              "title",
+                              "channel",
+                              "duration",
+                              "durationSeconds",
+                              "embedUrl",
+                              "questions",
+                              "questionsOn"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "title",
+                        "videos"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/learning/video-questions/{id}/answer": {
+      "post": {
+        "summary": "Answer a pop-up question; the first answer counts and the right answer is shown",
+        "description": "Screen: Learn. Access: learner. Status: live.",
+        "tags": [
+          "learning"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chosenIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                },
+                "required": [
+                  "chosenIndex"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "chosenIndex": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 3
+                        },
+                        "correct": {
+                          "type": "boolean"
+                        },
+                        "correctIndex": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 3
+                        },
+                        "explanation": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "chosenIndex",
+                        "correct",
+                        "correctIndex",
+                        "explanation"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/video-questions": {
+      "get": {
+        "summary": "Topics with how many videos and pop-up questions each has",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "globalOn": {
+                          "type": "boolean"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "videos": {
+                                "type": "integer"
+                              },
+                              "questions": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "title",
+                              "category",
+                              "videos",
+                              "questions"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "totals": {
+                          "type": "object",
+                          "properties": {
+                            "topics": {
+                              "type": "integer"
+                            },
+                            "videos": {
+                              "type": "integer"
+                            },
+                            "questions": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "topics",
+                            "videos",
+                            "questions"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "globalOn",
+                        "items",
+                        "totals"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add a pop-up question at a time in a video",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topicSlug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,140}$"
+                  },
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{6,20}$"
+                  },
+                  "atSeconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 36000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 400
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "correctIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "maxLength": 600,
+                    "default": ""
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "required": [
+                  "topicSlug",
+                  "videoId",
+                  "atSeconds",
+                  "text",
+                  "options",
+                  "correctIndex"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "topicSlug": {
+                          "type": "string"
+                        },
+                        "videoId": {
+                          "type": "string"
+                        },
+                        "atSeconds": {
+                          "type": "integer"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "minItems": 4,
+                          "maxItems": 4
+                        },
+                        "correctIndex": {
+                          "type": "integer"
+                        },
+                        "explanation": {
+                          "type": "string"
+                        },
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": [
+                            "ai",
+                            "admin"
+                          ]
+                        },
+                        "answered": {
+                          "type": "integer"
+                        },
+                        "correct": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "topicSlug",
+                        "videoId",
+                        "atSeconds",
+                        "text",
+                        "options",
+                        "correctIndex",
+                        "explanation",
+                        "active",
+                        "source",
+                        "answered",
+                        "correct"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/video-questions/topics/{slug}": {
+      "get": {
+        "summary": "One topic: its videos, questions, switches and answer stats",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "globalOn": {
+                          "type": "boolean"
+                        },
+                        "canGenerate": {
+                          "type": "boolean"
+                        },
+                        "videos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "videoId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "channel": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "string"
+                              },
+                              "durationSeconds": {
+                                "type": "integer"
+                              },
+                              "embedUrl": {
+                                "type": "string"
+                              },
+                              "on": {
+                                "type": "boolean"
+                              },
+                              "questions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "topicSlug": {
+                                      "type": "string"
+                                    },
+                                    "videoId": {
+                                      "type": "string"
+                                    },
+                                    "atSeconds": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 200
+                                      },
+                                      "minItems": 4,
+                                      "maxItems": 4
+                                    },
+                                    "correctIndex": {
+                                      "type": "integer"
+                                    },
+                                    "explanation": {
+                                      "type": "string"
+                                    },
+                                    "active": {
+                                      "type": "boolean"
+                                    },
+                                    "source": {
+                                      "type": "string",
+                                      "enum": [
+                                        "ai",
+                                        "admin"
+                                      ]
+                                    },
+                                    "answered": {
+                                      "type": "integer"
+                                    },
+                                    "correct": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "topicSlug",
+                                    "videoId",
+                                    "atSeconds",
+                                    "text",
+                                    "options",
+                                    "correctIndex",
+                                    "explanation",
+                                    "active",
+                                    "source",
+                                    "answered",
+                                    "correct"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "videoId",
+                              "title",
+                              "channel",
+                              "duration",
+                              "durationSeconds",
+                              "embedUrl",
+                              "on",
+                              "questions"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "title",
+                        "globalOn",
+                        "canGenerate",
+                        "videos"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/video-questions/{id}": {
+      "patch": {
+        "summary": "Edit the wording, options, answer, time or on/off of a question",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "atSeconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 36000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 400
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "correctIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "maxLength": 600,
+                    "default": ""
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "topicSlug": {
+                          "type": "string"
+                        },
+                        "videoId": {
+                          "type": "string"
+                        },
+                        "atSeconds": {
+                          "type": "integer"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "minItems": 4,
+                          "maxItems": 4
+                        },
+                        "correctIndex": {
+                          "type": "integer"
+                        },
+                        "explanation": {
+                          "type": "string"
+                        },
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": [
+                            "ai",
+                            "admin"
+                          ]
+                        },
+                        "answered": {
+                          "type": "integer"
+                        },
+                        "correct": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "topicSlug",
+                        "videoId",
+                        "atSeconds",
+                        "text",
+                        "options",
+                        "correctIndex",
+                        "explanation",
+                        "active",
+                        "source",
+                        "answered",
+                        "correct"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a question and its answers",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/video-questions/generate": {
+      "post": {
+        "summary": "Ask the model for 3 spaced questions for a video, or a fresh one for a slot",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topicSlug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,140}$"
+                  },
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{6,20}$"
+                  },
+                  "replaceQuestionId": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "topicSlug",
+                  "videoId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/admin/video-questions/switch": {
+      "post": {
+        "summary": "Turn pop-up questions on or off for everything or for one video",
+        "description": "Screen: Admin. Access: admin. Status: live.",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "global",
+                      "video"
+                    ]
+                  },
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{6,20}$"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "scope",
+                  "enabled"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "scope": {
+                          "type": "string"
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "scope",
+                        "enabled"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
     "/api/learning/progress/me": {
       "get": {
         "summary": "Topics completed and studying, with the latest completions",

@@ -1,0 +1,97 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Entrepreneurship and Innovation
+
+1. TOPIC: Identifying real problems worth solving
+   topicSlug: identifying-real-problems-worth-solving
+   - videoId: HTJKD6PzvVE | 8:44 | How to Find a Problem Worth Solving: Building a Business to be on a Mission With
+   - videoId: XETaA1b6ep4 | 3:29 | Kevin Systrom: Finding the Problem is the Hard Part
+   - videoId: BgZr8A3DxTA | 11:56 | The Secrets to Finding Profitable Problems Worth Solving
+
+2. TOPIC: Customer interviews and observation
+   topicSlug: customer-interviews-and-observation
+   - videoId: MuBJGScTvqM | 6:53 | Behavioral Analysis | Interview & Observation Method | Class 12 Psychology Chapter 2 |
+   - videoId: XYhpGuAO1z4 | 1:15 | Surveys, Interviews and Observation Explained Simply
+   - videoId: mG1dGiuUNNc | 1:43 | Customer Interaction Through Observation - Part 1
+
+3. TOPIC: Market sizing and competitor analysis
+   topicSlug: market-sizing-and-competitor-analysis
+   - videoId: Qz2DJ9QYYA0 | 7:25 | Learn Consulting Market Sizing in 7 Minutes
+   - videoId: ObJr8MRrd-A | 18:44 | Market Sizing, PESTLE Market Analysis, Porter Five forces Model, marketing analytics dwivedi
+   - videoId: 3CMCNPCsXuA | 5:43 | Calculating Your Market Size 📈💹📊 Why It's Important & A Step By Step Guide #MarketingStrategy
+
+4. TOPIC: Value proposition and business model
+   topicSlug: value-proposition-and-business-model
+   - videoId: m2IPvT920XM | 12:03 | Value Proposition and Customer Segments: Crash Course Business - Entrepreneurship #3
+   - videoId: ReM1uqmVfP0 | 3:13 | Strategyzer's Value Proposition Canvas Explained
+   - videoId: V4B1ZARQj34 | 4:33 | Strategyzer’s value proposition canvas explained with examples in strategic management.
+
+5. TOPIC: Minimum viable product (MVP)
+   topicSlug: minimum-viable-product-mvp
+   - videoId: fs76olRvEqg | 4:18 | Product Management Explained #6: How to Create a Minimum Viable Product (MVP)
+   - videoId: 1yirHq28LcI | 3:22 | What is MVP | How to Build an MVP | Minimum Viable Product Explained With Example | Intellipaat
+   - videoId: wGymH7b2kFE | 8:02 | What Is MVP? | Minimum Viable Product Explained With Example | Product Management | Simplilearn
+
+6. TOPIC: Prototyping and user testing
+   topicSlug: prototyping-and-user-testing
+   - videoId: zFBa7URT654 | 2:01 | UX Prototyping Tutorial - What is a prototype?
+   - videoId: VeRCOCrntQU | 5:35 | Prototype Testing 101: Learn How To Test Prototypes in 5 Minutes
+   - videoId: u261LfnxGF0 | 8:32 | What is Usability Testing? Test Types, Examples & Tools | UXArmy
+
+7. TOPIC: Pricing and revenue strategy
+   topicSlug: pricing-and-revenue-strategy
+   - videoId: GLatYOJ9ywM | 36:14 | Pricing & Revenue Management in a Supply Chain - With Examples such as Overbooking
+   - videoId: HHlERDTtYXI | 21:57 | Revenue Management - Pricing strategy and rate fencing I Ganesh Mathur I Hoteliers trail(10)
+   - videoId: 6y8hQsqYLfA | 2:52:30 | CA Final SCPM Chapter 6 | Practical Questions | Strategic Revenue Management | Lecture 7
+
+8. TOPIC: Sales and early customer acquisition
+   topicSlug: sales-and-early-customer-acquisition
+   - videoId: AJAlXFu1gUk | 3:16 | Customer Acquisition Strategy: A Step-by-Step Guide for SaaS Growth
+   - videoId: NZp5j5hvn9I | 4:00 | 50 Founders Share How They Got Their First Customers
+   - videoId: VMoN3o786ms | 9:29 | 5 Proven Sales Techniques to scale B2B businesses!
+
+9. TOPIC: Startup finance and runway
+   topicSlug: startup-finance-and-runway
+   - videoId: drdNL-0RtSs | 7:13 | How to Calculate Burn Rate and Runway (Startup Survival Guide)
+   - videoId: NsywHNH9I2k | 6:52 | How to calculate Burn Rate and Runway
+   - videoId: aDM8CNnCOwk | 5:59 | Tim Brady - How do you calculate burn rate, runway and growth rate?
+
+10. TOPIC: Legal structure and compliance awareness
+   topicSlug: legal-structure-and-compliance-awareness
+   - videoId: TE4UW7MXBGc | 5:38 | What Is Compliance | Importance Of Compliance | Intro To Compliance
+   - videoId: BcBK6_srkMc | 1:11 | What is compliance, and why is it important?
+   - videoId: 1Gh7IsYsNkM | 10:17 | Lec-25 : New Rules in Digital Personal Data Protection Act-2023
+
+11. TOPIC: Hiring, teamwork and founder responsibilities
+   topicSlug: hiring-teamwork-and-founder-responsibilities
+   - videoId: jDuu_oWReO8 | 14:14 | How to BUILD a High-Performing Team in 2025 l 4 Types of Team Members
+   - videoId: kHzxiNxq124 | 1:55 | Responsibility vs. Accountability vs. OWNERSHIP | Team Performance | HR and Business Leaders
+   - videoId: f60dheI4ARg | 2:26 | Steve Jobs talks about managing people
+
+12. TOPIC: Pitch decks and investor communication
+   topicSlug: pitch-decks-and-investor-communication
+   - videoId: dYeyltWDlnA | 8:28:36 | Pitch Deck Masterclass: Ultimate Guide to Investor & Sales Presentations
+   - videoId: jYWF64Um7pw | 13:18 | What investors ACTUALLY want to see in your PITCH DECK.
+   - videoId: l0hVIH3EnlQ | 4:47 | The Secret to Successfully Pitching an Idea | The Way We Work, a TED series
+
+13. TOPIC: Grants, incubators and startup ecosystems
+   topicSlug: grants-incubators-and-startup-ecosystems
+   - videoId: qJkcGhF3leE | 50:45 | The TRUTH About Startup Incubators: Funding, Mentorship & Scaling Secrets!
+   - videoId: n66o1Z6CTsU | 7:18 | Startup Ecosystem Kya Hai | What is startup ecosystem | Startup Ecosystem In India
+   - videoId: zBh8_qOkin0 | 7:48 | Why the Current Indian Startup Ecosystem is a SCAM | Rajiv Talreja ft. @rajshamani
+
+14. TOPIC: Failure analysis, iteration and responsible growth
+   topicSlug: failure-analysis-iteration-and-responsible-growth
+   - videoId: rK0xSNQeHnU | 6:03 | What is System Analysis? | Concepts, Importance, Steps in System Analysis.
+   - videoId: kSU2MPeptpM | 12:03 | SDLC Life Cycle for Beginners | Software Development Life Cycle with Real life example
+   - videoId: HnyYwWlenJg | 3:33 | Behavior Analysis | An Overview

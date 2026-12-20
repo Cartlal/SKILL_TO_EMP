@@ -13,7 +13,12 @@ const learningTopicSchema = new Schema(
     categoryOrder: { type: Number, required: true },
     categoryNote: { type: String, default: '' },
     order: { type: Number, required: true },
-    searchQuery: { type: String, required: true }
+    searchQuery: { type: String, required: true },
+    /** Lessons for the topic, copied from the portal's topic database by `npm run import:videos`. */
+    videos: {
+      type: [{ _id: false, videoId: String, title: String, channel: String, duration: String, views: String, thumbnail: String, embedUrl: String }],
+      default: []
+    }
   },
   { versionKey: false }
 );
@@ -72,3 +77,47 @@ const learningCheckSchema = new Schema(
 learningCheckSchema.index({ learnerId: 1, topicSlug: 1, state: 1 });
 export type LearningCheckDoc = InferSchemaType<typeof learningCheckSchema>;
 export const LearningCheck = model('LearningCheck', learningCheckSchema);
+
+/**
+ * A question that pops up while a lesson plays. Multiple choice, so the answer is instant and the
+ * admin can edit it easily. `atSeconds` is where the video pauses. Written by the model or the admin.
+ */
+const videoQuestionSchema = new Schema(
+  {
+    topicSlug: { type: String, required: true },
+    videoId: { type: String, required: true },
+    atSeconds: { type: Number, required: true, min: 0 },
+    text: { type: String, required: true },
+    options: { type: [String], required: true },
+    correctIndex: { type: Number, required: true, min: 0, max: 3 },
+    explanation: { type: String, default: '' },
+    active: { type: Boolean, default: true },
+    source: { type: String, enum: ['ai', 'admin'], default: 'admin' },
+    /** What the model read: the video's captions, or only its title when there were none. */
+    basis: { type: String, enum: ['transcript', 'title'], default: null }
+  },
+  { versionKey: false, timestamps: true }
+);
+videoQuestionSchema.index({ videoId: 1, atSeconds: 1 });
+videoQuestionSchema.index({ topicSlug: 1 });
+export const VideoQuestion = model('VideoQuestion', videoQuestionSchema);
+
+/** One learner's first answer to one question. A second try does not replace it. */
+const videoAnswerSchema = new Schema(
+  {
+    learnerId: { type: Schema.Types.ObjectId, ref: 'Learner', required: true },
+    questionId: { type: Schema.Types.ObjectId, ref: 'VideoQuestion', required: true },
+    topicSlug: { type: String, required: true },
+    videoId: { type: String, required: true },
+    chosenIndex: { type: Number, required: true },
+    correct: { type: Boolean, required: true }
+  },
+  { versionKey: false, timestamps: true }
+);
+videoAnswerSchema.index({ learnerId: 1, questionId: 1 }, { unique: true });
+videoAnswerSchema.index({ questionId: 1 });
+export const VideoAnswer = model('VideoAnswer', videoAnswerSchema);
+
+/** On/off switches: `_id` is "global" or a video id. A missing row means on. */
+const videoSwitchSchema = new Schema({ _id: { type: String }, enabled: { type: Boolean, required: true } }, { versionKey: false, timestamps: true });
+export const VideoSwitch = model('VideoSwitch', videoSwitchSchema);

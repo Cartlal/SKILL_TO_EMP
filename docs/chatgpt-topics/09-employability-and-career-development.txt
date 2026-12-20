@@ -1,0 +1,139 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Employability and Career Development
+
+1. TOPIC: Understanding job roles, industries and career pathways
+   topicSlug: understanding-job-roles-industries-and-career-pathways
+   - videoId: zaSGCeRy5AI | 9:08 | Every IT Job Explained in 10 Minutes (Helpdesk to Cloud Architect)
+   - videoId: 8QpncIJJkEQ | 10:39 | Every Tech Job Explained in 10 minutes
+   - videoId: PVCV6wjPJeE | 8:01 | Every Tech Career Explained in 8 minutes
+
+2. TOPIC: Reading job descriptions and identifying required skills
+   topicSlug: reading-job-descriptions-and-identifying-required-skills
+   - videoId: cY4X9gA65Kc | 4:14 | How to Understand the Job Description | US Recruitment | Glasssquid.io |  job description analyser
+   - videoId: fhZ2QNNd2k4 | 6:34 | How to Read a Job Description (According to a Real Recruiter)
+   - videoId: yG32B4TQ9z4 | 9:14 | How to Understand a Job Description and Make Boolean Strings
+
+3. TOPIC: Mapping personal skills to role requirements
+   topicSlug: mapping-personal-skills-to-role-requirements
+   - videoId: 48otpumGwL0 | 9:11 | Employee Skills Matrix Template in Excel and Google Sheets | Gap Heat Map and Training
+   - videoId: 7IgVGSaQPaw | 5:25 | The Complete Machine Learning Roadmap
+   - videoId: Lg-meK5IU8Q | 12:25 | What AI Agent Skills Are and How They Work
+
+4. TOPIC: Building a role-specific resume/CV
+   topicSlug: building-a-role-specific-resume-cv
+   - videoId: 1FBDNFTWXjE | 11:14 | How to Create the Perfect Cabin Crew CV: Tips for Aspiring Flight Attendants @aarushi.english
+   - videoId: A3nLJkZrqDA | 17:33 | Create and Design Incredible Resume | CV | Tips | Tricks | Mistakes | Job | Industry Expert 80 Ideas
+   - videoId: 9RkxevxGIoU | 6:23 | This is Why Your Resume Gets Rejected ➤ ATS Resume Format & Tips 2024
+
+5. TOPIC: Writing a cover letter when relevant
+   topicSlug: writing-a-cover-letter-when-relevant
+   - videoId: NUhDP30IRKk | 7:26 | Write an Amazing Cover Letter: 3 Golden Rules (Template included)
+   - videoId: gIRhLMgexiw | 3:25 | I've Reviewed 100's of Cover Letters — Here’s How to Use AI to Land More Interviews
+   - videoId: xcyArlmzNAI | 6:12 | 3 steps to writing a powerful Cover Letter | With format of Cover Letter
+
+6. TOPIC: LinkedIn and professional online presence
+   topicSlug: linkedin-and-professional-online-presence
+   - videoId: zBlvV0W4bDc | 5:32 | The Best LinkedIn Growth Strategy For 2025 (Full Course)
+   - videoId: KN3_sGhUzUc | 27:12 | How to create Great LinkedIn Profile in 2027 | for students & professionals
+   - videoId: lzuiuRgwwrc | 19:09 | How to create a Great LinkedIn Profile in 2027 | for College Students
+
+7. TOPIC: Portfolio, GitHub, case studies and project demonstrations
+   topicSlug: portfolio-github-case-studies-and-project-demonstrations
+   - videoId: p59B-I67yf8 | 14:50 | Create a Cybersecurity Portfolio on Github (GUIDE)
+   - videoId: hS5DMbVRuso | 19:18 | Build a Stunning Portfolio Website Using AI, HTML & CSS | Beginner Project Tutorial
+   - videoId: jefp7vkPnuE | 17:40 | How to Build Your Own Portfolio Website in Minutes with AI ! 🤯
+
+8. TOPIC: Internship, apprenticeship and entry-level job search
+   topicSlug: internship-apprenticeship-and-entry-level-job-search
+   - videoId: 6_cHqHE65lw | 7:26 | Deloitte, PwC, EY & KPMG (BIG 4) INTERNSHIPS for College Students | Complete Guide For 2026
+   - videoId: 7H8DIpMTKuo | 6:16 | How to Apply for Jobs & Internships Online | Step-by-Step for Beginners 💻
+   - videoId: 7aFW-bMGI9A | 9:39 | HUL, P&G, ITC & Britannia HIRING PROCESS For FRESHERS | Complete Guide ✅
+
+9. TOPIC: Job portals, referrals and professional networking
+   topicSlug: job-portals-referrals-and-professional-networking
+   - videoId: 26rjTY8up_Y | 12:57 | How to apply to Jobs? (Proven 5-Step Formula for Getting Hired)
+   - videoId: 5BesUAyNvFY | 14:48 | How to Master Networking in 14 Minutes
+   - videoId: Q41b3OBcE0c | 15:22 | How to Network on LinkedIn & Land a New Job FAST (without being annoying)
+
+10. TOPIC: Recruiter communication and follow-up etiquette
+   topicSlug: recruiter-communication-and-follow-up-etiquette
+   - videoId: HuIPJ8Zb9jo | 4:14 | How To Follow-up With Recruiter After A Job Interview
+   - videoId: k4bFwGGV5BY | 1:31 | The Right Way to Follow Up After an Interview
+   - videoId: mOcd8uwISa8 | 20:06 | How To ACE Coffee Chats (Proven System for Getting Referrals)
+
+11. TOPIC: Aptitude tests: quantitative, verbal and logical reasoning
+   topicSlug: aptitude-tests-quantitative-verbal-and-logical-reasoning
+   - videoId: AFh1-fqdaf4 | 8:32 | Introduction to Aptitude and Reasoning
+   - videoId: 5GeNpaEeQLM | 12:03 | Aptitude Test Questions and Answers with Solutions
+   - videoId: catsiSO5qMo | 31:34 | How to prepare logical reasoning for any ENTRANCE EXAM? STEP by STEP guide
+
+12. TOPIC: Technical assessments and coding interviews where relevant
+   topicSlug: technical-assessments-and-coding-interviews-where-relevant
+   - videoId: eTY2Lwnd2fI | 22:19 | Coding Interviews in 2026
+   - videoId: ft0owvS5tQA | 10:51 | Top 6 Coding Interview Concepts (Data Structures & Algorithms)
+   - videoId: FNL61tvwBUg | 17:39 | How To Pass Coding Interviews Like the Top 1%
+
+13. TOPIC: HR interviews and behavioural interviews
+   topicSlug: hr-interviews-and-behavioural-interviews
+   - videoId: ld0cvWnrVsU | 8:14 | Cracking the Behavioral Interview for Software Developers
+   - videoId: zIm_k9j0C50 | 37:18 | 40 Most Asked HR Interview Questions and Answers | HR Interview Questions with Answers 2025
+   - videoId: WdyiUe7_3cA | 31:42 | Answering behavioral interview questions is shockingly uncomplicated
+
+14. TOPIC: STAR method for experience-based answers
+   topicSlug: star-method-for-experience-based-answers
+   - videoId: uQEuo7woEEk | 11:10 | STAR INTERVIEW QUESTIONS & ANSWERS! (The STAR TECHNIQUE for Behavioural Interview Questions!)
+   - videoId: JkHOvJa4_hc | 51:08 | 22 STAR METHOD Interview Questions and Answers
+   - videoId: UQrTMxouDUY | 5:59 | STAR Method - How to Ace Your Amazon Interview
+
+15. TOPIC: Group discussions and assessment centres
+   topicSlug: group-discussions-and-assessment-centres
+   - videoId: ZwQd9Xj4N0Q | 5:09 | Assessment Centre Group Exercises | How to Pass, with Example Task & Virtual Assessment Day Tips
+   - videoId: 3w32jIsRlsw | 8:04 | 8 Tips To Master Group Discussion | Group Discussion Techniques - Tips, Tricks & Ideas | Simplilearn
+   - videoId: PCDxlxIF4wU | 16:08 | How to Pass Assessment Centre Group Exercise
+
+16. TOPIC: Salary research and compensation components
+   topicSlug: salary-research-and-compensation-components
+   - videoId: LbP2k9GlOeo | 13:18 | Salary Calculation || How to Calculate Net Salary? || HR Tutorials India || How to Calculate Salary?
+   - videoId: WBja2kIDnxM | 5:18 | How to Design a Competitive Employee Compensation Package
+   - videoId: 8QfXRVLdj6I | 24:09 | Compensation in hrm, compensation objective, Pay Structure, Human Resource Management, BBA, MBA BCom
+
+17. TOPIC: Negotiating an offer professionally
+   topicSlug: negotiating-an-offer-professionally
+   - videoId: SjvS20YqUJ4 | 7:53 | How to Negotiate Salary After Job Offer | Show Your Value in a Counteroffer
+   - videoId: J30wmYgzVXM | 7:42 | How to Negotiate Salary after Job Offer | 5 Practical Tips
+   - videoId: A7KiuI_GMMY | 5:21 | How to NEGOTIATE your salary in an interview | For Freshers & Experienced Professional
+
+18. TOPIC: Understanding employment contracts and offer letters
+   topicSlug: understanding-employment-contracts-and-offer-letters
+   - videoId: _TJ3ww6dc5Q | 11:09 | Bond Agreements: The Hidden Traps Inside Offer Letters!
+   - videoId: Nnkz4IVdf34 | 11:32 | 13 appointment letter clauses every employee must check before signing
+   - videoId: HWm1G-u7Olk | 7:03 | Is an offer letter an agreement (2022)
+
+19. TOPIC: Joining formalities, onboarding and probation
+   topicSlug: joining-formalities-onboarding-and-probation
+   - videoId: fT7Ov_y4t7U | 6:09 | What is Employee Onboarding in HR? Onboarding Process in HR
+   - videoId: 44pycBJcYlU | 14:42 | Cognizant Onboarding Update 2026 | Latest Joining & Training Reality
+   - videoId: kcckpWgkhP0 | 1:51 | Employee Onboarding Training Video Template (HR Must-have)
+
+20. TOPIC: Workplace performance reviews and career planning
+   topicSlug: workplace-performance-reviews-and-career-planning
+   - videoId: _9Gr4cE4S0I | 7:42 | Communication Tips for Performance Reviews: What to Say in Your Performance Review
+   - videoId: 4GW1whzYAGY | 5:27 | Take the Wheel: AI-Powered Career Planning for Every Employee
+   - videoId: fJbFvHB_cVI | 4:44 | How Managers Make Decisions - The Performance Appraisal Process | Career Talk With Anand
+
+21. TOPIC: Reskilling, upskilling and lifelong learning
+   topicSlug: reskilling-upskilling-and-lifelong-learning
+   - videoId: vYh25ODpdNA | 5:15 | 4.2 Workforce Development: Upskilling, Reskilling and Lifelong Learning
+   - videoId: B8xsS9h1Xhc | 13:15 | Lifelong Learning: How to Unlock Your Potential & Keep Growing! 🧠 | Get to Know
+   - videoId: lvadjcqn3wM | 33:50 | Reskilling: It's Never Too Late to Learn | Career English You Can Use | English Podcast (B1–B2)

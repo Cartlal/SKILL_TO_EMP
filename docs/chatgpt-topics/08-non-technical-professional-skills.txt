@@ -1,0 +1,127 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Non-Technical Professional Skills
+
+1. TOPIC: Reliability, punctuality and ownership
+   topicSlug: reliability-punctuality-and-ownership
+   - videoId: cyz1O8iGLFU | 8:24 | Reliability at Work: What Employers Want | Indeed Career Tips
+   - videoId: kHzxiNxq124 | 1:55 | Responsibility vs. Accountability vs. OWNERSHIP | Team Performance | HR and Business Leaders
+   - videoId: lAc6WvJH25U | 1:43 | If Only It Were That Simple (Office Humor)
+
+2. TOPIC: Teamwork and collaboration
+   topicSlug: teamwork-and-collaboration
+   - videoId: 92ht92Do-tk | 4:27 | Good Teamwork and Bad Teamwork - Tips for Effective Teamwork
+   - videoId: KWpGEj2dSR0 | 12:31 | What is Teamwork ?
+   - videoId: mCEob8Jyecw | 5:01 | Good Teamwork and Bad Teamwork - Teamwork Motivational Video
+
+3. TOPIC: Leadership without formal authority
+   topicSlug: leadership-without-formal-authority
+   - videoId: pkclW79ZoZU | 3:55 | Leadership vs. Authority | Simon Sinek
+   - videoId: OM0Dt2QOZLU | 2:54 | Leading secret without  authority#leadership #career #viral
+   - videoId: _IPfS8JQiAE | 17:04 | How To Be a Leader When You're Not the Boss
+
+4. TOPIC: Delegation and accountability
+   topicSlug: delegation-and-accountability
+   - videoId: NNSJTwVOdqA | 14:02 | Delegation of Authority, Elements of Delegation, Authority, Responsibility, Business organisation lu
+   - videoId: jc1PdAkhRo0 | 5:54 | Delegation of Authority | Meaning, Importance, Principles, Challenges
+   - videoId: X_IXJUVFtLk | 8:17 | How to Delegate Tasks Effectively in the 2025⏐6-Step Framework
+
+5. TOPIC: Adaptability and resilience
+   topicSlug: adaptability-and-resilience
+   - videoId: ASDBJXDNqvc | 1:31 | What Is Resilience: Top 5 Tips To Improve Your Resilience
+   - videoId: R-3q8xh2Gxo | 3:31 | Increase Your Resilience and Adaptability | Dr John Demartini
+   - videoId: lDPCPmBY4Pw | 3:02 | What are Resilience and Adaptability Skills
+
+6. TOPIC: Initiative and proactive problem solving
+   topicSlug: initiative-and-proactive-problem-solving
+   - videoId: REeDHOyCNNM | 5:19 | Proactive Problem Solving: Daily Spontaneous Solutions
+   - videoId: xP8aha3VdQI | 3:29 | Mastering the Art of Taking Initiative: How to Be Proactive and Achieve Your Goals
+   - videoId: Xqr0vMC0j4c | 6:39 | KSB - B2 - Proactive Technology Problem Solving
+
+7. TOPIC: Professionalism and workplace conduct
+   topicSlug: professionalism-and-workplace-conduct
+   - videoId: rF3VXg8UUus | 0:51 | Workplace Behaviour Training
+   - videoId: DxWDtTIWdkE | 15:17 | Workplace Ethics and Code of Conduct  Soft Skills | Skills training | TutorialsPoint
+   - videoId: PuMX30xZktE | 10:34 | 10 Workplace Etiquettes Rules To Succeed in your Career | Office Success Tips by Mehar Sindhu Batra
+
+8. TOPIC: Time management and prioritisation
+   topicSlug: time-management-and-prioritisation
+   - videoId: iDbdXTMnOmE | 5:10 | How to manage your time more effectively (according to machines) - Brian Christian
+   - videoId: fWRF6BJ1OQk | 11:30 | How To Master Time Management – ADHD Skills Part 1
+   - videoId: MG-nt6SASFk | 13:45 | How To Prioritize What To Do (When EVERYTHING Is Important)
+
+9. TOPIC: Goal setting and execution
+   topicSlug: goal-setting-and-execution
+   - videoId: H1bDIREguok | 8:36 | What to Do & Not Do When Setting Goals | Dr. Emily Balcetis & Dr. Andrew Huberman
+   - videoId: L4N1q4RNi9I | 11:52 | Why the secret to success is setting the right goals | John Doerr | TED
+   - videoId: Sho46qumEVQ | 3:29 | How To Actually Achieve Your Goals in 2026
+
+10. TOPIC: Attention to detail
+   topicSlug: attention-to-detail
+   - videoId: KFnEf_KAIyU | 6:49 | 3 Skills to Increase Your Attention to Detail at Work | Indeed Career Tips
+   - videoId: J8RVyR_J4w4 | 5:42 | How to Be Detail-Oriented (How Detail-Oriented People Work)
+   - videoId: ZXHrPfWJcCI | 4:35 | How To Fix Your Attention Span (Before It's Too Late)
+
+11. TOPIC: Working independently and asking for help appropriately
+   topicSlug: working-independently-and-asking-for-help-appropriately
+   - videoId: SJLWqEgRwEQ | 1:03:30 | Ability to Work Independently - Full Chapter | Class 10 IT (Part A) Chapter 7 | Code 402 | 2022-23
+   - videoId: FNPu6xWHZ08 | 8:11 | Why Some People Never Ask for Help
+   - videoId: pjhvouWxqZo | 20:04 | Self Mangement Skills | Class 10 AI 417 | Employability Skills Unit 2 | Complete One Shot | 2025-26
+
+12. TOPIC: Managing ambiguity and changing requirements
+   topicSlug: managing-ambiguity-and-changing-requirements
+   - videoId: fCmWMAFApQw | 6:29 | How To Learn The Art of Managing Ambiguity | Building Tolerance for Uncertainty and Change
+   - videoId: IK1dOnFauVY | 3:02 | How to handle ambiguity at work (Understanding the 'VUCA' model)
+   - videoId: E0BAIDJ_97I | 7:16 | How to handle ambiguous requirements?
+
+13. TOPIC: Handling pressure and setbacks
+   topicSlug: handling-pressure-and-setbacks
+   - videoId: CqgmozFr_GM | 4:29 | How to stay calm under pressure - Noa Kageyama and Pen-Pen Chen
+   - videoId: eoMYylO7u9g | 10:17 | Setbacks vs. Failure: Why Your Brain Gets Trapped in Negative Loops
+   - videoId: 4ZQkYSpmOdU | 11:49 | How Do We Handle Hard Times in Life? Sadhguru Jaggi Vasudev Answers
+
+14. TOPIC: Emotional intelligence and self-awareness
+   topicSlug: emotional-intelligence-and-self-awareness
+   - videoId: tbKr0EuiVjc | 1:53 | What Is Emotional Intelligence? | Business: Explained
+   - videoId: erfgEHHfFkU | 8:19 | Daniel Goleman: The 4 domains of emotional intelligence | Daniel Goleman for Big Think+
+   - videoId: ICKfj9pMm7Q | 3:15 | Train your brain’s emotional intelligence with metacognition | Arthur Brooks
+
+15. TOPIC: Empathy, respect and inclusion
+   topicSlug: empathy-respect-and-inclusion
+   - videoId: p1pYKMiPpzU | 2:03 | Inclusion Explained: A Kid Friendly Explanation for Celebrating Differences and Building Belonging
+   - videoId: RIwwPHeWQdA | 11:51 | Empathy, Education, Inclusion: A Guide to Real Friendship | Emma Liu | TEDxYouth@GrandviewHeights
+   - videoId: 1E39jpNN9eQ | 2:17 | Empathy - A Short Film
+
+16. TOPIC: Ethical judgement and integrity
+   topicSlug: ethical-judgement-and-integrity
+   - videoId: cIeRxkFZsSY | 8:35 | Integrity Explained: 8 Dimensions of Integrity You Must Know | UPSC
+   - videoId: BAswj8evFZk | 11:31 | How Ethics Can Help You Make Better Decisions | Michael Schur | TED
+   - videoId: QvZDKV-oH30 | 3:48 | What Is Ethical Leadership? | Ethical Leadership Explained | The Knowledge Academy
+
+17. TOPIC: Networking and relationship building
+   topicSlug: networking-and-relationship-building
+   - videoId: 5BesUAyNvFY | 14:48 | How to Master Networking in 14 Minutes
+   - videoId: cBmMZFMPf18 | 18:15 | Building Connections: How to Be A Relationship Ninja | Rosan Auyeung-Chen | TEDxSFU
+   - videoId: n7t68A0NQQM | 22:36 | How to Make Rich Friends
+
+18. TOPIC: Mentoring and coaching
+   topicSlug: mentoring-and-coaching
+   - videoId: NuIjg8Y-tdU | 4:15 | Coaching Vs Mentoring | The Coaching Institute
+   - videoId: B697-GqEy5Y | 4:49 | What is The Difference Between Coaching and Mentoring?
+   - videoId: t2qnBLtTETY | 4:37 | The Difference Between Coaching, Mentoring and Managing - Blackboard Fridays Ep. 103
+
+19. TOPIC: Creativity and continuous improvement
+   topicSlug: creativity-and-continuous-improvement
+   - videoId: anA_TiUfmbM | 5:04 | Continuous Improvement Explained: Whiteboard Animation
+   - videoId: LxtmZ7m8PJs | 5:32 | The Difference Between Innovation and Continuous Improvement Explained
+   - videoId: sWj9MowzDV0 | 1:53 | What is Continuous Improvement - 4 Points to Create the CI culture.

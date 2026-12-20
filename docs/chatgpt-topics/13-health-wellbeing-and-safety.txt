@@ -1,0 +1,103 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Health, Wellbeing and Safety
+
+1. TOPIC: Basic health literacy and preventive care
+   topicSlug: basic-health-literacy-and-preventive-care
+   - videoId: YTxmRkpiEUU | 6:11 | Health Literacy Basics for Health Professionals
+   - videoId: BG-iY-em7mk | 2:20 | 5 Things to Know About Health Literacy
+   - videoId: cQiyKRjC_LU | 5:44 | Health Literacy
+
+2. TOPIC: Sleep, nutrition, hydration and physical activity
+   topicSlug: sleep-nutrition-hydration-and-physical-activity
+   - videoId: RAFYnDmKvIA | 6:05 | 3.8 How Nutrition, Sleep, Physical Activity and Hydration Work Together
+   - videoId: QSI61gG8A8o | 13:02 | The 3 Pillars of Fitness Recovery I Sleep,Nutrition & Hydration Explained
+   - videoId: pz6TbZ3lNV8 | 4:27 | How Important is Sleep for Building Muscle?
+
+3. TOPIC: Stress management and healthy coping strategies
+   topicSlug: stress-management-and-healthy-coping-strategies
+   - videoId: cPoqxmaEhL4 | 6:02 | Coping Mechanisms
+   - videoId: 4_uty2-Y6aQ | 1:51 | Coping Tools for Everyday STRESS
+   - videoId: IqpCCnmwNVY | 8:19 | Stress Management Techniques, Healthy Coping Strategies, Breathing Exercise
+
+4. TOPIC: Mental wellbeing and knowing when to seek support
+   topicSlug: mental-wellbeing-and-knowing-when-to-seek-support
+   - videoId: ekHyJcML5N4 | 6:52 | 7 Warning Signs You Need a Mental Wellness Check
+   - videoId: wOGqlVqyvCM | 8:00 | 5 Tips to Improve your Mental Health | Sadhguru
+   - videoId: WiJn9EpvtEk | 5:07 | 8 Signs that Someone is Battling Mental Health Problems
+
+5. TOPIC: First aid and emergency response basics
+   topicSlug: first-aid-and-emergency-response-basics
+   - videoId: 0JHNvpQ9JW8 | 2:34 | Basic First Aid for Kids | First Aid Training!
+   - videoId: hizBdM1Ob68 | 4:03 | Learn How To Do CPR
+   - videoId: 5OKFljZ2GQE | 7:04 | Basic First Aid Training Video
+
+6. TOPIC: CPR/AED training through a recognised provider
+   topicSlug: cpr-aed-training-through-a-recognised-provider
+   - videoId: Hffo4f9mr2g | 11:01 | CPR/AED Training Video with Rescue Breathing & Choking Skills!
+   - videoId: msRft-g-k_s | 4:24 | CPR / AED Emergency Response Refresher
+   - videoId: xoXZCDH2bIU | 22:11 | CPR & AED Refresher Course with Nurse Eunice [Adult, Child, and Infant]
+
+7. TOPIC: Personal hygiene and infection prevention
+   topicSlug: personal-hygiene-and-infection-prevention
+   - videoId: Ps5t112qAt0 | 2:01 | Module 3 — Personal Hygiene and PPE
+   - videoId: YrNWkB4Ah5I | 2:59 | Personal Hygiene
+   - videoId: 2JWku3Kjpq0 | 5:20 | The basics of controlling infectious diseases
+
+8. TOPIC: Ergonomics, posture and screen breaks
+   topicSlug: ergonomics-posture-and-screen-breaks
+   - videoId: riD8Xt8r1MQ | 3:00 | The Perfect Ergonomic Desk Setup To Avoid Back & Neck Pain
+   - videoId: ZLwIP8cBaWA | 2:18 | Laptop Ergonomics - Basic Tips - Adult or Child Laptop Use at Home, Work or School
+   - videoId: OyK0oE5rwFY | 4:27 | The benefits of good posture - Murat Dalkilinç
+
+9. TOPIC: Substance-use awareness and risk reduction
+   topicSlug: substance-use-awareness-and-risk-reduction
+   - videoId: 6fmhLcYSn-Y | 2:52 | Teen Health: Substance Use and Abuse
+   - videoId: wQl_4kcE5nw | 2:08 | Teen Substance Use & Abuse (Alcohol, Tobacco, Vaping, Marijuana, and More)
+   - videoId: LunoLU3XFKc | 11:16 | Drug use prevention - school programming and protective factors | NCLEX-RN | Khan Academy
+
+10. TOPIC: Online wellbeing and healthy technology habits
+   topicSlug: online-wellbeing-and-healthy-technology-habits
+   - videoId: RHUbOjmO7nw | 3:39 | Digital Wellbeing | Explained in 3 Minutes
+   - videoId: Ik-UFvkMf80 | 2:28 | Healthy Screen Time Habits for Teenagers
+   - videoId: L7rB_Iwlh8M | 1:37 | Digital Wellbeing: Technology and our daily lives
+
+11. TOPIC: Workplace health and safety
+   topicSlug: workplace-health-and-safety
+   - videoId: IELtRUpkNxQ | 8:32 | Workplace Health and Safety | HRM | From A Business Professor
+   - videoId: QvNIarO0I4U | 3:15 | Understanding your work health and safety responsibilities
+   - videoId: pZFMcnt-VKI | 14:01 | Health Safety and Security at Workplace Class 10 IT Unit 4
+
+12. TOPIC: Fire safety and evacuation awareness
+   topicSlug: fire-safety-and-evacuation-awareness
+   - videoId: Xgc90CoJbDI | 5:27 | How To Survive A House Fire ? | Fire Safety Education for Kids | The Dr Binocs Show | Peekaboo Kidz
+   - videoId: AWHGdWOI4kw | 5:18 | 🔥 Fire Safety for Kids | Fire Prevention Week | Fire Drill at School | Twinkl USA
+   - videoId: Wrkn6tjXKjc | 3:19 | Emergency Evacuation Process Explained by Animation | Fire & Industrial Safety Training
+
+13. TOPIC: Road safety and responsible driving
+   topicSlug: road-safety-and-responsible-driving
+   - videoId: B60qQ3yNF0A | 6:19 | CBSE Class 9 AUTOMOTIVE | Unit 4: Road Safety | Session 2: Safe and Responsible Driving
+   - videoId: Iwo4sFjbQqY | 20:32 | Driver Safety Video - The Basics
+   - videoId: fVl88Q5DJ2w | 1:52 | Driver Tiredness, Fatigue and Road Safety
+
+14. TOPIC: Consent, personal boundaries and respectful conduct
+   topicSlug: consent-personal-boundaries-and-respectful-conduct
+   - videoId: EGT8YJE3zC0 | 2:51 | Boundaries & Consent 101: Understanding Healthy Relationships for Middle & High School Students
+   - videoId: 5Zl4OQKffhE | 2:32 | Boundaries & Consent
+   - videoId: 1wOqcU79Rh8 | 2:10 | Consent And Communication
+
+15. TOPIC: Recognising unsafe situations and seeking help
+   topicSlug: recognising-unsafe-situations-and-seeking-help
+   - videoId: zNTUMNKSNwk | 2:08 | Protect Yourself Rules - Safe Touch / Unsafe Touch
+   - videoId: fuVytfTPVzQ | 7:28 | Making Safe Choices | Personal Safety for Kids | It's Easy With Twinkl |  Twinkl USA
+   - videoId: SY7RhBszp0k | 3:04 | Protect Yourself Rules - A Friendly Stranger

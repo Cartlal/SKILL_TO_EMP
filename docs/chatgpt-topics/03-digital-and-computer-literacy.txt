@@ -1,0 +1,103 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Digital and Computer Literacy
+
+1. TOPIC: Computer hardware basics and operating systems
+   topicSlug: computer-hardware-basics-and-operating-systems
+   - videoId: y2kg3MOk1sY | 55:04 | Computer & Technology Basics Course for Absolute Beginners
+   - videoId: d86ws7mQYIg | 17:13 | How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]
+   - videoId: OdziYWEkDIM | 3:12 | Every Computer Component Explained in 3 Minutes
+
+2. TOPIC: Windows, Linux and macOS fundamentals
+   topicSlug: windows-linux-and-macos-fundamentals
+   - videoId: v392lEyM29A | 2:33:31 | Learn Linux - The Full Course
+   - videoId: zb7ZNKGiQMU | 10:49 | 💥Windows vs Linux vs Mac - End of Debate (Eye-Opening) 💥
+   - videoId: zIdv2NDRExI | 4:10 | The Best Way to Learn Linux
+
+3. TOPIC: File and folder management, backups and compression
+   topicSlug: file-and-folder-management-backups-and-compression
+   - videoId: q7_kgvJsk0s | 11:14 | Linux Compression: tar, gzip, and zip Commands Explained
+   - videoId: oVzRQGXfKtk | 25:21 | How to Manage Files and Folders in Computer | Create, Rename, Delete, Move and Copy Files in Laptop.
+   - videoId: QE0lyWodWdU | 12:25 | How to Backup and Restore the Linux File System - Timeshift Tutorial
+
+4. TOPIC: Keyboard skills, shortcuts and efficient computer use
+   topicSlug: keyboard-skills-shortcuts-and-efficient-computer-use
+   - videoId: 6qvQWbF4agc | 2:37 | Master your keyboard : Essential keys & Shortcuts for Beginners 🚀
+   - videoId: d_rH4uAm9MY | 10:18 | 12 AMAZING Keyboard Shortcuts You Need to Know
+   - videoId: PUPok5AZ0ek | 15:11 | Become Keyboard Master With These 20 Useful Computer Keyboard Shortcut Keys
+
+5. TOPIC: Browsers, search engines and evaluating online sources
+   topicSlug: browsers-search-engines-and-evaluating-online-sources
+   - videoId: lKXFkF1dMlU | 8:42 | Search the Internet More Effectively | Beginner's Guide
+   - videoId: FxyKHp47EnQ | 6:48 | Evaluating Websites
+   - videoId: aC0ais5QTwk | 4:43 | What is Search Engine and How Do They Work? | Google, Bing, Yahoo, Baidu & More - Explained
+
+6. TOPIC: Word processing and document formatting
+   topicSlug: word-processing-and-document-formatting
+   - videoId: Fvrtt0h84Mg | 10:18 | Advanced Microsoft Word - Formatting Your Document
+   - videoId: IqoGXk_azMc | 42:21 | ICDL Exam Prep: Word Processing (Documents) - Syllabus 5.0 (Word 2019 Tutorial)
+   - videoId: 2MCmnr2L50o | 43:16 | Microsoft Word for Beginners - The Complete Course
+
+7. TOPIC: Spreadsheets: formulas, sorting, filtering, charts and pivot tables
+   topicSlug: spreadsheets-formulas-sorting-filtering-charts-and-pivot-tables
+   - videoId: aofsdpjvK7w | 10:15 | Learn Excel Pivot Tables in 10 Minutes - A complete beginner's tutorial
+   - videoId: QANWC01mUM4 | 5:05 | Sorting and Filtering Data in Excel | How to Organize and Search Data Efficiently
+   - videoId: dvbLrwD2SpA | 8:36 | Pivot Table Excel | Step-by-Step Tutorial
+
+8. TOPIC: Presentations and visual communication
+   topicSlug: presentations-and-visual-communication
+   - videoId: yPhUz6xjhGY | 9:51 | How to make great presentations | 10 powerful presentation tips
+   - videoId: wKjI7tZ9Hj0 | 5:31 | Visual Communication - What is it and why is it important?
+   - videoId: _TudzupRuCs | 3:30 | The Visual Minute: What is Visual Communication?
+
+9. TOPIC: PDFs, forms, scanning and digital signatures
+   topicSlug: pdfs-forms-scanning-and-digital-signatures
+   - videoId: 3HS_2pakKVA | 5:31 | How to Sign PDF with Digital Signature Certificate (in Adobe Acrobat Reader)
+   - videoId: 2ls_hyB-HwA | 2:08 | How To Digital Signature in PDF With Mobile | Sign PDF on Android
+   - videoId: VRM4Oahrt_8 | 4:38 | How to Digitally Sign A PDF or Documents with DSC (Digital Signature)
+
+10. TOPIC: Cloud storage, sharing and collaboration
+   topicSlug: cloud-storage-sharing-and-collaboration
+   - videoId: HXVrEonxAkI | 11:11 | Getting Started - Blackmagic Cloud, DaVinci Resolve - How to COLLABORATE with yourself (and others)
+   - videoId: 9lkeTmdx5kc | 12:46 | Revit BIM Cloud Collaboration , Linking Cloud models and Project Setup on Autodesk Cloud - Tutorial
+   - videoId: nfVHqTiAewk | 3:55 | Mastering Teamwork, Manuscript Sharing, and Advanced Web Features! | Online Video Editing | CapCut
+
+11. TOPIC: Video conferencing and remote-work tools
+   topicSlug: video-conferencing-and-remote-work-tools
+   - videoId: lji3wkMn5YM | 8:10 | Top 5 Video Conferencing Apps Explained in One Video
+   - videoId: bntRts7dkr8 | 1:49 | How to Use Video Meet for Video Conferencing | Complete Beginner Tutorial
+   - videoId: T9AUQsud3zs | 1:08 | 5 Best Free Video Conferencing Apps in 2026 | TrueConf, Zoom, Google Meet & More
+
+12. TOPIC: Password managers and multi-factor authentication
+   topicSlug: password-managers-and-multi-factor-authentication
+   - videoId: wcDtLMraTkQ | 4:53 | What is a Password Manager? Simple Explainer & Setup Tutorial
+   - videoId: HczgepjwEu4 | 13:09 | Multi-Factor  Authentication Explained | Why Just a Password Is Not Enough! - Hindi
+   - videoId: lEHhivPJQ5w | 4:03 | How does Multifactor Authentication work? | MFA and privacy explained
+
+13. TOPIC: Privacy settings, permissions and digital footprints
+   topicSlug: privacy-settings-permissions-and-digital-footprints
+   - videoId: P82fcJW547o | 8:38 | How to Audit Apps for Data Collection: Guide to Protecting Your Child's Digital Privacy!
+   - videoId: IiFGX-7-w_g | 4:37 | Lesson 4   Privacy, Consent & Digital Footprint
+   - videoId: TuOAlAd-IZQ | 2:10 | Digital Footprints, Online Privacy and Digital Identity Explained | Internet Safety
+
+14. TOPIC: Basic troubleshooting and technical support
+   topicSlug: basic-troubleshooting-and-technical-support
+   - videoId: 8hqBKRbHEqQ | 9:16 | A 9-Step Troubleshooting Process That Works for Almost Any IT Issue
+   - videoId: vgisbCjtHz4 | 15:57 | Network Troubleshooting for Beginners - 3 commands , 1 framework,  3 methods
+   - videoId: YLYdwlgwCZI | 1:47:33 | Help Desk Tier 1, Top Trouble Tickets Training Video, Real Life Lesson to work Help Desk.
+
+15. TOPIC: Responsible use of AI tools and automation
+   topicSlug: responsible-use-of-ai-tools-and-automation
+   - videoId: -JLJRPq6_a0 | 2:18 | Module 8 Lesson 1. Careers in AI & Automation
+   - videoId: ad79nYk2keg | 5:28 | What Is AI? | Artificial Intelligence | What is Artificial Intelligence? | AI In 5 Mins |Simplilearn
+   - videoId: Q020C-Jw0o8 | 9:11 | The Importance of AI Governance

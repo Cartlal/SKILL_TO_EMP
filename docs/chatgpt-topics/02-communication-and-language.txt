@@ -1,0 +1,103 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Communication and Language
+
+1. TOPIC: Professional spoken communication
+   topicSlug: professional-spoken-communication
+   - videoId: wNhBF__3OwA | 48:31 | Business English for Client Meetings | Real Business English Conversations
+   - videoId: RRng9opRV98 | 4:18 | What is Verbal Communication? Key Elements | Types | Importance | Full Explained #communication
+   - videoId: tFVk5mxXj9c | 7:48 | Principles Of Effective Oral Communication | Business Communication | BBA | BCOM |
+
+2. TOPIC: Clear written communication
+   topicSlug: clear-written-communication
+   - videoId: 41JqiyA6hjs | 1:16 | Skills: Written Communication
+   - videoId: mQLEocJCDtE | 3:40 | Written Communication
+   - videoId: 5xLfQWjfMBY | 5:04 | Oral Vs Written Communication explained - Educationleaves
+
+3. TOPIC: Email, messaging and workplace etiquette
+   topicSlug: email-messaging-and-workplace-etiquette
+   - videoId: dxAuQHMtX5c | 3:26 | Email Etiquette
+   - videoId: 1XctnF7C74s | 7:01 | 8 Email Etiquette Tips - How to Write Better Emails at Work
+   - videoId: jT6VwYTCTxo | 2:04 | Instant Messaging Etiquette
+
+4. TOPIC: Meetings: agendas, participation, minutes and follow-ups
+   topicSlug: meetings-agendas-participation-minutes-and-follow-ups
+   - videoId: NHsTLSN6ozo | 11:06 | Minutes of Meeting | How  to write Meeting Minutes | Format | Example | Exercise
+   - videoId: Mdtm5odjEzY | 9:03 | Meeting Agenda | How to write an Agenda | Format | Example | Business Writing
+   - videoId: m6d9UB3KGM4 | 2:41 | How to Prepare a Meeting Agenda Step by Step | Whiteboard Explainer
+
+5. TOPIC: Presentations and public speaking
+   topicSlug: presentations-and-public-speaking
+   - videoId: 1sOgYNgq88E | 8:07 | What’s the best way to give a presentation?
+   - videoId: SDsxbYDfqXo | 21:32 | Presentation Skills For Teachers, Students & All The  Speakers - Public Speaking Techniques
+   - videoId: PelPKrrVwgU | 1:25 | How a world champion of public speaking prepares for presentations
+
+6. TOPIC: Storytelling and explaining complex ideas simply
+   topicSlug: storytelling-and-explaining-complex-ideas-simply
+   - videoId: _p6wEW5K_Ig | 4:53 | How to explain complex ideas so people listen
+   - videoId: zUByeURK1oE | 5:41 | Using Storytelling to Explain Complex Concepts
+   - videoId: Sqh6rt1hN2A | 13:31 | How to Explain Anything To Anyone (Even If It's Complex!)
+
+7. TOPIC: Persuasion, negotiation and influencing ethically
+   topicSlug: persuasion-negotiation-and-influencing-ethically
+   - videoId: Dels-j_wgwE | 13:16 | 7 Principles To Influence People (Use Them Ethically)
+   - videoId: cFdCzN7RYbw | 11:50 | Science Of Persuasion
+   - videoId: n1zNwA61Y7g | 5:59 | Using the Law of Reciprocity and Other Persuasion Techniques Correctly
+
+8. TOPIC: Asking good questions and clarifying requirements
+   topicSlug: asking-good-questions-and-clarifying-requirements
+   - videoId: dWjJNK2uW9E | 4:09 | Learn English Correctly:  Asking for Clarification
+   - videoId: FdhO1rXf5no | 1:51 | Asking Clarifying Questions - Language for Specific Purposes (InterCom Live: January 23, 2023)
+   - videoId: i-o4Q99KPUs | 2:59 | Cambridge Primary Path 2 " Oracy " Asking for Clarification
+
+9. TOPIC: Giving and receiving feedback
+   topicSlug: giving-and-receiving-feedback
+   - videoId: sPWRjjj2iok | 10:55 | How to Give & Get Constructive Feedback | Dr. Adam Grant & Dr. Andrew Huberman
+   - videoId: wtl5UrrgU8c | 5:02 | The secret to giving great feedback | The Way We Work, a TED series
+   - videoId: fGWYyvPhsf8 | 2:00 | Giving Critical Feedback | Simon Sinek
+
+10. TOPIC: Conflict resolution and difficult conversations
+   topicSlug: conflict-resolution-and-difficult-conversations
+   - videoId: LZu16ZaLgJM | 15:45 | How to Lead Tough Conversations | Adar Cohen | TEDxKeene
+   - videoId: DoCi_JECwvY | 11:09 | The secret to conflict resolution | Shannon Pearson | TEDxSurrey
+   - videoId: jUF9sY4HvxY | 10:10 | A hostage negotiator on how to resolve conflict | Karleen Savage | TEDxValparaisoUniversity
+
+11. TOPIC: Interview communication and self-introduction
+   topicSlug: interview-communication-and-self-introduction
+   - videoId: f_N3PGvnVKg | 9:45 | How to introduce yourself—and get hired | Rebecca Okamoto | TEDxNorthwesternU
+   - videoId: RfFbA5uHqqw | 5:49 | Master Your Communication Skills For Interviews | Watch This To Clear Any Job Interview
+   - videoId: JVNTT3oGB90 | 1:26 | How to Introduce Yourself Like a PRO in a Team Meeting | Alpha Board
+
+12. TOPIC: Listening, empathy and cross-cultural communication
+   topicSlug: listening-empathy-and-cross-cultural-communication
+   - videoId: 45BRrYjsBfc | 4:28 | What is Cross-Cultural Communication? How to communicate with the people of different cultures?
+   - videoId: pAgQY8-mFDA | 3:11 | The Art of Empathy in Active Listening: Master Cross-Cultural Communication
+   - videoId: 0W9iLrfyq20 | 3:01 | Understanding Cultural Communication Differences
+
+13. TOPIC: English for professional settings
+   topicSlug: english-for-professional-settings
+   - videoId: XlmKqkZkfqI | 16:51 | The Best Professional Connectors to Explain Your Opinions in English
+   - videoId: pfRw6wg-QqE | 11:54 | 5 things you MUST KNOW to master Professional English | Business English
+   - videoId: Sgl8fWShZxw | 20:12 | Professional English Practice
+
+14. TOPIC: Additional languages relevant to location or career
+   topicSlug: additional-languages-relevant-to-location-or-career
+   - videoId: 5lAZdJAaaPw | 0:45 | Foreign Language Jobs Explained: BPO, KPO & Education Sector Careers | Part 3 | iB Language classes
+   - videoId: 9Cla3vkWOfM | 8:02 | AI & ML Explained in Simple Language | Beginner to Career Guide l AI & Machine Learning Explained
+   - videoId: cWDZU4r3HcQ | 0:46 | Foreign Language Job Sectors Explained — How Language Skills Get You Hired at MNCs (Part 2)
+
+15. TOPIC: Technical writing, documentation and report writing
+   topicSlug: technical-writing-documentation-and-report-writing
+   - videoId: vT5pcc30Ffw | 1:16:05 | Technical Writing Course for Beginners
+   - videoId: 860LtRxP3rw | 8:49 | Report Writing | How to write a Report | Format | Example | Blood Donation Camp
+   - videoId: epVUYfZ2Yv0 | 31:53 | Technical Writing & Report Writing | Complete Introduction for Teachers & Professionals | Unit 1

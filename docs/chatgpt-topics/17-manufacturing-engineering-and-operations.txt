@@ -1,0 +1,115 @@
+You are writing multiple choice questions that pop up while a young learner in India watches a lesson video, to check they are following the topic.
+
+Below is a list of topics, each with its lesson videos (id, title, length). For EVERY video write exactly 3 questions.
+Rules:
+- You have not seen the video. Test the core ideas a good lesson with that title would teach. Never say "in the video" or quote the speaker.
+- Easy first, a little harder last. Simple English.
+- Each question has exactly 4 different options, exactly one correct, plausible wrong options, similar length. No "all of the above" or "none of the above". Vary where the correct option sits.
+- "explanation" is one or two sentences on why the answer is right.
+- Reply with ONE JSON array and nothing else, in this exact shape (correctIndex is 0 to 3):
+[{"topicSlug":"...","videoId":"...","questions":[{"text":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}]
+- Copy topicSlug and videoId exactly from the list. Do not skip any video.
+
+AREA: Manufacturing, Engineering and Operations
+
+1. TOPIC: Engineering drawing and technical documentation
+   topicSlug: engineering-drawing-and-technical-documentation
+   - videoId: 3ZSOCd0dQuw | 1:11:20 | Complete Engineering Drawing in one shot with Practical Drawings | Exam + Interview + CNC Industry
+   - videoId: HpBwIwuiB_E | 49:35 | Engineering Drawing: The Ultimate Assembly Guide
+   - videoId: PVqYODH1Fa0 | 18:06 | Overview of Basic Elements of Engineering Drawing (ISO)
+
+2. TOPIC: CAD and 3D modelling
+   topicSlug: cad-and-3d-modelling
+   - videoId: KhYDvfu95z4 | 13:28 | Learn CAD in 10 Min : Turn Your Ideas into Reality
+   - videoId: wY3rezjj9es | 10:27 | AutoCAD 2018 3D Tutorial for Beginners
+   - videoId: 3rHp2Wb06KQ | 31:48 | MitCAD 0.72 Beginner Tutorial | Getting Started with 3D Modeling
+
+3. TOPIC: Materials and manufacturing processes
+   topicSlug: materials-and-manufacturing-processes
+   - videoId: Um_g8sQ_p3Y | 10:29 | How Things Are Made | An Animated Introduction to Manufacturing Processes
+   - videoId: WVOk5FUqbGs | 8:07 | Manufacturing Processes Classification hindi
+   - videoId: BJwqZi2iaz8 | 8:01 | MCQ on Manufacturing Processes | Basics of Manufacturing Process | Production Processes | MCQ
+
+4. TOPIC: Quality control and quality assurance
+   topicSlug: quality-control-and-quality-assurance
+   - videoId: E4IZaMmWqso | 2:28:12 | QA/QC in Construction –Complete 2-Hour Masterclass | Quality Assurance & Quality Control for Civil
+   - videoId: AKLuQaPWcdg | 9:27:16 | Learn Testing And Quality Assurance Complete Course
+   - videoId: ElLwRsLAhv8 | 16:15 | 7 Quality Control Tools | 7 QC TOOLS | 7 Basic Quality Tools or Problem Solving Tools (हिंदी में)
+
+5. TOPIC: Measurement, tolerances and metrology
+   topicSlug: measurement-tolerances-and-metrology
+   - videoId: rCHzj2tG0FE | 16:07 | Fits & Tolerance Grade of Metrology Measurement
+   - videoId: UhKs2mh867I | 2:41 | Limit, Fit, Allowance & Tolerance | Hole and Shaft Terminology | Metrology | Shubham Kola
+   - videoId: 1BrUPNt9yMg | 8:56 | Mechanical Measurement and Metrology  Tolerance  Limits fit problem1 - MMM
+
+6. TOPIC: Lean principles and waste reduction
+   topicSlug: lean-principles-and-waste-reduction
+   - videoId: s2HCrhNVfak | 8:08 | Lean Six Sigma In 8 Minutes | What Is Lean Six Sigma? | Lean Six Sigma Explained | Simplilearn
+   - videoId: gixa9MHNPaM | 8:26 | What is Lean manufacturing? 5 functions of Lean Manufacturing | Lean Production
+   - videoId: wfsRAZUnonI | 1:57 | Four Principles Lean Management - Get Lean in 90 Seconds
+
+7. TOPIC: Six Sigma and process improvement
+   topicSlug: six-sigma-and-process-improvement
+   - videoId: 4EDYfSl-fmc | 8:59 | Six Sigma In 9 Minutes | What Is Six Sigma? | Six Sigma Explained | Six Sigma Training | Simplilearn
+   - videoId: KfFez57ay6E | 6:48:35 | Six Sigma Full Course in 7 Hours | Six Sigma Green Belt Training | Six Sigma Training | Simplilearn
+   - videoId: s2HCrhNVfak | 8:08 | Lean Six Sigma In 8 Minutes | What Is Lean Six Sigma? | Lean Six Sigma Explained | Simplilearn
+
+8. TOPIC: Production planning and scheduling
+   topicSlug: production-planning-and-scheduling
+   - videoId: RsILsXnKrwk | 36:37 | Manufacturing Production Planning & Scheduling in Excel | Complete Training
+   - videoId: K4Mjg0mOkX8 | 6:21:14 | SAP PP Full Course in 2026 | 🔥Zero to Hero Tutorial (S/4HANA)  | Production Planning Module
+   - videoId: 0MFUnqco_gk | 7:17 | AI for Production Planning & Scheduling | Optimizing Manufacturing with Intelligent Planning| Uplatz
+
+9. TOPIC: Inventory and warehouse management
+   topicSlug: inventory-and-warehouse-management
+   - videoId: 0NOER-Lle-0 | 11:36 | Inventory Management  in 11 minutes
+   - videoId: Q0g7xwJKSS4 | 32:34 | INVENTORY MANAGEMENT IN HINDI | Concept, Importance, Types, Models/Techniques etc | BBA/MBA/Bcom ppt
+   - videoId: o-S2Z_Dl9kw | 12:56 | What Is a Warehouse Management System (WMS)? | Explained in 12 minutes
+
+10. TOPIC: Supply chain and logistics
+   topicSlug: supply-chain-and-logistics
+   - videoId: Lpp9bHtPAN0 | 6:36 | Supply Chain Management In 6 Minutes | What Is Supply Chain Management? | Simplilearn
+   - videoId: Tb2zZ8AKftY | 11:13:39 | COMPLETE Supply Chain Management Course (FREE) | Supply Chain Management Full Course | Intellipaat
+   - videoId: qYac28pJ_hc | 18:18 | Supply Chain Management (SCM) Explained in 18 min
+
+11. TOPIC: Industrial safety and risk assessment
+   topicSlug: industrial-safety-and-risk-assessment
+   - videoId: On0Pv-Ky23c | 15:59 | Hazard Identification & Risk Assessment (HIRA) | HIRA In Details || HSE STUDY GUIDE
+   - videoId: sfQdP7WUVYQ | 3:46 | What is a Risk Assessment? | 4 Key Elements & How To Perform a Risk Assessment | SafetyCulture
+   - videoId: F4aNvkh2RR4 | 20:15 | Risk Assessment | Risk Assessment Objective / 5 Steps / Risk Matrix /How to prepare Risk Assessment
+
+12. TOPIC: Maintenance and reliability
+   topicSlug: maintenance-and-reliability
+   - videoId: ifyBwkx5Nws | 4:33 | Operations Management: Maintenance and Reliability II – System Reliability with Parallel Redundancy
+   - videoId: Ir2g2pM_MBQ | 1:45:39 | CMRP Full Course 2026 🚀 | Certified Maintenance & Reliability Professional | Complete Training
+   - videoId: 1dxl6uv1RBg | 7:42 | Reliability Centered Maintenance (RCM) Explained
+
+13. TOPIC: PLC, SCADA and industrial automation
+   topicSlug: plc-scada-and-industrial-automation
+   - videoId: K5E4moqp69w | 10:41 | Best Roadmap to MASTER PLC & SCADA Programming in 2026 | Electrical engineers must watch.
+   - videoId: B0BBWUkZsZ8 | 6:01 | MASTER PLC & SCADA Programming For free in 2026 | Electrical engineers must watch.
+   - videoId: fHzAZ1fjVus | 4:26 | What is SCADA? | Learn PLC Programming in Kannada | SCADA Explained #develuptechnical #plc #scada
+
+14. TOPIC: Sensors, actuators and instrumentation
+   topicSlug: sensors-actuators-and-instrumentation
+   - videoId: XI49uFm5HRE | 5:32 | What Is a Sensor, Active and Passive Sensors Explained
+   - videoId: LHn7O6PUaoY | 5:10 | What is an Actuator?
+   - videoId: NucRo8o8rxY | 3:16 | Sensors & Actuators in Hindi
+
+15. TOPIC: Electrical and electronics fundamentals
+   topicSlug: electrical-and-electronics-fundamentals
+   - videoId: ficXWxuM6sE | 18:29 | Complete Basics Of Electrical Engineering – 3D Animation
+   - videoId: 0IzOVXvXL9o | 2:02:41 | Electronics Fundamentals | Your Complete Beginner's Guide 2025 | Electronics Fundamentals Deep Dive
+   - videoId: E-pUj5Lpgog | 21:35 | Electricity Fundamentals Explained for Beginners | தமிழில் | Electronic Components Series
+
+16. TOPIC: Sustainability and energy efficiency
+   topicSlug: sustainability-and-energy-efficiency
+   - videoId: UOoFYXQax68 | 4:50 | Sustainability Basics: Energy Efficiency and Conservation
+   - videoId: E36m5uvo34c | 22:35 | Designing for Sustainability | Energy Modelling made easy
+   - videoId: D11iFUw_ImU | 3:14 | Energy Efficiency 101
+
+17. TOPIC: Industry 4.0 and industrial data systems
+   topicSlug: industry-4-0-and-industrial-data-systems
+   - videoId: bNfZWqDLW0Q | 12:51 | What is Industry 4.0? | What are the key Industry 4.0 technologies | All explained in 10 minutes.
+   - videoId: W3oou-b8ui8 | 13:16 | Industry 4.0 Full Course Tutorial for Beginners | Online Industry 4.0 Course Part - 7 | Henry Harvin
+   - videoId: XfpUuautQDY | 32:00 | Week 12: Lecture 57: Industry 4.0 - IIoT, Cloud Computing, Horizontal & Vertical System Integration
