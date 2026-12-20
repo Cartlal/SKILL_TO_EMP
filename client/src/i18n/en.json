@@ -51,11 +51,11 @@
       "admin": "Admin view"
     },
     "nav": {
-      "dashboard": "Dashboard",
+      "dashboard": "Home",
       "challenges": "Challenges",
-      "proveProject": "Prove project",
-      "roadmap": "Roadmap",
-      "credential": "Credential",
+      "proveProject": "Project proof",
+      "roadmap": "My roadmap",
+      "credential": "My credential",
       "candidateSearch": "Candidate search",
       "shortlist": "Shortlist",
       "cohort": "Cohort",
@@ -67,13 +67,19 @@
       "learn": "Learn",
       "videoQuestions": "Video questions",
       "jobs": "Jobs",
-      "invites": "Invites",
+      "invites": "Employer invites",
       "recruiters": "Recruiters",
       "credentials": "Credentials",
       "contentReview": "Content review",
-      "jobsBoard": "Jobs",
-      "applications": "Applications"
-    }
+      "jobsBoard": "Find jobs",
+      "applications": "My applications"
+    },
+    "group": {
+      "grow": "Grow",
+      "work": "Work",
+      "support": "Help"
+    },
+    "more": "More"
   },
   "charts": {
     "radarAria": "Required versus proven skill levels",

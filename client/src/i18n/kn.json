@@ -51,11 +51,11 @@
       "admin": "ನಿರ್ವಾಹಕರ ನೋಟ"
     },
     "nav": {
-      "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "dashboard": "ಮುಖಪುಟ",
       "challenges": "ಸವಾಲುಗಳು",
-      "proveProject": "ಪ್ರಾಜೆಕ್ಟ್ ಸಾಬೀತುಪಡಿಸಿ",
-      "roadmap": "ಮಾರ್ಗಸೂಚಿ",
-      "credential": "ಪ್ರಮಾಣಪತ್ರ",
+      "proveProject": "ಪ್ರಾಜೆಕ್ಟ್ ಸಾಬೀತು",
+      "roadmap": "ನನ್ನ ಮಾರ್ಗಸೂಚಿ",
+      "credential": "ನನ್ನ ಪ್ರಮಾಣಪತ್ರ",
       "candidateSearch": "ಅಭ್ಯರ್ಥಿ ಹುಡುಕಾಟ",
       "shortlist": "ಶಾರ್ಟ್‌ಲಿಸ್ಟ್",
       "cohort": "ಕೋಹಾರ್ಟ್",
@@ -64,9 +64,16 @@
       "reviews": "ಮರುಪರಿಶೀಲನೆಗಳು",
       "auditLog": "ಆಡಿಟ್ ದಾಖಲೆ",
       "myReviews": "ಮರುಪರಿಶೀಲನೆ ವಿನಂತಿಗಳು",
-      "jobsBoard": "ಉದ್ಯೋಗಗಳು",
-      "applications": "ಅರ್ಜಿಗಳು"
-    }
+      "jobsBoard": "ಉದ್ಯೋಗ ಹುಡುಕಿ",
+      "applications": "ನನ್ನ ಅರ್ಜಿಗಳು",
+      "invites": "ಉದ್ಯೋಗದಾತರ ಆಹ್ವಾನ"
+    },
+    "group": {
+      "grow": "ಬೆಳೆಯಿರಿ",
+      "work": "ಕೆಲಸ",
+      "support": "ಸಹಾಯ"
+    },
+    "more": "ಇನ್ನಷ್ಟು"
   },
   "charts": {
     "radarAria": "ಅಗತ್ಯವಿರುವ ಮತ್ತು ಸಾಬೀತಾದ ಕೌಶಲ್ಯ ಮಟ್ಟಗಳು",

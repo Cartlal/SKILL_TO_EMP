@@ -51,11 +51,11 @@
       "admin": "प्रशासक दृश्य"
     },
     "nav": {
-      "dashboard": "डैशबोर्ड",
+      "dashboard": "होम",
       "challenges": "चुनौतियाँ",
-      "proveProject": "प्रोजेक्ट सिद्ध करें",
-      "roadmap": "रोडमैप",
-      "credential": "प्रमाणपत्र",
+      "proveProject": "प्रोजेक्ट प्रमाण",
+      "roadmap": "मेरा रोडमैप",
+      "credential": "मेरा प्रमाणपत्र",
       "candidateSearch": "उम्मीदवार खोज",
       "shortlist": "शॉर्टलिस्ट",
       "cohort": "बैच",
@@ -64,9 +64,16 @@
       "reviews": "समीक्षाएँ",
       "auditLog": "ऑडिट लॉग",
       "myReviews": "समीक्षा अनुरोध",
-      "jobsBoard": "नौकरियाँ",
-      "applications": "आवेदन"
-    }
+      "jobsBoard": "नौकरी खोजें",
+      "applications": "मेरे आवेदन",
+      "invites": "नियोक्ता आमंत्रण"
+    },
+    "group": {
+      "grow": "सीखें",
+      "work": "काम",
+      "support": "मदद"
+    },
+    "more": "और"
   },
   "charts": {
     "radarAria": "आवश्यक बनाम सिद्ध कौशल स्तर",

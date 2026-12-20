@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import type { UserRole } from 'shared';
@@ -7,18 +7,20 @@ import { BackButton, BrandMark } from './ui';
 import { useAuth, type Lang } from '../lib/auth';
 import { useOfflineQueue } from '../lib/useOfflineQueue';
 
-const NAV_KEYS: Record<UserRole, { to: string; key: string }[]> = {
+type NavItem = { to: string; key: string; group?: string; phone?: boolean };
+
+const NAV_KEYS: Record<UserRole, NavItem[]> = {
   learner: [
-    { to: '/learner', key: 'shell.nav.dashboard' },
-    { to: '/learner/learn', key: 'shell.nav.learn' },
-    { to: '/learner/challenge', key: 'shell.nav.challenges' },
+    { to: '/learner', key: 'shell.nav.dashboard', group: 'shell.group.grow', phone: true },
+    { to: '/learner/learn', key: 'shell.nav.learn', phone: true },
+    { to: '/learner/challenge', key: 'shell.nav.challenges', phone: true },
     { to: '/learner/project', key: 'shell.nav.proveProject' },
     { to: '/learner/roadmap', key: 'shell.nav.roadmap' },
     { to: '/learner/credential', key: 'shell.nav.credential' },
-    { to: '/learner/jobs', key: 'shell.nav.jobsBoard' },
+    { to: '/learner/jobs', key: 'shell.nav.jobsBoard', group: 'shell.group.work', phone: true },
     { to: '/learner/applications', key: 'shell.nav.applications' },
     { to: '/learner/invites', key: 'shell.nav.invites' },
-    { to: '/learner/reviews', key: 'shell.nav.myReviews' }
+    { to: '/learner/reviews', key: 'shell.nav.myReviews', group: 'shell.group.support' }
   ],
   recruiter: [
     { to: '/recruiter', key: 'shell.nav.candidateSearch' },
@@ -86,9 +88,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
   if (!user) return <>{children}</>;
   const items = NAV_KEYS[user.role];
   // The first menu entry of each role is its home page, where there is nothing to go back to.
+  const flagged = items.filter((i) => i.phone);
+  const phoneTabs = flagged.length > 0 ? flagged : items.slice(0, 4);
+  const hasMore = items.length > phoneTabs.length;
   const isHome = pathname === items[0]?.to;
   const signOut = async () => {
     await logout();
@@ -103,7 +109,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <b>{tr(`shell.roles.${user.role}`)}</b>
         </div>
         <nav className="side-nav">
-          {items.map((i) => <NavLink key={i.to} to={i.to} end>{tr(i.key)}</NavLink>)}
+          {items.map((i) => (
+            <span key={i.to} className="side-item">
+              {i.group && <span className="side-group">{tr(i.group)}</span>}
+              <NavLink to={i.to} end>{tr(i.key)}</NavLink>
+            </span>
+          ))}
         </nav>
         <div className="side-foot stack">
           <div>
@@ -133,8 +144,18 @@ export function Shell({ children }: { children: ReactNode }) {
         <OfflineBar />
         {children}
       </div>
-      <nav className="tabs" style={{ gridTemplateColumns: `repeat(${Math.min(items.length, 5)}, minmax(0, 1fr))` }}>
-        {items.slice(0, 5).map((i) => <NavLink key={i.to} to={i.to} end>{tr(i.key)}</NavLink>)}
+      {moreOpen && (
+        <div className="more-sheet" role="dialog" aria-label={tr('shell.more')}>
+          {items.filter((i) => !phoneTabs.includes(i)).map((i) => (
+            <NavLink key={i.to} to={i.to} end onClick={() => setMoreOpen(false)}>{tr(i.key)}</NavLink>
+          ))}
+        </div>
+      )}
+      <nav className="tabs" style={{ gridTemplateColumns: `repeat(${phoneTabs.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))` }}>
+        {phoneTabs.map((i) => <NavLink key={i.to} to={i.to} end onClick={() => setMoreOpen(false)}>{tr(i.key)}</NavLink>)}
+        {hasMore && (
+          <button type="button" className={moreOpen ? 'active' : ''} aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)}>{tr('shell.more')}</button>
+        )}
       </nav>
     </div>
   );
