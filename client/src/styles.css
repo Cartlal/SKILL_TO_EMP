@@ -467,3 +467,7 @@ a { color: inherit; }
 /* While the camera check flags something, the small preview is blurred; it clears as soon as the view is normal again. */
 .exam-cam video { transition: filter 0.2s ease; }
 .exam-cam.warn video { filter: blur(14px) brightness(0.8); }
+
+/* Camera anomaly: the whole exam screen is blurred and not clickable until the view is normal again. The camera chip (z-index 900) stays on top. */
+.exam-blur { position: fixed; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; background: rgba(17, 17, 17, 0.35); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.exam-blur-card { display: flex; flex-direction: column; gap: 6px; max-width: 360px; padding: 16px 20px; border-radius: var(--radius-card, 16px); background: #111111; color: #ffffff; text-align: center; }

@@ -1128,7 +1128,8 @@
     "gazeAway": "Eyes away from screen",
     "handsOdd": "Unusual hands in view",
     "deviceSeen": "Phone or book in view",
-    "lensBlocked": "Camera covered"
+    "lensBlocked": "Camera covered",
+    "blurNote": "The screen is blurred while this is flagged. It clears as soon as the camera view is normal again."
   },
   "hiring": {
     "recruiterDecides": "AI recommendation only - the recruiter decides.",

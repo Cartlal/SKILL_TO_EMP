@@ -123,12 +123,13 @@ export function useDesktopExam() {
     setBlockedWarning([]);
     setFocusLost(false);
     setClosePromptOpen(false);
-    if (!isDesktop() || !useSecure) {
+    if (!isDesktop()) {
       setExamActive(false);
       return;
     }
     try {
-      const first = await startExam(attemptId);
+      // The standard tier is watched too, only without the lock, so a blocked program is still seen and recorded.
+      const first = await startExam(attemptId, useSecure);
       setExamActive(true);
       if (first.blocked.length > 0) {
         setBlockedWarning([...new Set(first.blocked.map((b) => b.name))]);

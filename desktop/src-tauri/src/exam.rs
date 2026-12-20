@@ -12,6 +12,8 @@ const RESCAN_EVERY: Duration = Duration::from_secs(5);
 #[derive(Default)]
 pub struct ExamState {
     active: bool,
+    /// True when the window was locked (full screen, always on top, copy lock). The standard tier only watches.
+    locked: bool,
     /// Bumped on every start and end, so a stale scan thread knows to stop.
     generation: u64,
     attempt_id: String,
@@ -31,14 +33,17 @@ fn now_ms() -> u64 {
 
 type Shared<'a> = State<'a, Mutex<ExamState>>;
 
-/// Starts exam mode for one attempt: locks the window and begins rescanning.
+/// Starts exam mode for one attempt and begins rescanning. With `lock` the window is also locked down;
+/// without it the attempt is only watched, so a learner who continues despite a blocked program is still recorded.
 #[tauri::command]
 pub fn start_exam(
     app: AppHandle,
     window: Window,
     state: Shared<'_>,
     attempt_id: String,
+    lock: Option<bool>,
 ) -> Result<ScanResult, String> {
+    let lock = lock.unwrap_or(true);
     let first = scan_system();
     let generation = {
         let mut s = state.lock().map_err(|_| "state unavailable")?;
@@ -47,6 +52,7 @@ pub fn start_exam(
         }
         *s = ExamState {
             active: true,
+            locked: lock,
             generation: s.generation + 1,
             attempt_id,
             started_at: now_ms(),
@@ -55,10 +61,12 @@ pub fn start_exam(
         };
         s.generation
     };
-    let _ = window.set_fullscreen(true);
-    let _ = window.set_always_on_top(true);
-    clear_clipboard();
-    set_copy_lock(&window, true);
+    if lock {
+        let _ = window.set_fullscreen(true);
+        let _ = window.set_always_on_top(true);
+        clear_clipboard();
+        set_copy_lock(&window, true);
+    }
     spawn_rescans(app, generation);
     Ok(first)
 }
@@ -70,15 +78,16 @@ pub fn end_exam(
     state: Shared<'_>,
     key: State<'_, DeviceKey>,
 ) -> Result<SignedReport, String> {
-    let report = {
+    let (report, was_locked) = {
         let mut s = state.lock().map_err(|_| "state unavailable")?;
         if !s.active {
             return Err("No exam in progress".into());
         }
         close_open_blur(&mut s);
+        let was_locked = s.locked;
         s.active = false;
         s.generation += 1;
-        build_report(
+        let report = build_report(
             &key,
             ReportInput {
                 attempt_id: &s.attempt_id,
@@ -88,12 +97,15 @@ pub fn end_exam(
                 focus_lost_count: s.focus_lost_count,
                 focus_lost_ms: s.focus_lost_ms,
             },
-        )
+        );
+        (report, was_locked)
     };
-    set_copy_lock(&window, false);
-    clear_clipboard();
-    let _ = window.set_always_on_top(false);
-    let _ = window.set_fullscreen(false);
+    if was_locked {
+        set_copy_lock(&window, false);
+        clear_clipboard();
+        let _ = window.set_always_on_top(false);
+        let _ = window.set_fullscreen(false);
+    }
     Ok(sign_report(&key, report))
 }
 

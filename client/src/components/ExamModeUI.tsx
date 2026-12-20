@@ -52,6 +52,7 @@ export function DesktopExamChecklist({
 
 export function DesktopExamBanner({
   examActive,
+  secure = true,
   blockedWarning,
   focusLost,
   closePromptOpen,
@@ -59,6 +60,8 @@ export function DesktopExamBanner({
   onLeave
 }: {
   examActive: boolean;
+  /** False for a watched-only attempt: the banner then does not claim the secure tier. */
+  secure?: boolean;
   blockedWarning: string[];
   focusLost: boolean;
   closePromptOpen: boolean;
@@ -72,7 +75,7 @@ export function DesktopExamBanner({
       {examActive && (
         <div className="notice between" role="status">
           <span className="mono">{tr('integrity.examBanner')}</span>
-          <span className="badge fill">{tr('integrity.tierSecure')}</span>
+          {secure && <span className="badge fill">{tr('integrity.tierSecure')}</span>}
         </div>
       )}
       {blockedWarning.length > 0 && (

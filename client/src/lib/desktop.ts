@@ -47,9 +47,9 @@ export async function scanEnvironment(): Promise<ScanResult> {
   return tauriInvoke<ScanResult>('scan_environment');
 }
 
-/** Enters fullscreen exam mode for `attemptId` and starts 15-second background rescans. */
-export async function startExam(attemptId: string): Promise<ScanResult> {
-  return tauriInvoke<ScanResult>('start_exam', { attemptId });
+/** Starts exam mode for `attemptId` with background rescans every 5 seconds. `lock` false watches the attempt without full screen, always-on-top or the copy lock (the standard tier). */
+export async function startExam(attemptId: string, lock = true): Promise<ScanResult> {
+  return tauriInvoke<ScanResult>('start_exam', { attemptId, lock });
 }
 
 /** Exits fullscreen exam mode and returns the Ed25519-signed environment report. */

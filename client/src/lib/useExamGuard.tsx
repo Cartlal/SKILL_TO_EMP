@@ -412,6 +412,14 @@ export function useExamGuard(sessionKey: string | null, options: { enabled: bool
           />
           <span className="exam-cam-label">{chipText}</span>
         </div>
+        {camera === 'on' && !blocked && (faceStatus !== 'ok' || visionStatus !== 'ok') && (
+          <div className="exam-blur" role="alert" aria-live="assertive">
+            <div className="exam-blur-card">
+              <strong>{chipText}</strong>
+              <span className="small">{tr('exam.blurNote')}</span>
+            </div>
+          </div>
+        )}
         {blocked && (
           <div className="exam-gate" role="dialog" aria-modal="true" aria-label={tr('exam.gateTitle')}>
             <div className="exam-gate-card stack">

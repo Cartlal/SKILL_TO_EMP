@@ -204,6 +204,7 @@ export default function Project() {
       {guard.overlay}
       <DesktopExamBanner
         examActive={desktopExam.examActive}
+        secure={desktopExam.secureSession}
         blockedWarning={desktopExam.blockedWarning}
         focusLost={desktopExam.focusLost}
         closePromptOpen={desktopExam.closePromptOpen}

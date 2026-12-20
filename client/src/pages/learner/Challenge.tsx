@@ -483,6 +483,7 @@ export default function Challenge() {
       {guard.overlay}
       <DesktopExamBanner
         examActive={desktopExam.examActive}
+        secure={desktopExam.secureSession}
         blockedWarning={desktopExam.blockedWarning}
         focusLost={desktopExam.focusLost}
         closePromptOpen={desktopExam.closePromptOpen}
