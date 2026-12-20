@@ -13,6 +13,7 @@ Start with the project README at the repository root, then pick what you need.
 | [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md) | Secrets, sessions, headers, input handling, privacy by construction, anti-cheating limits, fairness controls |
 | [DESKTOP_AND_INTEGRITY.md](DESKTOP_AND_INTEGRITY.md) | Desktop exam app, tiers, phone and browser checks, device trust |
 | [LEARNING.md](LEARNING.md) | Learning library, study gate, timed two-stage pressure checks, rules, routes, tests |
+| [USER_FLOW.md](USER_FLOW.md) | Learner journey: sign up, profile steps, resume scan, GitHub import, first challenge |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Server layout, production settings, nginx rules, update steps, desktop release |
 | [DYNAMIC_QUESTIONS.md](DYNAMIC_QUESTIONS.md) | Which questions the model writes on demand (project code, learning checks), validation, cache, fallbacks, switch |
 | [CLIENT_GUIDE.md](CLIENT_GUIDE.md) | Client folders, routes, API helper, languages, signals, offline, accessibility, adding a screen |

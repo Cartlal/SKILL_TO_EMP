@@ -13,12 +13,29 @@ export const loginRequestSchema = z.object({
 });
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
 
+/** POST /auth/register: a learner creates their own account. Other roles are created by the team. */
+export const registerRequestSchema = z.object({
+  displayName: z.string().trim().min(2, 'Enter your name').max(80),
+  email: z.string().trim().toLowerCase().email().max(254),
+  password: z
+    .string()
+    .min(10, 'Use at least 10 characters')
+    .max(128)
+    .refine((p) => /[A-Za-z]/.test(p) && /\d/.test(p), 'Use letters and at least one number'),
+  lang: z.enum(['en', 'kn', 'hi']).default('en'),
+  /** Must be true: the learner has read how scores, credentials and data are used. */
+  acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Please accept to continue' }) })
+});
+export type RegisterRequest = z.infer<typeof registerRequestSchema>;
+
 export const sessionUserSchema = z.object({
   id: z.string(),
   email: z.string(),
   role: userRoleSchema,
   displayName: z.string(),
-  learnerId: z.string().nullable()
+  learnerId: z.string().nullable(),
+  /** False for a learner who has signed up but not finished the profile steps. True for every other account. */
+  profileComplete: z.boolean()
 });
 export type SessionUser = z.infer<typeof sessionUserSchema>;
 

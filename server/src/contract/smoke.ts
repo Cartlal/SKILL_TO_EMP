@@ -27,6 +27,12 @@ const SAMPLE_BODIES: Record<string, unknown> = {
   'post /projects/:id/answers': { questionN: 1, skip: true },
   'post /projects/:id/live-change/submit': { code: 'x' },
   'post /admin/credentials/:id/revoke': { reason: 'issued in error' },
+  // The demo email is taken, so the route is reached and refused with 409 and no account is created.
+  'post /auth/register': { displayName: 'Smoke Test', email: 'l004@demo.test', password: 'smoke-test-1234', lang: 'en', acceptTerms: true },
+  // PDF bytes claimed as a PNG: refused with 400 before any model call.
+  'post /profile/resume-scan': { mimeType: 'image/png', dataBase64: 'JVBERi0xLjQK'.repeat(10) },
+  // A username that does not exist keeps the smoke run from spending GitHub's rate limit on a real listing.
+  'post /profile/github-import': { username: 'no-such-user-udyog-setu-smoke-0000' },
   'post /recruiter/search': { roleId: 'J02', skills: [{ skillId: 'S02', minLevel: 2 }], need: 'JS developer who speaks Kannada' },
   'post /recruiter/shortlist': { roleId: 'J02', pseudonym: 'Candidate 4821' },
   'patch /admin/reviews/:id': { resolution: 'Level confirmed after review' },
@@ -36,7 +42,8 @@ const SAMPLE_BODIES: Record<string, unknown> = {
 };
 
 const STATEFUL = new Set([
-  'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit', 'post /admin/challenges/generate'
+  'post /profile/resume-scan', 'post /profile/github-import',
+  'post /auth/register', 'post /roadmaps/me/weeks/:n/milestone', 'post /credentials', 'post /projects/:id/live-change/start', 'post /projects/:id/live-change/submit', 'post /admin/challenges/generate'
 ]);
 
 /** Picks a valid sample for each path parameter, by route family. */

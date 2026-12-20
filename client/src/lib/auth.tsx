@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { SessionUser, UserRole } from 'shared';
+import type { RegisterRequest, SessionUser, UserRole } from 'shared';
 import { readStoredLang, setUiLanguage, type SupportedLang } from '../i18n';
 import { ApiError, get, post } from './api';
 import { registerDesktopDeviceOnce } from './desktop';
@@ -12,6 +12,9 @@ interface AuthState {
   lang: Lang;
   setLang: (l: Lang) => void;
   login: (email: string, password: string, role: UserRole, keepSignedIn: boolean) => Promise<void>;
+  register: (input: RegisterRequest) => Promise<void>;
+  /** Reloads the signed-in user, for example after the profile steps are finished. */
+  refresh: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -45,12 +48,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (d.user.role === 'learner') void registerDesktopDeviceOnce(d.user.id);
   }, []);
 
+  const register = useCallback(async (input: RegisterRequest) => {
+    const d = await post<{ user: SessionUser }>('/auth/register', input);
+    setUser(d.user);
+  }, []);
+
+  const refresh = useCallback(async () => {
+    const d = await get<{ user: SessionUser }>('/auth/me');
+    setUser(d.user);
+  }, []);
+
   const logout = useCallback(async () => {
     await post('/auth/logout').catch(() => undefined);
     setUser(null);
   }, []);
 
-  return <AuthContext.Provider value={{ user, ready, lang, setLang: changeLang, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, ready, lang, setLang: changeLang, login, register, refresh, logout }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthState {

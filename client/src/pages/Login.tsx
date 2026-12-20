@@ -125,6 +125,11 @@ export default function Login() {
           </button>
           <div className="mono muted" style={{ textAlign: 'center' }}>{tr('login.or')}</div>
           <Link className="btn block" to="/verify">{tr('login.verifyNoLogin')}</Link>
+          {role === 'learner' && (
+            <p className="small" style={{ textAlign: 'center' }}>
+              {tr('login.noAccount')} <Link to="/signup">{tr('login.createAccount')}</Link>
+            </p>
+          )}
           <p className="small muted">{tr('login.sampleDisclaimer')}</p>
         </form>
       </section>

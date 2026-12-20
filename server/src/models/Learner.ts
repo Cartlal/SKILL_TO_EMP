@@ -35,6 +35,17 @@ const learnerSchema = new Schema(
       collegeTier: { type: String },
       marksPercent: { type: Number }
     },
+    /** False from sign-up until the learner finishes the profile steps. Seeded learners are complete. */
+    /** Learner-written profile text (headline, summary, education, projects, links). Never shown to recruiters. */
+    profile: {
+      headline: { type: String, default: '' },
+      summary: { type: String, default: '' },
+      education: { type: [{ _id: false, institution: String, degree: String, year: String }], default: [] },
+      projects: { type: [{ _id: false, title: String, description: String, link: String, source: String, languages: [String] }], default: [] },
+      links: { github: { type: String, default: '' }, linkedin: { type: String, default: '' }, portfolio: { type: String, default: '' } }
+    },
+    profileComplete: { type: Boolean, default: true },
+    consentAt: { type: Date },
     startedAt: { type: Date, default: () => new Date() }
   },
   { versionKey: false, timestamps: true }

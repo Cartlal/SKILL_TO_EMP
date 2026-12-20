@@ -100,7 +100,9 @@
     "or": "or",
     "verifyNoLogin": "Verify a credential - no login",
     "sampleDisclaimer": "Demo accounts use sample data only. No real personal data is stored.",
-    "validationError": "Enter a valid email and your password"
+    "validationError": "Enter a valid email and your password",
+    "noAccount": "New here?",
+    "createAccount": "Create a learner account"
   },
   "verify": {
     "signIn": "Sign in",
@@ -662,5 +664,181 @@
     "change": "Level changed to {{level}}",
     "reject": "Request declined",
     "listTitle": "Requests"
+  },
+  "signup": {
+    "heroKicker": "Free for learners",
+    "heroTitle": "Start your path to work.",
+    "steps": {
+      "one": "Create your account in a minute.",
+      "two": "Tell us your language, device and goal.",
+      "three": "Take a short adaptive challenge.",
+      "four": "Get a signed credential and a weekly plan."
+    },
+    "promise": "No college name appears on your credential. You choose what is shared.",
+    "kicker": "Create account",
+    "title": "Sign up as a learner",
+    "name": "Your name",
+    "nameHint": "Recruiters see a number such as Candidate 4821, not this name.",
+    "passwordHint": "At least 10 characters, with letters and a number.",
+    "confirm": "Confirm password",
+    "terms": "I understand that my answers are scored by rules and a model, that integrity signals are context for a human reviewer and never reject me by themselves, and that my data is used as described in the privacy note.",
+    "create": "Create account",
+    "creating": "Creating...",
+    "haveAccount": "Already have an account?",
+    "errName": "Enter your name (at least 2 letters)",
+    "errPassword": "Use at least 10 characters with letters and a number",
+    "errMismatch": "The two passwords do not match",
+    "errTerms": "Please tick the box to continue",
+    "errTaken": "An account with this email already exists. Sign in instead.",
+    "errGeneric": "Check the email and password and try again"
+  },
+  "profile": {
+    "kicker": "Profile · step {{step}} of {{total}}",
+    "progress": "Profile steps",
+    "steps": {
+      "about": {
+        "title": "About you",
+        "short": "About you",
+        "intro": "Your name stays private. Challenges and feedback appear in your language, and you are graded on logic, not fluency."
+      },
+      "device": {
+        "title": "Your device and time",
+        "short": "Device",
+        "intro": "We adjust the challenge format and offline options to what you have. This never changes your score."
+      },
+      "goal": {
+        "title": "Your target role",
+        "short": "Goal",
+        "intro": "Pick the job you want. Tick skills you already have; they are a starting point and are only credited once you prove them."
+      },
+      "privacy": {
+        "title": "Access and privacy",
+        "short": "Privacy",
+        "intro": "Choose how you want to take challenges and who can see your name. Check your answers, then begin."
+      },
+      "profile": {
+        "title": "Your profile and projects",
+        "short": "Profile",
+        "intro": "Everything here is optional and private to you. Scan a resume or import from GitHub to save typing, then check and edit what it found."
+      }
+    },
+    "nameTitle": "Name",
+    "name": "Your name",
+    "nameHint": "Shown only to you, and to your college if you allow it below.",
+    "uiLanguage": "App language",
+    "workLanguages": "Languages you work in",
+    "workLanguagesHint": "Recruiters can search for people who work in a language. Pick all that apply.",
+    "device": "Device you will use",
+    "deviceOptions": {
+      "basic-phone": {
+        "label": "Basic phone",
+        "hint": "Small screen, limited memory"
+      },
+      "mid-phone": {
+        "label": "Smartphone",
+        "hint": "A normal Android or iPhone"
+      },
+      "shared-laptop": {
+        "label": "Shared laptop",
+        "hint": "College lab or family computer"
+      },
+      "own-laptop": {
+        "label": "My own laptop",
+        "hint": "Best for longer coding tasks"
+      }
+    },
+    "connectivity": "Internet",
+    "linkOptions": {
+      "patchy": {
+        "label": "On and off",
+        "hint": "We will offer an offline pack"
+      },
+      "daily-limit": {
+        "label": "Daily data limit",
+        "hint": "We keep pages light"
+      },
+      "stable": {
+        "label": "Steady",
+        "hint": "Wi-Fi or a good plan"
+      }
+    },
+    "claimed": "Skills you already have",
+    "claimedHint": "Optional. Used to pick your first challenge. A skill counts only after you prove it.",
+    "privacy": "Privacy",
+    "shareName": "Show my name to my college",
+    "shareNameHint": "Off by default. Your college then sees your name in its dashboard. Recruiters never see it.",
+    "privacyNote": "Your gender, marks and college tier are never asked here and never affect scoring or search.",
+    "review": "Check your answers",
+    "back": "Back",
+    "next": "Next",
+    "saving": "Saving...",
+    "errName": "Enter your name (at least 2 letters)",
+    "errLanguages": "Pick at least one language you work in",
+    "errHours": "Study time must be between 1 and 60 hours a week",
+    "fastTitle": "Fill it in faster",
+    "fastIntro": "Read a resume, a LinkedIn export or your GitHub projects. You choose what to keep; nothing is added until you say so.",
+    "scanResume": "Scan a resume (PDF or photo)",
+    "scanHint": "Up to 4 MB. A clear, straight photo works.",
+    "reading": "Reading...",
+    "linkedinTitle": "LinkedIn: upload the export or paste the text",
+    "linkedinHint": "LinkedIn does not allow other sites to read profiles. On LinkedIn open your profile, choose More, then Save to PDF, and upload that PDF above, or paste your profile text here.",
+    "readText": "Read this text",
+    "linkedinMin": "At least 80 characters",
+    "githubUser": "GitHub username",
+    "githubPlaceholder": "GitHub username",
+    "importGithub": "Import from GitHub",
+    "githubFound": "Found {{count}} public projects. Tick the ones to add.",
+    "githubNone": "No public projects found for that user.",
+    "privacyOfScan": "A resume or pasted text is sent once to a language model to read, then thrown away. GitHub import lists only your public projects (name, summary, languages, link) and does not download your code. Only what you keep is saved.",
+    "scanDone": "Read it: {{projects}} projects and {{skills}} skills found. Empty fields below were filled in; check them.",
+    "scanUnreadable": "That file does not look like a resume, or it could not be read. Try a clearer file.",
+    "fileTooLarge": "The file must be under 4 MB",
+    "offersTitle": "Found projects",
+    "offersCount": "{{count}} found",
+    "addSelected": "Add {{count}} selected",
+    "dismiss": "Dismiss",
+    "maxProjects": "You can keep up to 6 projects.",
+    "aboutTitle": "Headline and summary",
+    "headline": "Headline",
+    "headlinePlaceholder": "For example: Junior web developer",
+    "summary": "Summary",
+    "educationTitle": "Education",
+    "educationHint": "Private. Your college name is never shown on your credential or to recruiters.",
+    "degree": "Degree",
+    "institution": "College or school",
+    "year": "Year",
+    "add": "Add",
+    "remove": "Remove",
+    "projectsTitle": "Projects",
+    "projectsCount": "{{count}} of 6",
+    "noProjects": "No projects yet. Import them or add one by hand. Click a title to see its details.",
+    "sourceManual": "Typed",
+    "sourceResume": "From resume",
+    "sourceGithub": "GitHub",
+    "projectTitle": "Project title",
+    "projectDescription": "What it does (one or two lines)",
+    "projectLink": "Link",
+    "openLink": "Open link",
+    "addByHand": "Add a project by hand",
+    "addProject": "Add project",
+    "linksTitle": "Links",
+    "link": {
+      "github": "GitHub profile",
+      "linkedin": "LinkedIn profile",
+      "portfolio": "Portfolio or website"
+    },
+    "readyTitle": "Resume readiness",
+    "done": "Done:",
+    "todo": "To do:",
+    "readyNote": "Simple checks of the kind recruiters and tracking systems look for. It is guidance only and never changes your skill levels.",
+    "checks": {
+      "headline": "A headline of at least 10 characters",
+      "summary": "A summary of at least 40 characters",
+      "education": "At least one education entry",
+      "project": "A project described in a sentence or two",
+      "outcome": "A number or result in a project (for example \"3 shops\")",
+      "links": "At least one link (GitHub, LinkedIn or portfolio)",
+      "skills": "At least 3 skills ticked"
+    }
   }
 }

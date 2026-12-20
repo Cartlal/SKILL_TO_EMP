@@ -137,6 +137,9 @@
                             "learnerId": {
                               "type": "string",
                               "nullable": true
+                            },
+                            "profileComplete": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -144,7 +147,147 @@
                             "email",
                             "role",
                             "displayName",
-                            "learnerId"
+                            "learnerId",
+                            "profileComplete"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "user"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Learner sign up: creates the account and a starting profile, then signs in",
+        "description": "Screen: W0. Access: public. Status: live.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 128
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "kn",
+                      "hi"
+                    ],
+                    "default": "en"
+                  },
+                  "acceptTerms": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "displayName",
+                  "email",
+                  "password",
+                  "acceptTerms"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "learner",
+                                "recruiter",
+                                "institution",
+                                "admin"
+                              ]
+                            },
+                            "displayName": {
+                              "type": "string"
+                            },
+                            "learnerId": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "profileComplete": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "email",
+                            "role",
+                            "displayName",
+                            "learnerId",
+                            "profileComplete"
                           ],
                           "additionalProperties": false
                         }
@@ -309,6 +452,9 @@
                             "learnerId": {
                               "type": "string",
                               "nullable": true
+                            },
+                            "profileComplete": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -316,7 +462,8 @@
                             "email",
                             "role",
                             "displayName",
-                            "learnerId"
+                            "learnerId",
+                            "profileComplete"
                           ],
                           "additionalProperties": false
                         }
@@ -578,6 +725,168 @@
                     "minimum": 1,
                     "maximum": 60
                   },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "workLanguages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "en",
+                        "kn",
+                        "hi"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 3
+                  },
+                  "deviceClass": {
+                    "type": "string",
+                    "enum": [
+                      "basic-phone",
+                      "mid-phone",
+                      "shared-laptop",
+                      "own-laptop"
+                    ]
+                  },
+                  "connectivity": {
+                    "type": "string",
+                    "enum": [
+                      "patchy",
+                      "daily-limit",
+                      "stable"
+                    ]
+                  },
+                  "claimedSkills": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^S\\d{2}$"
+                    },
+                    "maxItems": 20
+                  },
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "headline": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "default": ""
+                      },
+                      "summary": {
+                        "type": "string",
+                        "maxLength": 600,
+                        "default": ""
+                      },
+                      "education": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "institution": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "degree": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "year": {
+                              "type": "string",
+                              "maxLength": 9,
+                              "default": ""
+                            }
+                          },
+                          "required": [
+                            "institution",
+                            "degree"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 5,
+                        "default": []
+                      },
+                      "projects": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 400,
+                              "default": ""
+                            },
+                            "link": {
+                              "type": "string",
+                              "maxLength": 200,
+                              "default": ""
+                            },
+                            "source": {
+                              "type": "string",
+                              "enum": [
+                                "manual",
+                                "resume",
+                                "github"
+                              ],
+                              "default": "manual"
+                            },
+                            "languages": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              "maxItems": 5,
+                              "default": []
+                            }
+                          },
+                          "required": [
+                            "title"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 6,
+                        "default": []
+                      },
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "github": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "default": ""
+                          },
+                          "linkedin": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "default": ""
+                          },
+                          "portfolio": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "default": ""
+                          }
+                        },
+                        "additionalProperties": false,
+                        "default": {}
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "profileComplete": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
                   "shareNameWithInstitution": {
                     "type": "boolean"
                   },
@@ -617,6 +926,348 @@
                       ]
                     },
                     "data": {}
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/profile/resume-scan": {
+      "post": {
+        "summary": "Read a resume (PDF or photo) with the model and suggest profile fields; nothing is saved",
+        "description": "Screen: M1. Access: learner. Status: live.",
+        "tags": [
+          "profile"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mimeType": {
+                    "type": "string",
+                    "enum": [
+                      "application/pdf",
+                      "image/png",
+                      "image/jpeg",
+                      "image/webp"
+                    ]
+                  },
+                  "dataBase64": {
+                    "type": "string",
+                    "minLength": 100,
+                    "maxLength": 5592414
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 80,
+                    "maxLength": 20000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "profile": {
+                          "type": "object",
+                          "properties": {
+                            "headline": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "default": ""
+                            },
+                            "summary": {
+                              "type": "string",
+                              "maxLength": 600,
+                              "default": ""
+                            },
+                            "education": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "institution": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                  },
+                                  "degree": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                  },
+                                  "year": {
+                                    "type": "string",
+                                    "maxLength": 9,
+                                    "default": ""
+                                  }
+                                },
+                                "required": [
+                                  "institution",
+                                  "degree"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "maxItems": 5,
+                              "default": []
+                            },
+                            "projects": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 400,
+                                    "default": ""
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "default": ""
+                                  },
+                                  "source": {
+                                    "type": "string",
+                                    "enum": [
+                                      "manual",
+                                      "resume",
+                                      "github"
+                                    ],
+                                    "default": "manual"
+                                  },
+                                  "languages": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 30
+                                    },
+                                    "maxItems": 5,
+                                    "default": []
+                                  }
+                                },
+                                "required": [
+                                  "title"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "maxItems": 6,
+                              "default": []
+                            },
+                            "links": {
+                              "type": "object",
+                              "properties": {
+                                "github": {
+                                  "type": "string",
+                                  "maxLength": 200,
+                                  "default": ""
+                                },
+                                "linkedin": {
+                                  "type": "string",
+                                  "maxLength": 200,
+                                  "default": ""
+                                },
+                                "portfolio": {
+                                  "type": "string",
+                                  "maxLength": 200,
+                                  "default": ""
+                                }
+                              },
+                              "additionalProperties": false,
+                              "default": {}
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "skillIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "otherSkills": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 30
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "nullable": true
+                        },
+                        "readable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "profile",
+                        "skillIds",
+                        "otherSkills",
+                        "displayName",
+                        "readable"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "422": {
+            "description": "Validation failed; error.details lists each field"
+          }
+        }
+      }
+    },
+    "/api/profile/github-import": {
+      "post": {
+        "summary": "List a GitHub user's public repositories as key facts (name, summary, languages, link); nothing is saved",
+        "description": "Screen: M1. Access: learner. Status: live.",
+        "tags": [
+          "profile"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+                  }
+                },
+                "required": [
+                  "username"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "projects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                              },
+                              "description": {
+                                "type": "string",
+                                "maxLength": 400,
+                                "default": ""
+                              },
+                              "link": {
+                                "type": "string",
+                                "maxLength": 200,
+                                "default": ""
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "manual",
+                                  "resume",
+                                  "github"
+                                ],
+                                "default": "manual"
+                              },
+                              "languages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 30
+                                },
+                                "maxItems": 5,
+                                "default": []
+                              }
+                            },
+                            "required": [
+                              "title"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 30
+                        }
+                      },
+                      "required": [
+                        "username",
+                        "projects"
+                      ],
+                      "additionalProperties": false
+                    }
                   },
                   "required": [
                     "success",

@@ -26,6 +26,7 @@ import { GeneratedQuestion } from '../models/GeneratedQuestion.js';
 import { GeneratedChallenge } from '../models/GeneratedChallenge.js';
 import { createCodeChallengeService } from './generation/codeChallengeService.js';
 import { createQuestionGenerator } from './generation/questionGenerator.js';
+import { createResumeService } from './profile/resumeService.js';
 import { createSpotCheckService } from './spotcheck/spotCheckService.js';
 import { createIntegrityService } from './integrity/integrityService.js';
 import { createInstitutionService } from './institution/institutionService.js';
@@ -69,7 +70,8 @@ export function createServices(config: ServiceConfig) {
     assessments,
     codeChallenges: createCodeChallengeService({ llm, enabled: config.generateQuestions ?? true, skills: Skill, challenges: Challenge, drafts: GeneratedChallenge, audit: AuditLog, runCode }),
     credentials,
-    auth: createAuthService({ users: User, jwtSecret: config.jwtSecret }),
+    resume: createResumeService({ llm, skills: Skill }),
+    auth: createAuthService({ users: User, learners: Learner, roles: Role, jwtSecret: config.jwtSecret }),
     learners: createLearnerService({ learners: Learner, roles: Role }),
     roles: createRoleService({ roles: Role, skills: Skill }),
     home: createHomeService({
