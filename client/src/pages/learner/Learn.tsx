@@ -166,13 +166,18 @@ function TopicLessons({ slug, startVideo }: { slug: string; startVideo?: string 
   const { t: tr } = useTranslation();
   const state = useApi<TopicVideos>(`/learning/topics/${slug}/videos`);
   const [index, setIndex] = useState(0);
-  // Start on the recommended video when one was picked, otherwise the topic's first video.
+  // Videos that ask questions come first, so the lesson that opens is one the learner is quizzed on.
+  const ordered = useMemo(() => {
+    const list = state.data?.videos ?? [];
+    return [...list].sort((a, b) => Number(b.questionsOn && b.questions.length > 0) - Number(a.questionsOn && a.questions.length > 0));
+  }, [state.data]);
+  // Start on the recommended video when one was picked, otherwise the first video.
   useEffect(() => {
-    const at = startVideo ? state.data?.videos.findIndex((v) => v.videoId === startVideo) ?? -1 : -1;
+    const at = startVideo ? ordered.findIndex((v) => v.videoId === startVideo) : -1;
     setIndex(at >= 0 ? at : 0);
-  }, [slug, startVideo, state.data]);
+  }, [slug, startVideo, ordered]);
   return (
-    <Async state={state}>{(d) => d.videos.length === 0
+    <Async state={state}>{(raw) => { const d = { ...raw, videos: ordered }; return d.videos.length === 0
       ? <Panel title={d.title}><div className="panel-body small muted">{tr('learn.noVideos')}</div></Panel>
       : (
         <div className="stack">
@@ -197,7 +202,7 @@ function TopicLessons({ slug, startVideo }: { slug: string; startVideo?: string 
             </div>
           )}
         </div>
-      )}</Async>
+      ); }}</Async>
   );
 }
 
@@ -207,15 +212,12 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
   const player = useRef<YtPlayer | null>(null);
   const [questions, setQuestions] = useState(video.questions);
   const [active, setActive] = useState<Question | null>(null);
-  const [skipped, setSkipped] = useState<Set<string>>(new Set());
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef(questions);
   pending.current = questions;
   const showing = useRef<string | null>(null);
   showing.current = active?.id ?? null;
-  const skippedRef = useRef(skipped);
-  skippedRef.current = skipped;
 
   useEffect(() => {
     let dead = false;
@@ -228,17 +230,16 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
     return () => { dead = true; player.current?.destroy(); player.current = null; };
   }, [video.videoId]);
 
-  // Watch the clock. A question fires when playback reaches its time; one the learner jumped past is
-  // left for later instead of interrupting a seek.
+  // Watch the clock. A question fires when playback reaches its time, and also when the learner jumps past it,
+  // so a question cannot be avoided by seeking ahead. The video stays paused until it is answered.
   useEffect(() => {
     if (!video.questionsOn) return;
     const timer = window.setInterval(() => {
       const p = player.current;
       if (!p || showing.current || typeof p.getCurrentTime !== 'function') return;
       const t = p.getCurrentTime();
-      const next = pending.current.find((x) => !x.answered && !skippedRef.current.has(x.id) && t >= x.atSeconds);
+      const next = pending.current.find((x) => !x.answered && t >= x.atSeconds);
       if (!next) return;
-      if (t - next.atSeconds > 6) { setSkipped((s) => new Set(s).add(next.id)); return; }
       p.pauseVideo();
       setActive(next);
     }, 400);
@@ -261,7 +262,6 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
 
   const resume = () => { setActive(null); player.current?.playVideo(); };
   const left = useMemo(() => questions.filter((x) => !x.answered), [questions]);
-  const skippedLeft = left.filter((x) => skipped.has(x.id));
   const right = questions.filter((x) => x.answered?.correct).length;
   const done = questions.filter((x) => x.answered).length;
 
@@ -300,12 +300,11 @@ function Player({ topicTitle, video }: { topicTitle: string; video: Video }) {
         {video.questionsOn && questions.length > 0 && (
           <div className="row small">
             <span className="badge ghost">{tr('learn.progress', { done, total: questions.length, right })}</span>
-            {skippedLeft.length > 0 && (
-              <button type="button" className="btn" onClick={() => { player.current?.pauseVideo(); setActive(skippedLeft[0]!); }}>{tr('learn.answerSkipped', { count: skippedLeft.length })}</button>
-            )}
+            {done === 0 && <span className="muted">{tr('learn.playToSee')}</span>}
           </div>
         )}
         {!video.questionsOn && <div className="small muted">{tr('learn.questionsOff')}</div>}
+        {video.questionsOn && questions.length === 0 && <div className="small muted">{tr('learn.noQuestionsHere')}</div>}
       </div>
     </Panel>
   );

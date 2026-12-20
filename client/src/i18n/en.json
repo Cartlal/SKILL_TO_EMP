@@ -853,7 +853,9 @@
     "helpsWith": "Helps with {{skills}}",
     "watched": "Watched: all questions answered",
     "showAll": "Show all {{count}}",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "noQuestionsHere": "This video has no questions. Pick one of the lessons below that does.",
+    "playToSee": "Press play. The video pauses for each question."
   },
   "vq": {
     "kicker": "Admin // Lessons",
